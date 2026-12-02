@@ -1,0 +1,135 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { Logo } from "@/components/brand/logo";
+import { Icon, type IconName } from "@/components/ui/icons";
+
+const socialLinks = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/",
+    icon: "instagram" as IconName,
+    className:
+      "bg-[linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)]",
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/",
+    icon: "tiktok" as IconName,
+    className: "bg-black",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/",
+    icon: "facebook" as IconName,
+    className: "bg-[#1877f2]",
+  },
+];
+
+const features: { icon: IconName; label: string }[] = [
+  { icon: "shield", label: "Compra segura" },
+  { icon: "truck", label: "Envíos a todo el país" },
+  { icon: "headset", label: "Atención personalizada" },
+];
+
+type AuthSplitProps = {
+  image: string;
+  imageAlt: string;
+  children: React.ReactNode;
+};
+
+export function AuthSplit({ image, imageAlt, children }: AuthSplitProps) {
+  return (
+    <div className="min-h-screen bg-[#032f2c] lg:grid lg:grid-cols-[1.16fr_1fr]">
+      <aside className="relative hidden min-h-screen overflow-hidden lg:block">
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          priority
+          sizes="(max-width: 1024px) 0vw, 58vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,47,44,0.78)_0%,rgba(3,47,44,0.42)_42%,rgba(3,40,38,0.9)_100%)]" />
+        <div className="absolute inset-0 bg-[#043c38]/25" />
+        <div className="absolute -right-[16%] -top-[32%] h-[560px] w-[560px] rounded-full border-[92px] border-[#19a093]/25" />
+        <div className="absolute -left-24 bottom-[18%] h-72 w-72 rounded-full bg-[#0b8f82]/25 blur-3xl" />
+
+        <div className="relative z-10 flex min-h-screen flex-col p-10 xl:p-14">
+          <Logo variant="light" size="large" href="/" />
+
+          <div className="my-auto max-w-[600px] py-12">
+            <h1 className="font-sans text-[clamp(2.9rem,4.5vw,4.35rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">
+              Cuídate bien
+              <br />
+              empieza por
+              <br />
+              <span className="text-[#2ee6c8]">sentirte</span>
+              <br />
+              escuchado<span className="text-coral">.</span>
+            </h1>
+            <p className="mt-6 text-[clamp(1rem,1.25vw,1.35rem)] font-medium text-white/55">
+              Tu salud, nuestra prioridad.
+            </p>
+          </div>
+
+          <div className="grid max-w-[610px] grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/10 bg-white/[0.09] px-2 py-5 backdrop-blur-md">
+            {features.map((feature) => (
+              <div
+                key={feature.label}
+                className="flex flex-col items-center gap-2.5 px-3 text-center"
+              >
+                <Icon
+                  name={feature.icon}
+                  size={30}
+                  className="text-[#2ee6c8]"
+                  strokeWidth={1.5}
+                />
+                <span className="max-w-[110px] text-[11px] font-semibold leading-4 text-white/90">
+                  {feature.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      <main className="relative flex min-h-screen flex-col bg-[#032f2c] px-5 py-5 sm:px-9 sm:py-7 lg:px-12 xl:px-20">
+        <div className="flex items-center justify-between lg:hidden">
+          <Logo variant="light" size="compact" href="/" />
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-2 text-[10px] font-semibold text-white/75 transition hover:border-[#2ee6c8]/50 hover:text-white"
+          >
+            Ir a la tienda
+            <Icon name="arrow-up-right" size={12} />
+          </Link>
+        </div>
+
+        <div className="flex flex-1 items-center justify-center py-10 sm:py-12">
+          <div className="w-full max-w-[430px]">{children}</div>
+        </div>
+
+        <footer className="flex flex-col items-center gap-4 pt-6">
+          <p className="text-center text-[10.5px] leading-4 text-white/40">
+            © 2026 Farmacia San Melvin. Todos los derechos reservados.
+          </p>
+          <div className="flex items-center gap-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.label}
+                className={`auth-social ${social.className}`}
+              >
+                <Icon name={social.icon} size={18} />
+              </a>
+            ))}
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}

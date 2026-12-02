@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+
+import { AdminInventory } from "@/components/admin/admin-inventory";
+import { getAdminOverview } from "@/lib/catalog";
+
+export const metadata: Metadata = {
+  title: "Inventario",
+};
+
+export default async function AdminInventoryPage() {
+  const { products, isDemo } = await getAdminOverview();
+
+  return <AdminInventory products={products} isDemo={isDemo} />;
+}
