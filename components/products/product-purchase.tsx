@@ -38,7 +38,7 @@ export function ProductPurchase({ product }: { product: Product }) {
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[9px] font-extrabold ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-extrabold ${
             soldOut
               ? "bg-coral-soft text-coral"
               : lowStock
@@ -61,7 +61,7 @@ export function ProductPurchase({ product }: { product: Product }) {
               ? `Últimas ${product.stock} unidades`
               : "Disponible para entrega inmediata"}
         </span>
-        <span className="text-[9px] font-semibold text-muted">
+        <span className="text-[12px] font-semibold text-muted">
           Ref. SM-{String(product.id).padStart(3, "0")}
         </span>
       </div>
@@ -69,7 +69,7 @@ export function ProductPurchase({ product }: { product: Product }) {
       <div className="mt-5 rounded-2xl border border-line bg-cream/45 p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted">
               Cantidad
             </p>
             <div className="mt-2 flex items-center rounded-xl border border-line bg-white">
@@ -101,7 +101,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             </div>
           </div>
           <div className="text-right">
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted">
               Total
             </p>
             <p className="mt-1 font-display text-2xl font-semibold text-navy">
@@ -149,10 +149,10 @@ export function ProductPurchase({ product }: { product: Product }) {
             <Icon name="truck" size={15} />
           </span>
           <div>
-            <p className="text-[9.5px] font-extrabold text-navy">
+            <p className="text-[12.5px] font-extrabold text-navy">
               Entrega el próximo día hábil
             </p>
-            <p className="mt-0.5 text-[8.5px] text-muted">
+            <p className="mt-0.5 text-[11.5px] text-muted">
               En compras antes de las 15:00
             </p>
           </div>
@@ -162,17 +162,17 @@ export function ProductPurchase({ product }: { product: Product }) {
             <Icon name="home" size={15} />
           </span>
           <div>
-            <p className="text-[9.5px] font-extrabold text-navy">
+            <p className="text-[12.5px] font-extrabold text-navy">
               Entrega en todo El Salvador
             </p>
-            <p className="mt-0.5 text-[8.5px] text-muted">
+            <p className="mt-0.5 text-[11.5px] text-muted">
               Farmacia 100 % en línea
             </p>
           </div>
         </div>
       </div>
 
-      <p className="mt-3 flex items-center gap-1.5 text-[9px] font-medium text-muted">
+      <p className="mt-3 flex items-center gap-1.5 text-[12px] font-medium text-muted">
         <Icon name="shield" size={12} className="text-brand" />
         Pago 100% seguro · Devoluciones dentro de 7 días
       </p>

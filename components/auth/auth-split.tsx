@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
@@ -33,26 +32,37 @@ const features: { icon: IconName; label: string }[] = [
 ];
 
 type AuthSplitProps = {
-  image: string;
-  imageAlt: string;
+  video: string;
+  poster: string;
+  videoLabel: string;
   children: React.ReactNode;
 };
 
-export function AuthSplit({ image, imageAlt, children }: AuthSplitProps) {
+export function AuthSplit({
+  video,
+  poster,
+  videoLabel,
+  children,
+}: AuthSplitProps) {
   return (
-    <div className="min-h-screen bg-[#032f2c] lg:grid lg:grid-cols-[1.16fr_1fr]">
+    <div className="min-h-screen bg-[#041b1a] lg:grid lg:grid-cols-[1.16fr_1fr]">
       <aside className="relative hidden min-h-screen overflow-hidden lg:block">
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          priority
-          sizes="(max-width: 1024px) 0vw, 58vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,47,44,0.78)_0%,rgba(3,47,44,0.42)_42%,rgba(3,40,38,0.9)_100%)]" />
-        <div className="absolute inset-0 bg-[#043c38]/25" />
-        <div className="absolute -right-[16%] -top-[32%] h-[560px] w-[560px] rounded-full border-[92px] border-[#19a093]/25" />
+        <video
+          key={video}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={poster}
+          aria-label={videoLabel}
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source src={video} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,27,26,0.72)_0%,rgba(4,27,26,0.28)_42%,rgba(4,27,26,0.88)_100%)]" />
+        <div className="absolute inset-0 bg-[#041b1a]/20" />
+        <div className="absolute -right-[16%] -top-[32%] h-[560px] w-[560px] rounded-full bg-[#19a093]/10 blur-3xl" />
         <div className="absolute -left-24 bottom-[18%] h-72 w-72 rounded-full bg-[#0b8f82]/25 blur-3xl" />
 
         <div className="relative z-10 flex min-h-screen flex-col p-10 xl:p-14">
@@ -68,12 +78,12 @@ export function AuthSplit({ image, imageAlt, children }: AuthSplitProps) {
               <br />
               escuchado<span className="text-coral">.</span>
             </h1>
-            <p className="mt-6 text-[clamp(1rem,1.25vw,1.35rem)] font-medium text-white/55">
+            <p className="mt-6 text-[clamp(1rem,1.25vw,1.35rem)] font-medium text-white/60">
               Tu salud, nuestra prioridad.
             </p>
           </div>
 
-          <div className="grid max-w-[610px] grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/10 bg-white/[0.09] px-2 py-5 backdrop-blur-md">
+          <div className="grid max-w-[610px] grid-cols-3 divide-x divide-white/10 rounded-2xl bg-white/[0.09] px-2 py-5 backdrop-blur-md">
             {features.map((feature) => (
               <div
                 key={feature.label}
@@ -85,7 +95,7 @@ export function AuthSplit({ image, imageAlt, children }: AuthSplitProps) {
                   className="text-[#2ee6c8]"
                   strokeWidth={1.5}
                 />
-                <span className="max-w-[110px] text-[11px] font-semibold leading-4 text-white/90">
+                <span className="max-w-[110px] text-[15px] font-semibold leading-4 text-white/90">
                   {feature.label}
                 </span>
               </div>
@@ -94,12 +104,12 @@ export function AuthSplit({ image, imageAlt, children }: AuthSplitProps) {
         </div>
       </aside>
 
-      <main className="relative flex min-h-screen flex-col bg-[#032f2c] px-5 py-5 sm:px-9 sm:py-7 lg:px-12 xl:px-20">
+      <main className="relative flex min-h-screen flex-col bg-[radial-gradient(ellipse_at_top_left,#134e4a_0%,#082f2c_55%,#041b1a_100%)] px-5 py-5 sm:px-9 sm:py-7 lg:px-12 xl:px-20">
         <div className="flex items-center justify-between lg:hidden">
           <Logo variant="light" size="compact" href="/" />
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-2 text-[10px] font-semibold text-white/75 transition hover:border-[#2ee6c8]/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2 text-[14px] font-semibold text-white/80 transition hover:bg-white/15 hover:text-white"
           >
             Ir a la tienda
             <Icon name="arrow-up-right" size={12} />
@@ -111,7 +121,7 @@ export function AuthSplit({ image, imageAlt, children }: AuthSplitProps) {
         </div>
 
         <footer className="flex flex-col items-center gap-4 pt-6">
-          <p className="text-center text-[10.5px] leading-4 text-white/40">
+          <p className="text-center text-[14px] leading-4 text-white/40">
             © 2026 Farmacia San Melvin. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-3">

@@ -17,20 +17,20 @@ const sizeStyles: Record<
 > = {
   compact: {
     mark: "h-9 w-9",
-    label: "text-[7.5px] tracking-[0.26em]",
-    name: "text-[20px] tracking-[-0.035em]",
+    label: "text-[10.5px] tracking-[0.26em]",
+    name: "text-[22px] tracking-[-0.035em]",
     gap: "gap-2",
   },
   default: {
     mark: "h-11 w-11",
-    label: "text-[8.5px] tracking-[0.3em]",
-    name: "text-[25px] tracking-[-0.04em]",
+    label: "text-[11.5px] tracking-[0.3em]",
+    name: "text-[27px] tracking-[-0.04em]",
     gap: "gap-2.5",
   },
   large: {
     mark: "h-[62px] w-[62px]",
-    label: "text-[10.5px] tracking-[0.3em]",
-    name: "text-[33px] tracking-[-0.045em]",
+    label: "text-[13.5px] tracking-[0.3em]",
+    name: "text-[36px] tracking-[-0.045em]",
     gap: "gap-3",
   },
 };

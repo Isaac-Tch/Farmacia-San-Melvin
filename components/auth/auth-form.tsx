@@ -115,7 +115,7 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
 
       {notice ? (
         <div
-          className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#2ee6c8]/20 bg-[#2ee6c8]/10 px-3.5 py-3 text-[11.5px] leading-5 text-[#aaf8ec]"
+          className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#2ee6c8]/20 bg-[#2ee6c8]/10 px-3.5 py-3 text-[14.5px] leading-5 text-[#aaf8ec]"
           role="status"
         >
           <Icon name="check-circle" size={16} className="mt-0.5 shrink-0" />
@@ -181,7 +181,7 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
 
         {isLogin ? (
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <label className="flex cursor-pointer items-center gap-2.5 text-[12.5px] font-medium text-white/85">
+            <label className="flex cursor-pointer items-center gap-2.5 text-[15.5px] font-medium text-white/85">
               <input
                 type="checkbox"
                 checked={remember}
@@ -192,13 +192,13 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
             </label>
             <Link
               href="/recuperar"
-              className="text-[12.5px] font-medium text-[#2ee6c8] underline decoration-[#2ee6c8]/70 underline-offset-[3px] transition hover:text-white"
+              className="text-[15.5px] font-medium text-[#2ee6c8] underline decoration-[#2ee6c8]/70 underline-offset-[3px] transition hover:text-white"
             >
               Olvidé mi contraseña
             </Link>
           </div>
         ) : (
-          <label className="flex cursor-pointer items-start gap-2.5 pt-1 text-[11.5px] leading-[1.45] text-white/85">
+          <label className="flex cursor-pointer items-start gap-2.5 pt-1 text-[14.5px] leading-[1.45] text-white/85">
             <input
               type="checkbox"
               checked={terms}
@@ -222,7 +222,7 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
 
         {error ? (
           <div
-            className="flex items-start gap-2.5 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-3 text-[11.5px] leading-5 text-[#ffc3ce]"
+            className="flex items-start gap-2.5 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-3 text-[14.5px] leading-5 text-[#ffc3ce]"
             role="alert"
           >
             <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
@@ -251,7 +251,7 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
         <>
           <div className="mt-7 flex items-center gap-3">
             <span className="h-px flex-1 bg-white/15" />
-            <p className="text-center text-[11.5px] font-medium text-white/75">
+            <p className="text-center text-[14.5px] font-medium text-white/75">
               ¿No tienes una cuenta?{" "}
               <Link href="/registro" className="auth-link font-semibold">
                 Crear cuenta
@@ -263,14 +263,14 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
           <div className="mt-5 text-center">
             <Link
               href="/productos"
-              className="text-[11.5px] font-medium text-[#2ee6c8] underline decoration-[#2ee6c8]/70 underline-offset-[3px] transition hover:text-white"
+              className="text-[14.5px] font-medium text-[#2ee6c8] underline decoration-[#2ee6c8]/70 underline-offset-[3px] transition hover:text-white"
             >
               Comprar sin registrarme
             </Link>
           </div>
         </>
       ) : (
-        <p className="mt-7 text-center text-[11.5px] font-medium text-white/75">
+        <p className="mt-7 text-center text-[14.5px] font-medium text-white/75">
           ¿Ya tienes una cuenta?{" "}
           <Link href="/login" className="auth-link font-semibold">
             Inicia sesión

@@ -131,14 +131,14 @@ export function CatalogBrowser({
     <div className="space-y-6">
       <div>
         <div className="flex items-center justify-between">
-          <h2 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-navy">
+          <h2 className="text-[14px] font-extrabold uppercase tracking-[0.14em] text-navy">
             Categorías
           </h2>
           {hasActiveFilters ? (
             <button
               type="button"
               onClick={clearFilters}
-              className="text-[9.5px] font-bold text-brand transition hover:text-brand-dark"
+              className="text-[12.5px] font-bold text-brand transition hover:text-brand-dark"
             >
               Limpiar
             </button>
@@ -151,7 +151,7 @@ export function CatalogBrowser({
               setSelectedCategory("todas");
               setOnlyDiscounts(false);
             }}
-            className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[11px] font-bold transition ${
+            className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition ${
               selectedCategory === "todas"
                 ? "bg-brand text-white"
                 : "text-navy hover:bg-mist"
@@ -159,7 +159,7 @@ export function CatalogBrowser({
           >
             Todas las categorías
             <span
-              className={`rounded-full px-1.5 py-0.5 text-[9px] ${
+              className={`rounded-full px-1.5 py-0.5 text-[12px] ${
                 selectedCategory === "todas" ? "bg-white/15" : "bg-mist text-muted"
               }`}
             >
@@ -176,7 +176,7 @@ export function CatalogBrowser({
                   setSelectedCategory(category.slug);
                   setOnlyDiscounts(category.slug === "ofertas");
                 }}
-                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[11px] font-semibold transition ${
+                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold transition ${
                   selectedCategory === category.slug
                     ? "bg-brand text-white"
                     : "text-navy hover:bg-mist"
@@ -195,7 +195,7 @@ export function CatalogBrowser({
                   {category.name}
                 </span>
                 <span
-                  className={`text-[9px] ${
+                  className={`text-[12px] ${
                     selectedCategory === category.slug
                       ? "text-white/65"
                       : "text-muted"
@@ -211,10 +211,10 @@ export function CatalogBrowser({
 
       <div className="border-t border-line pt-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-navy">
+          <h2 className="text-[14px] font-extrabold uppercase tracking-[0.14em] text-navy">
             Precio máximo
           </h2>
-          <span className="rounded-md bg-brand-soft px-2 py-1 text-[10px] font-extrabold text-brand">
+          <span className="rounded-md bg-brand-soft px-2 py-1 text-[13px] font-extrabold text-brand">
             {formatPrice(maxPrice)}
           </span>
         </div>
@@ -228,18 +228,18 @@ export function CatalogBrowser({
           className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line accent-brand"
           aria-label="Filtrar por precio máximo"
         />
-        <div className="mt-2 flex justify-between text-[9px] text-muted">
+        <div className="mt-2 flex justify-between text-[12px] text-muted">
           <span>$5</span>
           <span>{formatPrice(maxProductPrice)}</span>
         </div>
       </div>
 
       <div className="border-t border-line pt-5">
-        <h2 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-navy">
+        <h2 className="text-[14px] font-extrabold uppercase tracking-[0.14em] text-navy">
           Filtrar por
         </h2>
         <div className="mt-3 space-y-2.5">
-          <label className="flex cursor-pointer items-center gap-2.5 text-[11px] font-semibold text-navy">
+          <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-navy">
             <input
               type="checkbox"
               checked={onlyAvailable}
@@ -248,7 +248,7 @@ export function CatalogBrowser({
             />
             Solo productos disponibles
           </label>
-          <label className="flex cursor-pointer items-center gap-2.5 text-[11px] font-semibold text-navy">
+          <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-navy">
             <input
               type="checkbox"
               checked={onlyDiscounts}
@@ -266,15 +266,15 @@ export function CatalogBrowser({
           <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-mint-deep">
             <Icon name="stethoscope" size={17} />
           </span>
-          <p className="mt-3 text-[11px] font-extrabold">
+          <p className="mt-3 text-[14px] font-extrabold">
             ¿No sabes qué elegir?
           </p>
-          <p className="mt-1 text-[9.5px] leading-4 text-white/55">
+          <p className="mt-1 text-[12.5px] leading-4 text-white/55">
             Nuestro equipo farmacéutico puede orientarte sin costo.
           </p>
           <Link
             href="/contacto"
-            className="mt-3 flex items-center gap-1 text-[9.5px] font-extrabold text-mint-deep transition hover:text-white"
+            className="mt-3 flex items-center gap-1 text-[12.5px] font-extrabold text-mint-deep transition hover:text-white"
           >
             Solicitar asesoría
             <Icon name="arrow-right" size={11} />
@@ -288,7 +288,7 @@ export function CatalogBrowser({
     <>
       <div className="bg-[#f0f6f2]">
         <div className="shell py-9 lg:py-12">
-          <nav className="flex items-center gap-1.5 text-[10px] font-semibold text-muted">
+          <nav className="flex items-center gap-1.5 text-[13px] font-semibold text-muted">
             <Link href="/" className="transition hover:text-brand">
               Inicio
             </Link>
@@ -301,18 +301,18 @@ export function CatalogBrowser({
               <h1 className="mt-3 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[0.97] tracking-[-0.05em] text-navy">
                 Todo para sentirte bien.
               </h1>
-              <p className="mt-3 max-w-xl text-[12px] leading-5 text-muted">
+              <p className="mt-3 max-w-xl text-[15px] leading-5 text-muted">
                 Medicamentos, vitaminas y cuidado personal seleccionados con
                 criterio farmacéutico. Encuentra lo que necesitas y recíbelo
                 donde estés.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <span className="flex items-center gap-2 rounded-full border border-white bg-white/70 px-3.5 py-2 text-[9.5px] font-bold text-navy shadow-sm">
+              <span className="flex items-center gap-2 rounded-full border border-white bg-white/70 px-3.5 py-2 text-[12.5px] font-bold text-navy shadow-sm">
                 <Icon name="truck" size={13} className="text-brand" />
                 Envío gratis desde $50
               </span>
-              <span className="flex items-center gap-2 rounded-full border border-white bg-white/70 px-3.5 py-2 text-[9.5px] font-bold text-navy shadow-sm">
+              <span className="flex items-center gap-2 rounded-full border border-white bg-white/70 px-3.5 py-2 text-[12.5px] font-bold text-navy shadow-sm">
                 <Icon name="shield" size={13} className="text-brand" />
                 Compra protegida
               </span>
@@ -341,7 +341,7 @@ export function CatalogBrowser({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Buscar dentro del catálogo..."
-                className="h-11 w-full rounded-xl border border-line bg-white pl-9 pr-3 text-[11px] font-medium text-navy outline-none transition placeholder:text-muted/70 focus:border-brand/40 focus:ring-4 focus:ring-brand/5"
+                className="h-11 w-full rounded-xl border border-line bg-white pl-9 pr-3 text-[14px] font-medium text-navy outline-none transition placeholder:text-muted/70 focus:border-brand/40 focus:ring-4 focus:ring-brand/5"
                 aria-label="Buscar en el catálogo"
               />
             </div>
@@ -349,12 +349,12 @@ export function CatalogBrowser({
             <button
               type="button"
               onClick={() => setFiltersOpen(true)}
-              className="flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-3.5 text-[10.5px] font-bold text-navy transition hover:border-brand lg:hidden"
+              className="flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-3.5 text-[13.5px] font-bold text-navy transition hover:border-brand lg:hidden"
             >
               <Icon name="filter" size={14} />
               Filtros
               {hasActiveFilters ? (
-                <span className="grid h-4 w-4 place-items-center rounded-full bg-brand text-[8px] text-white">
+                <span className="grid h-4 w-4 place-items-center rounded-full bg-brand text-[11px] text-white">
                   !
                 </span>
               ) : null}
@@ -365,7 +365,7 @@ export function CatalogBrowser({
               <select
                 value={sort}
                 onChange={(event) => setSort(event.target.value as SortOption)}
-                className="h-11 appearance-none rounded-xl border border-line bg-white pl-3.5 pr-9 text-[10.5px] font-bold text-navy outline-none transition focus:border-brand/40"
+                className="h-11 appearance-none rounded-xl border border-line bg-white pl-3.5 pr-9 text-[13.5px] font-bold text-navy outline-none transition focus:border-brand/40"
               >
                 <option value="featured">Recomendados</option>
                 <option value="price-asc">Menor precio</option>
@@ -381,7 +381,7 @@ export function CatalogBrowser({
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[10.5px] text-muted">
+            <p className="text-[13.5px] text-muted">
               Mostrando{" "}
               <span className="font-extrabold text-navy">{filtered.length}</span>{" "}
               de {products.length} productos
@@ -391,25 +391,25 @@ export function CatalogBrowser({
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1.5 text-[9px] font-bold text-navy transition hover:bg-coral-soft hover:text-coral"
+                  className="flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1.5 text-[12px] font-bold text-navy transition hover:bg-coral-soft hover:text-coral"
                 >
                   Limpiar filtros
                   <Icon name="close" size={10} />
                 </button>
               ) : null}
               {selectedCategory !== "todas" ? (
-                <span className="rounded-full bg-brand-soft px-2.5 py-1.5 text-[9px] font-bold text-brand">
+                <span className="rounded-full bg-brand-soft px-2.5 py-1.5 text-[12px] font-bold text-brand">
                   {categories.find((category) => category.slug === selectedCategory)
                     ?.name ?? selectedCategory}
                 </span>
               ) : null}
               {onlyDiscounts ? (
-                <span className="rounded-full bg-coral-soft px-2.5 py-1.5 text-[9px] font-bold text-coral">
+                <span className="rounded-full bg-coral-soft px-2.5 py-1.5 text-[12px] font-bold text-coral">
                   Con descuento
                 </span>
               ) : null}
               {query ? (
-                <span className="max-w-[180px] truncate rounded-full bg-mist px-2.5 py-1.5 text-[9px] font-bold text-navy">
+                <span className="max-w-[180px] truncate rounded-full bg-mist px-2.5 py-1.5 text-[12px] font-bold text-navy">
                   “{query}”
                 </span>
               ) : null}
@@ -434,7 +434,7 @@ export function CatalogBrowser({
               <h2 className="mt-4 font-display text-2xl font-semibold text-navy">
                 No encontramos coincidencias
               </h2>
-              <p className="mt-2 max-w-sm text-[11.5px] leading-5 text-muted">
+              <p className="mt-2 max-w-sm text-[14.5px] leading-5 text-muted">
                 Prueba con otra búsqueda o elimina algunos filtros para ver más
                 productos.
               </p>

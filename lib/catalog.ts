@@ -3,12 +3,22 @@ import { cache } from "react";
 import { demoCategories, demoOrders, demoProducts } from "@/lib/data/demo";
 import { slugify } from "@/lib/format";
 import { getSupabase, getSupabaseAdmin } from "@/lib/supabase";
-import type { Category, Order, OrderStatus, Product, Review } from "@/lib/types";
+import type {
+  Category,
+  Order,
+  OrderLine,
+  OrderStatus,
+  PaymentStatus,
+  Product,
+  Review,
+  StockAlert,
+} from "@/lib/types";
 
 type CategoryRow = {
   id_categoria: number;
   nombrecategoria: string;
   descripcion: string | null;
+  estado?: boolean | null;
 };
 
 type ProductRow = {
@@ -23,6 +33,32 @@ type ProductRow = {
   id_categoria: number;
 };
 
+type SaleDetailRow = {
+  cantidad: number;
+  precio?: number | string | null;
+  subtotal?: number | string | null;
+  producto?:
+    | {
+        id_producto?: number;
+        nombre: string;
+        id_categoria?: number | null;
+        categoria?:
+          | { nombrecategoria: string }
+          | { nombrecategoria: string }[]
+          | null;
+      }
+    | {
+        id_producto?: number;
+        nombre: string;
+        id_categoria?: number | null;
+        categoria?:
+          | { nombrecategoria: string }
+          | { nombrecategoria: string }[]
+          | null;
+      }[]
+    | null;
+};
+
 type SaleRow = {
   id_ventas: number;
   fechaventa: string;
@@ -30,8 +66,34 @@ type SaleRow = {
   estado: string | null;
   direccion_entrega: string | null;
   usuarios?: { nombre: string; correo: string } | { nombre: string; correo: string }[] | null;
-  pagos?: { metodopago: string } | { metodopago: string }[] | null;
-  detalle_venta?: { cantidad: number } | { cantidad: number }[] | null;
+  pagos?:
+    | { metodopago: string; estado?: string | null }
+    | { metodopago: string; estado?: string | null }[]
+    | null;
+  detalle_venta?: SaleDetailRow | SaleDetailRow[] | null;
+};
+
+type StockAlertRow = {
+  id_alerta: number;
+  id_producto: number;
+  existencia_actual: number;
+  existencia_minima: number;
+  fecha_alerta: string;
+  estado: string | null;
+  productos?:
+    | {
+        nombre: string;
+        imagen_url: string | null;
+        existencia: number;
+        existencia_minima: number;
+      }
+    | {
+        nombre: string;
+        imagen_url: string | null;
+        existencia: number;
+        existencia_minima: number;
+      }[]
+    | null;
 };
 
 type ReviewRow = {
@@ -278,16 +340,111 @@ export async function getFeaturedProducts(limit = 8) {
   return { products: products.slice(0, limit), isDemo };
 }
 
-function normalizeStatus(status: string | null | undefined): OrderStatus {
-  const allowed: OrderStatus[] = [
-    "Pendiente",
-    "Preparando",
-    "Enviado",
-    "Entregado",
-    "Cancelado",
-  ];
+export function normalizeOrderStatus(
+  status: string | null | undefined,
+): OrderStatus {
+  const normalized = (status ?? "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
-  return allowed.find((item) => item === status) ?? "Pendiente";
+  if (
+    [
+      "completada",
+      "completado",
+      "completed",
+      "entregado",
+      "entregada",
+      "delivered",
+      "enviado",
+      "enviada",
+      "shipped",
+      "pagado",
+      "pagada",
+    ].includes(normalized)
+  ) {
+    return "Completada";
+  }
+
+  return "Pendiente";
+}
+
+export function normalizePaymentStatus(
+  status: string | null | undefined,
+): PaymentStatus {
+  const normalized = (status ?? "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  return [
+    "completado",
+    "completada",
+    "completed",
+    "pagado",
+    "pagada",
+    "aprobado",
+    "aprobada",
+  ].includes(normalized)
+    ? "Completado"
+    : "Pendiente";
+}
+
+export function normalizeDelivery(value: string | null | undefined) {
+  const delivery = value?.trim() ?? "";
+
+  if (
+    !delivery ||
+    /retiro|pickup|pick-up|sucursal|branch/i.test(delivery)
+  ) {
+    return "Envío a domicilio";
+  }
+
+  return delivery;
+}
+
+function mapSale(sale: SaleRow): Order {
+  const user = relationValue(sale.usuarios);
+  const payment = relationValue(sale.pagos);
+  const details = Array.isArray(sale.detalle_venta)
+    ? sale.detalle_venta
+    : sale.detalle_venta
+      ? [sale.detalle_venta]
+      : [];
+
+  const lines: OrderLine[] = details.map((detail) => {
+    const product = relationValue(detail.producto);
+    const category = relationValue(product?.categoria ?? null);
+    const quantity = Number(detail.cantidad ?? 0);
+    const subtotal =
+      numberValue(detail.subtotal) ||
+      numberValue(detail.precio) * quantity;
+
+    return {
+      productId: Number(product?.id_producto ?? 0),
+      productName: product?.nombre ?? "Producto San Melvin",
+      category: category?.nombrecategoria ?? "Medicamentos",
+      quantity,
+      subtotal,
+    };
+  });
+
+  return {
+    id: sale.id_ventas,
+    number: `SM-${String(sale.id_ventas).padStart(4, "0")}`,
+    customer: user?.nombre ?? "Cliente San Melvin",
+    email: user?.correo ?? "cliente@sanmelvin.com",
+    date: sale.fechaventa,
+    total: numberValue(sale.total),
+    status: normalizeOrderStatus(sale.estado),
+    paymentMethod: payment?.metodopago ?? "Tarjeta de crédito",
+    paymentStatus: normalizePaymentStatus(payment?.estado),
+    delivery: normalizeDelivery(sale.direccion_entrega),
+    items: lines.reduce((sum, line) => sum + line.quantity, 0),
+    lines,
+  };
 }
 
 async function loadOrders(): Promise<Order[]> {
@@ -298,37 +455,14 @@ async function loadOrders(): Promise<Order[]> {
     const { data, error } = await supabase
       .from("ventas")
       .select(
-        "id_ventas,fechaventa,total,estado,direccion_entrega,usuarios:usuario(nombre,correo),pagos(metodopago),detalle_venta(cantidad)",
+        "id_ventas,fechaventa,total,estado,direccion_entrega,usuarios:usuario(nombre,correo),pagos(metodopago,estado),detalle_venta(cantidad,precio,subtotal,producto(id_producto,nombre,id_categoria,categoria(nombrecategoria)))",
       )
       .order("fechaventa", { ascending: false })
-      .limit(50);
+      .limit(500);
 
     if (error || !data?.length) return demoOrders;
 
-    return (data as unknown as SaleRow[]).map((sale) => {
-      const user = Array.isArray(sale.usuarios)
-        ? sale.usuarios[0]
-        : sale.usuarios;
-      const payment = Array.isArray(sale.pagos) ? sale.pagos[0] : sale.pagos;
-      const details = Array.isArray(sale.detalle_venta)
-        ? sale.detalle_venta
-        : sale.detalle_venta
-          ? [sale.detalle_venta]
-          : [];
-
-      return {
-        id: sale.id_ventas,
-        number: `SM-${String(sale.id_ventas).padStart(4, "0")}`,
-        customer: user?.nombre ?? "Cliente San Melvin",
-        email: user?.correo ?? "cliente@sanmelvin.com",
-        date: sale.fechaventa,
-        total: numberValue(sale.total),
-        status: normalizeStatus(sale.estado),
-        paymentMethod: payment?.metodopago ?? "Tarjeta de crédito",
-        delivery: sale.direccion_entrega ?? "Envío estándar a domicilio",
-        items: details.reduce((sum, detail) => sum + Number(detail.cantidad), 0),
-      };
-    });
+    return (data as unknown as SaleRow[]).map(mapSale);
   } catch {
     return demoOrders;
   }
@@ -343,11 +477,64 @@ export async function getLowStockProducts() {
     .sort((a, b) => a.stock - b.stock);
 }
 
+function isResolvedAlert(status: string | null | undefined) {
+  const normalized = (status ?? "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  return ["atendida", "atendido", "resuelta", "resuelto", "resolved"].includes(
+    normalized,
+  );
+}
+
+async function loadStockAlerts(): Promise<StockAlert[]> {
+  const supabase = getSupabaseAdmin() ?? getSupabase();
+  if (!supabase) return [];
+
+  try {
+    const { data, error } = await supabase
+      .from("alertas_stock")
+      .select(
+        "id_alerta,id_producto,existencia_actual,existencia_minima,fecha_alerta,estado,productos:producto(nombre,imagen_url,existencia,existencia_minima)",
+      )
+      .order("fecha_alerta", { ascending: false })
+      .limit(250);
+
+    if (error || !data?.length) return [];
+
+    return (data as unknown as StockAlertRow[])
+      .filter((alert) => !isResolvedAlert(alert.estado))
+      .map((alert) => {
+        const product = relationValue(alert.productos);
+
+        return {
+          id: Number(alert.id_alerta),
+          productId: Number(alert.id_producto),
+          productName: product?.nombre ?? "Producto San Melvin",
+          productImage: product?.imagen_url || "/products/p1.jpg",
+          currentStock: Number(product?.existencia ?? alert.existencia_actual),
+          minStock: Number(product?.existencia_minima ?? alert.existencia_minima),
+          alertStock: Number(alert.existencia_actual),
+          alertMinStock: Number(alert.existencia_minima),
+          status: alert.estado ?? "Pendiente",
+          date: alert.fecha_alerta,
+        };
+      });
+  } catch {
+    return [];
+  }
+}
+
+export const getStockAlerts = cache(loadStockAlerts);
+
 export async function getAdminOverview() {
-  const [catalog, orders, lowStock] = await Promise.all([
+  const [catalog, orders, lowStock, stockAlerts] = await Promise.all([
     getCatalog(),
     getOrders(),
     getLowStockProducts(),
+    getStockAlerts(),
   ]);
 
   return {
@@ -355,6 +542,7 @@ export async function getAdminOverview() {
     categories: catalog.categories,
     orders,
     lowStock,
+    stockAlerts,
     isDemo: catalog.isDemo,
   };
 }

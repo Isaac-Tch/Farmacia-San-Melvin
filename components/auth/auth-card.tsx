@@ -6,7 +6,7 @@ type AuthCardProps = {
 
 export function AuthCard({ children }: AuthCardProps) {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#032f2c]">
+    <div className="relative min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top_left,#134e4a_0%,#082f2c_55%,#041b1a_100%)]">
       <div className="pointer-events-none absolute -left-40 -bottom-56 h-[680px] w-[680px] rounded-full border-[120px] border-[#0b7d70]/20" />
       <div className="pointer-events-none absolute -right-40 -top-52 h-[640px] w-[640px] rounded-full border-[110px] border-[#0b7d70]/20" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#0fa596]/10 blur-[120px]" />
@@ -21,7 +21,7 @@ export function AuthCard({ children }: AuthCardProps) {
           </div>
         </div>
 
-        <p className="pb-2 text-center text-[10.5px] leading-4 text-white/40">
+        <p className="pb-2 text-center text-[13.5px] leading-4 text-white/40">
           © 2026 Farmacia San Melvin. Todos los derechos reservados.
         </p>
       </div>

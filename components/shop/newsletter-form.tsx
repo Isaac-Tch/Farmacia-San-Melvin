@@ -89,7 +89,7 @@ export function NewsletterForm() {
           {message}
         </p>
       ) : (
-        <p className="mt-2.5 text-[10.5px] leading-5 text-muted">
+        <p className="mt-2.5 text-[13.5px] leading-5 text-muted">
           Consejos de salud y ofertas especiales. Sin spam, prometido.
         </p>
       )}

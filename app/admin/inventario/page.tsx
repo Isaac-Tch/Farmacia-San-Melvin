@@ -8,7 +8,13 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminInventoryPage() {
-  const { products, isDemo } = await getAdminOverview();
+  const { products, stockAlerts, isDemo } = await getAdminOverview();
 
-  return <AdminInventory products={products} isDemo={isDemo} />;
+  return (
+    <AdminInventory
+      products={products}
+      stockAlerts={stockAlerts}
+      isDemo={isDemo}
+    />
+  );
 }

@@ -17,9 +17,9 @@ export function Rating({ value, count, className = "", size = 11 }: RatingProps)
           <Icon key={index} name="star" size={size} filled={filled} />
         ))}
       </span>
-      <span className="text-[10px] font-bold text-navy">{value.toFixed(1)}</span>
+      <span className="text-[13px] font-bold text-navy">{value.toFixed(1)}</span>
       {typeof count === "number" ? (
-        <span className="text-[10px] font-medium text-muted">({count})</span>
+        <span className="text-[13px] font-medium text-muted">({count})</span>
       ) : null}
     </span>
   );

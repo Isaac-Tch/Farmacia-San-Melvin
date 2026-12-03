@@ -69,7 +69,7 @@ export function ForgotPasswordForm() {
       <h1 className="mt-7 font-sans text-[clamp(2rem,4.2vw,2.9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
         Recuperar contraseña
       </h1>
-      <p className="mx-auto mt-4 max-w-[440px] text-[13.5px] leading-6 text-white/60">
+      <p className="mx-auto mt-4 max-w-[440px] text-[16.5px] leading-6 text-white/60">
         Ingresa tu correo electrónico y te enviaremos las instrucciones para
         restablecer tu clave.
       </p>
@@ -92,7 +92,7 @@ export function ForgotPasswordForm() {
 
         {error ? (
           <div
-            className="flex items-start gap-2.5 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-3 text-[11.5px] leading-5 text-[#ffc3ce]"
+            className="flex items-start gap-2.5 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-3 text-[14.5px] leading-5 text-[#ffc3ce]"
             role="alert"
           >
             <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
@@ -115,7 +115,7 @@ export function ForgotPasswordForm() {
         </button>
       </form>
 
-      <p className="mt-6 text-[11.5px] font-medium text-white/75">
+      <p className="mt-6 text-[14.5px] font-medium text-white/75">
         ¿Recordaste tu contraseña?{" "}
         <Link href="/login" className="auth-link font-semibold">
           Inicia sesión

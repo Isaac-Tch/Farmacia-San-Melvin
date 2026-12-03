@@ -82,11 +82,11 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         <h1 className="mt-7 font-sans text-[clamp(2rem,4.2vw,2.9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
           Contraseña actualizada
         </h1>
-        <p className="mx-auto mt-4 max-w-[400px] text-[13.5px] leading-6 text-white/60">
+        <p className="mx-auto mt-4 max-w-[400px] text-[16.5px] leading-6 text-white/60">
           Tu contraseña se guardó correctamente. Te estamos redirigiendo al
           inicio de sesión…
         </p>
-        <div className="mt-8 flex items-center justify-center gap-2 text-[11px] font-semibold text-[#2ee6c8]">
+        <div className="mt-8 flex items-center justify-center gap-2 text-[14px] font-semibold text-[#2ee6c8]">
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#2ee6c8]/25 border-t-[#2ee6c8]" />
           Redirigiendo
         </div>
@@ -103,7 +103,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
       <h1 className="mt-7 font-sans text-[clamp(2rem,4.2vw,2.9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
         Nueva contraseña
       </h1>
-      <p className="mx-auto mt-4 max-w-[440px] text-[13.5px] leading-6 text-white/60">
+      <p className="mx-auto mt-4 max-w-[440px] text-[16.5px] leading-6 text-white/60">
         Crea una nueva contraseña para acceder a tu cuenta.
       </p>
 
@@ -137,13 +137,13 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           required
         />
 
-        <p className="text-center text-[10.5px] leading-4 text-white/50">
+        <p className="text-center text-[13.5px] leading-4 text-white/50">
           Mínimo 8 caracteres, incluye números y letras.
         </p>
 
         {error ? (
           <div
-            className="flex items-start gap-2.5 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-3 text-[11.5px] leading-5 text-[#ffc3ce]"
+            className="flex items-start gap-2.5 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-3 text-[14.5px] leading-5 text-[#ffc3ce]"
             role="alert"
           >
             <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
@@ -168,7 +168,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         </div>
       </form>
 
-      <p className="mt-6 text-[11.5px] font-medium text-white/75">
+      <p className="mt-6 text-[14.5px] font-medium text-white/75">
         ¿Recordaste tu contraseña?{" "}
         <Link href="/login" className="auth-link font-semibold">
           Inicia sesión

@@ -25,7 +25,7 @@ export function LogoutButton() {
       type="button"
       onClick={logout}
       disabled={loading}
-      className="flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-[9.5px] font-bold text-muted transition hover:border-coral/30 hover:bg-coral-soft hover:text-coral"
+      className="flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-[12.5px] font-bold text-muted transition hover:border-coral/30 hover:bg-coral-soft hover:text-coral"
     >
       <Icon name="logout" size={14} />
       {loading ? "Saliendo..." : "Cerrar sesión"}

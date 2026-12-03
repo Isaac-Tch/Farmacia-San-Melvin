@@ -34,7 +34,7 @@ export default function NotFound() {
       <div className="shell relative grid w-full items-center gap-10 py-14 lg:grid-cols-[1fr_.85fr]">
         <div>
           <Logo />
-          <p className="mt-8 text-[9px] font-extrabold uppercase tracking-[0.22em] text-coral">
+          <p className="mt-8 text-[12px] font-extrabold uppercase tracking-[0.22em] text-coral">
             Error 404
           </p>
           <h1 className="mt-3 font-display text-[clamp(4rem,10vw,7.5rem)] font-semibold leading-none tracking-[-0.06em] text-navy">
@@ -43,7 +43,7 @@ export default function NotFound() {
           <h2 className="mt-2 max-w-md font-display text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.04em] text-navy">
             Esta página se tomó un descanso.
           </h2>
-          <p className="mt-3 max-w-md text-[11px] leading-5 text-muted">
+          <p className="mt-3 max-w-md text-[14px] leading-5 text-muted">
             No encontramos lo que buscabas. Puede que el enlace haya cambiado o
             que el producto ya no esté disponible, pero tu bienestar sigue
             siendo nuestra prioridad.
@@ -62,7 +62,7 @@ export default function NotFound() {
 
         <div className="rounded-[26px] border border-line bg-white p-5 shadow-[0_30px_80px_-50px_rgba(11,47,74,.5)] sm:p-6">
           <div className="flex items-center justify-between border-b border-line pb-3.5">
-            <p className="text-[10px] font-extrabold text-navy">
+            <p className="text-[13px] font-extrabold text-navy">
               Quizá te interese
             </p>
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-soft text-brand">
@@ -80,10 +80,10 @@ export default function NotFound() {
                   <Icon name={suggestion.icon} size={16} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9.5px] font-extrabold text-navy transition group-hover:text-brand">
+                  <p className="text-[12.5px] font-extrabold text-navy transition group-hover:text-brand">
                     {suggestion.label}
                   </p>
-                  <p className="mt-0.5 text-[8px] text-muted">
+                  <p className="mt-0.5 text-[11px] text-muted">
                     {suggestion.description}
                   </p>
                 </div>
@@ -95,7 +95,7 @@ export default function NotFound() {
               </Link>
             ))}
           </div>
-          <p className="mt-2 rounded-xl bg-cream/80 px-3 py-2.5 text-center text-[8px] font-semibold text-muted">
+          <p className="mt-2 rounded-xl bg-cream/80 px-3 py-2.5 text-center text-[11px] font-semibold text-muted">
             ¿Necesitas ayuda? Llámanos al{" "}
             <a href="tel:+50322501100" className="font-extrabold text-brand">
               +503 2250-1100

@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <AuthSplit
-      image="/img/doctor.jpg"
-      imageAlt="Farmacéutica atendiendo una consulta en línea"
+      video="/videos/auth-register.mp4"
+      poster="/videos/auth-register.jpg"
+      videoLabel="Consulta médica y receta en una farmacia"
     >
       <AuthForm mode="register" />
     </AuthSplit>

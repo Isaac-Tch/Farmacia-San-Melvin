@@ -130,7 +130,7 @@ function SearchBox({
           placeholder="Busca medicamentos, vitaminas o cuidado de la piel..."
           aria-label="Buscar productos"
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent text-[13px] font-medium text-ink outline-none placeholder:text-[#93a1a4]"
+          className="h-full min-w-0 flex-1 bg-transparent text-[16px] font-medium text-ink outline-none placeholder:text-[#93a1a4]"
         />
         {value ? (
           <button
@@ -148,7 +148,7 @@ function SearchBox({
         ) : null}
         <button
           type="submit"
-          className="ml-2 hidden h-8 items-center rounded-full bg-navy px-3.5 text-[11px] font-bold text-white transition hover:bg-brand sm:flex"
+          className="ml-2 hidden h-8 items-center rounded-full bg-navy px-3.5 text-[14px] font-bold text-white transition hover:bg-brand sm:flex"
         >
           Buscar
         </button>
@@ -158,7 +158,7 @@ function SearchBox({
         <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_24px_60px_-24px_rgba(11,47,74,0.35)]">
           {value.trim().length < 2 ? (
             <div className="p-2">
-              <p className="px-2 pb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">
+              <p className="px-2 pb-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-muted">
                 Búsquedas populares
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -167,7 +167,7 @@ function SearchBox({
                     key={item}
                     type="button"
                     onClick={() => goToSearch(item)}
-                    className="rounded-full border border-line px-3 py-1.5 text-[11px] font-semibold text-navy transition hover:border-brand hover:bg-brand-soft"
+                    className="rounded-full border border-line px-3 py-1.5 text-[14px] font-semibold text-navy transition hover:border-brand hover:bg-brand-soft"
                   >
                     {item}
                   </button>
@@ -188,7 +188,7 @@ function SearchBox({
             </div>
           ) : visibleResults.length > 0 ? (
             <>
-              <p className="px-3 pb-1.5 pt-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">
+              <p className="px-3 pb-1.5 pt-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-muted">
                 Productos
               </p>
               {visibleResults.map((product) => (
@@ -214,7 +214,7 @@ function SearchBox({
                     <span className="block truncate text-xs font-bold text-navy">
                       {product.name}
                     </span>
-                    <span className="mt-0.5 block text-[10px] text-muted">
+                    <span className="mt-0.5 block text-[13px] text-muted">
                       {product.category}
                     </span>
                   </span>
@@ -226,7 +226,7 @@ function SearchBox({
               <button
                 type="button"
                 onClick={() => goToSearch(value)}
-                className="mt-1 flex w-full items-center justify-between rounded-xl bg-mist px-3 py-2.5 text-left text-[11px] font-bold text-navy transition hover:bg-brand-soft hover:text-brand"
+                className="mt-1 flex w-full items-center justify-between rounded-xl bg-mist px-3 py-2.5 text-left text-[14px] font-bold text-navy transition hover:bg-brand-soft hover:text-brand"
               >
                 Ver todos los resultados
                 <Icon name="arrow-right" size={14} />
@@ -240,7 +240,7 @@ function SearchBox({
               <p className="mt-2 text-xs font-bold text-navy">
                 No encontramos “{value}”
               </p>
-              <p className="mt-1 text-[11px] text-muted">
+              <p className="mt-1 text-[14px] text-muted">
                 Prueba con otra palabra o explora el catálogo.
               </p>
             </div>
@@ -275,7 +275,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
     <>
       <header className="relative z-40 bg-white">
         <div className="hidden bg-navy text-white md:block">
-          <div className="shell flex h-9 items-center justify-between text-[10.5px] font-medium text-white/70">
+          <div className="shell flex h-9 items-center justify-between text-[13.5px] font-medium text-white/70">
             <div className="flex items-center gap-5">
               <span className="flex items-center gap-1.5">
                 <Icon name="truck" size={13} className="text-mint-deep" />
@@ -324,7 +324,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
           <div className="ml-auto flex items-center gap-1 sm:gap-2 lg:gap-3">
             <Link
               href="/cuenta"
-              className="flex items-center gap-2 rounded-xl px-1.5 py-2 text-[11px] font-bold text-navy transition hover:bg-mist sm:px-3"
+              className="flex items-center gap-2 rounded-xl px-1.5 py-2 text-[14px] font-bold text-navy transition hover:bg-mist sm:px-3"
             >
               <span className="grid h-8 w-8 place-items-center rounded-full bg-mist">
                 <Icon name="user" size={16} />
@@ -334,7 +334,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
             <button
               type="button"
               onClick={openCart}
-              className="group relative flex items-center gap-2 rounded-xl px-1.5 py-2 text-[11px] font-bold text-navy transition hover:bg-brand-soft sm:px-3"
+              className="group relative flex items-center gap-2 rounded-xl px-1.5 py-2 text-[14px] font-bold text-navy transition hover:bg-brand-soft sm:px-3"
               aria-label={`Abrir carrito, ${itemCount} ${
                 itemCount === 1 ? "producto" : "productos"
               }`}
@@ -342,7 +342,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
               <span className="relative grid h-8 w-8 place-items-center rounded-full bg-brand text-white shadow-[0_6px_16px_-6px_rgba(15,118,110,.7)] transition group-hover:bg-brand-dark">
                 <Icon name="bag" size={16} />
                 {itemCount > 0 ? (
-                  <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-coral px-1 text-[9px] font-extrabold leading-none text-white ring-2 ring-white">
+                  <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-coral px-1 text-[12px] font-extrabold leading-none text-white ring-2 ring-white">
                     {itemCount > 99 ? "99+" : itemCount}
                   </span>
                 ) : null}
@@ -358,7 +358,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
           <div className="shell flex h-12 items-center gap-5 xl:gap-7">
             <Link
               href="/productos"
-              className={`flex h-full items-center gap-1.5 border-b-2 text-[11.5px] font-bold transition ${
+              className={`flex h-full items-center gap-1.5 border-b-2 text-[14.5px] font-bold transition ${
                 pathname === "/productos"
                   ? "border-brand text-brand"
                   : "border-transparent text-navy hover:text-brand"
@@ -371,21 +371,21 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
               <Link
                 key={category.id}
                 href={`/productos?categoria=${category.slug}`}
-                className="flex h-full items-center gap-1.5 border-b-2 border-transparent text-[11.5px] font-bold text-navy transition hover:border-brand/30 hover:text-brand"
+                className="flex h-full items-center gap-1.5 border-b-2 border-transparent text-[14.5px] font-bold text-navy transition hover:border-brand/30 hover:text-brand"
               >
                 {category.name}
               </Link>
             ))}
             <Link
               href="/productos?categoria=ofertas"
-              className="flex h-full items-center gap-1.5 border-b-2 border-transparent text-[11.5px] font-extrabold text-coral transition hover:border-coral"
+              className="flex h-full items-center gap-1.5 border-b-2 border-transparent text-[14.5px] font-extrabold text-coral transition hover:border-coral"
             >
               <Icon name="tag" size={14} />
               Ofertas
             </Link>
             <Link
               href="/contacto"
-              className="ml-auto flex items-center gap-2 pl-4 text-[11px] font-bold text-brand transition hover:text-brand-dark"
+              className="ml-auto flex items-center gap-2 pl-4 text-[14px] font-bold text-brand transition hover:text-brand-dark"
             >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-soft">
                 <Icon name="stethoscope" size={14} />
@@ -425,7 +425,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
             </div>
 
             <div className="mt-5 rounded-2xl bg-mist p-4">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand">
+              <p className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-brand">
                 Atención personalizada
               </p>
               <p className="mt-1.5 text-sm font-bold text-navy">
@@ -441,7 +441,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
             </div>
 
             <nav className="mt-6">
-              <p className="mb-2 px-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted">
+              <p className="mb-2 px-1 text-[13px] font-extrabold uppercase tracking-[0.18em] text-muted">
                 Tienda
               </p>
               <Link
@@ -507,7 +507,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
               Iniciar sesión
               <Icon name="arrow-right" size={16} />
             </Link>
-            <p className="mt-3 text-center text-[10px] text-muted">
+            <p className="mt-3 text-center text-[13px] text-muted">
               Farmacia San Melvin · Tu farmacia en línea de confianza.
             </p>
           </aside>

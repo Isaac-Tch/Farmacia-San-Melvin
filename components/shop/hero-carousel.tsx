@@ -110,7 +110,7 @@ export function HeroCarousel() {
 
               <div className="relative grid min-h-[510px] items-center gap-3 px-5 py-8 sm:px-8 lg:grid-cols-[1.04fr_.96fr] lg:px-12 lg:py-0 xl:px-16">
                 <div className="relative z-10 max-w-xl py-2 sm:py-5 lg:py-14">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/55 px-3.5 py-2 text-[9px] font-extrabold uppercase tracking-[0.15em] text-brand-dark shadow-sm backdrop-blur sm:text-[10px]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/55 px-3.5 py-2 text-[12px] font-extrabold uppercase tracking-[0.15em] text-brand-dark shadow-sm backdrop-blur sm:text-[13px]">
                     <Icon name="sparkles" size={13} />
                     {slide.eyebrow}
                   </span>
@@ -119,7 +119,7 @@ export function HeroCarousel() {
                     {slide.title}
                   </h1>
 
-                  <p className="mt-5 max-w-md text-[13px] font-medium leading-6 text-navy/65 sm:text-sm">
+                  <p className="mt-5 max-w-md text-[16px] font-medium leading-6 text-navy/65 sm:text-sm">
                     {slide.description}
                   </p>
 
@@ -127,7 +127,7 @@ export function HeroCarousel() {
                     <Link
                       href={slide.primaryHref}
                       tabIndex={isActive ? 0 : -1}
-                      className="btn btn-primary min-h-[46px] rounded-xl px-5 text-[11.5px]"
+                      className="btn btn-primary min-h-[46px] rounded-xl px-5 text-[14.5px]"
                     >
                       {slide.primaryLabel}
                       <Icon name="arrow-right" size={15} />
@@ -135,18 +135,18 @@ export function HeroCarousel() {
                     <Link
                       href={slide.secondaryHref}
                       tabIndex={isActive ? 0 : -1}
-                      className="btn min-h-[46px] rounded-xl border border-navy/10 bg-white/55 px-5 text-[11.5px] text-navy backdrop-blur transition hover:bg-white"
+                      className="btn min-h-[46px] rounded-xl border border-navy/10 bg-white/55 px-5 text-[14.5px] text-navy backdrop-blur transition hover:bg-white"
                     >
                       {slide.secondaryLabel}
                     </Link>
                   </div>
 
                   <div className="mt-7 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-navy/10 bg-white/70 px-3 py-2 text-[9px] font-bold text-navy/65">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-navy/10 bg-white/70 px-3 py-2 text-[12px] font-bold text-navy/65">
                       <Icon name="truck" size={13} className="text-brand" />
                       Entrega a domicilio en todo El Salvador
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-navy/10 bg-white/70 px-3 py-2 text-[9px] font-bold text-navy/65">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-navy/10 bg-white/70 px-3 py-2 text-[12px] font-bold text-navy/65">
                       <Icon name="shield" size={13} className="text-brand" />
                       Compra 100 % en línea
                     </span>
@@ -180,13 +180,13 @@ export function HeroCarousel() {
                             />
                           </span>
                           <span className="min-w-0 pt-0.5">
-                            <span className="block text-[8px] font-extrabold uppercase tracking-[0.13em] text-brand">
+                            <span className="block text-[11px] font-extrabold uppercase tracking-[0.13em] text-brand">
                               Favorito del mes
                             </span>
-                            <span className="mt-1 block truncate text-[11px] font-extrabold text-navy">
+                            <span className="mt-1 block truncate text-[14px] font-extrabold text-navy">
                               {slide.miniTitle}
                             </span>
-                            <span className="mt-0.5 block text-[11px] font-bold text-coral">
+                            <span className="mt-0.5 block text-[14px] font-bold text-coral">
                               {slide.miniPrice}
                             </span>
                           </span>
@@ -197,12 +197,12 @@ export function HeroCarousel() {
                         <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-soft text-brand">
                           <Icon name="truck" size={12} />
                         </span>
-                        <span className="text-[9px] font-bold text-navy">
+                        <span className="text-[12px] font-bold text-navy">
                           {slide.floatingLabel}
                         </span>
                       </div>
 
-                      <div className="absolute right-[1%] top-[16%] flex h-16 w-16 rotate-12 items-center justify-center rounded-full bg-coral text-center text-[10px] font-extrabold leading-tight text-white shadow-lg sm:h-[74px] sm:w-[74px]">
+                      <div className="absolute right-[1%] top-[16%] flex h-16 w-16 rotate-12 items-center justify-center rounded-full bg-coral text-center text-[13px] font-extrabold leading-tight text-white shadow-lg sm:h-[74px] sm:w-[74px]">
                         {slide.badge}
                         <br />
                         hoy

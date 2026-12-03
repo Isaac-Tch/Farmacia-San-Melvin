@@ -89,7 +89,7 @@ export default function ContactPage() {
     <>
       <section className="border-b border-line bg-[#f2f7f3]">
         <div className="shell py-10 lg:py-14">
-          <nav className="flex items-center gap-1.5 text-[9.5px] font-semibold text-muted">
+          <nav className="flex items-center gap-1.5 text-[12.5px] font-semibold text-muted">
             <Link href="/" className="transition hover:text-brand">
               Inicio
             </Link>
@@ -102,7 +102,7 @@ export default function ContactPage() {
               <h1 className="mt-3 max-w-2xl font-display text-[clamp(2.4rem,4.7vw,4.1rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-navy">
                 Conversemos. Tu salud merece tiempo.
               </h1>
-              <p className="mt-4 max-w-lg text-[12px] leading-6 text-muted">
+              <p className="mt-4 max-w-lg text-[15px] leading-6 text-muted">
                 Resuelve tus dudas, solicita una recomendación o cuéntanos cómo
                 podemos ayudarte. Atendemos desde San Salvador a todo El
                 Salvador, sin sucursales: todo el proceso es digital y con
@@ -138,19 +138,19 @@ export default function ContactPage() {
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1.5 text-[8px] font-extrabold text-brand backdrop-blur">
+                  <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1.5 text-[11px] font-extrabold text-brand backdrop-blur">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     En línea ahora
                   </span>
                   <div className="absolute inset-x-4 bottom-4 flex items-end justify-between">
                     <div>
-                      <p className="text-[9px] font-extrabold uppercase tracking-[0.15em] text-white/55">
+                      <p className="text-[12px] font-extrabold uppercase tracking-[0.15em] text-white/55">
                         Farmacia digital
                       </p>
-                      <p className="mt-1 text-[12px] font-extrabold text-white">
+                      <p className="mt-1 text-[15px] font-extrabold text-white">
                         San Salvador · El Salvador
                       </p>
-                      <p className="mt-0.5 text-[9px] text-white/55">
+                      <p className="mt-0.5 text-[12px] text-white/55">
                         Entregas en todo el país
                       </p>
                     </div>
@@ -170,10 +170,10 @@ export default function ContactPage() {
                     { day: "Domingo", time: "9:00 – 14:00" },
                   ].map((schedule) => (
                     <div key={schedule.day} className="px-2 text-center">
-                      <p className="text-[7.5px] font-bold uppercase tracking-wide text-muted">
+                      <p className="text-[10.5px] font-bold uppercase tracking-wide text-muted">
                         {schedule.day}
                       </p>
-                      <p className="mt-1 text-[8.5px] font-extrabold text-navy">
+                      <p className="mt-1 text-[11.5px] font-extrabold text-navy">
                         {schedule.time}
                       </p>
                     </div>
@@ -190,7 +190,7 @@ export default function ContactPage() {
           <div>
             <p className="eyebrow">Canales de atención</p>
             <h2 className="section-heading mt-2.5">Elige cómo contactarnos</h2>
-            <p className="mt-3 max-w-sm text-[11.5px] leading-5 text-muted">
+            <p className="mt-3 max-w-sm text-[14.5px] leading-5 text-muted">
               No importa el canal: siempre vas a encontrar a una persona real
               dispuesta a ayudarte.
             </p>
@@ -210,13 +210,13 @@ export default function ContactPage() {
                     <Icon name={card.icon} size={17} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[8px] font-extrabold uppercase tracking-[0.14em] text-muted">
+                    <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">
                       {card.label}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11px] font-extrabold text-navy">
+                    <span className="mt-0.5 block truncate text-[14px] font-extrabold text-navy">
                       {card.value}
                     </span>
-                    <span className="mt-0.5 block text-[8px] text-muted">
+                    <span className="mt-0.5 block text-[11px] text-muted">
                       {card.helper}
                     </span>
                   </span>
@@ -235,10 +235,10 @@ export default function ContactPage() {
                   <Icon name="stethoscope" size={17} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-extrabold text-navy">
+                  <p className="text-[13px] font-extrabold text-navy">
                     Asesoría farmacéutica gratuita
                   </p>
-                  <p className="mt-1 text-[9px] leading-4 text-muted">
+                  <p className="mt-1 text-[12px] leading-4 text-muted">
                     ¿No sabes qué producto elegir? Cuéntanos tu caso y te
                     orientamos con responsabilidad, sin salir de casa.
                   </p>
@@ -252,10 +252,10 @@ export default function ContactPage() {
                   <Icon name="truck" size={17} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-extrabold text-navy">
+                  <p className="text-[13px] font-extrabold text-navy">
                     Envíos a todo El Salvador
                   </p>
-                  <p className="mt-1 text-[9px] leading-4 text-muted">
+                  <p className="mt-1 text-[12px] leading-4 text-muted">
                     $4.90 de envío y gratis desde $50. Pedidos antes de las
                     3:00 p. m. salen el mismo día hábil.
                   </p>
@@ -273,7 +273,7 @@ export default function ContactPage() {
                 <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-navy">
                   Envíanos un mensaje
                 </h2>
-                <p className="mt-0.5 text-[9px] text-muted">
+                <p className="mt-0.5 text-[12px] text-muted">
                   Cuéntanos qué necesitas. Te responderemos pronto.
                 </p>
               </div>
@@ -292,7 +292,7 @@ export default function ContactPage() {
             <h2 className="section-heading mt-2.5">
               Así funciona la farmacia en línea
             </h2>
-            <p className="mt-3 text-[11.5px] leading-5 text-muted">
+            <p className="mt-3 text-[14.5px] leading-5 text-muted">
               Sin filas y sin traslados: todo el proceso ocurre en línea y tu
               pedido llega a la puerta de tu casa.
             </p>
@@ -306,10 +306,10 @@ export default function ContactPage() {
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand">
                   <Icon name={step.icon} size={20} />
                 </span>
-                <h3 className="mt-4 text-[12px] font-extrabold text-navy">
+                <h3 className="mt-4 text-[15px] font-extrabold text-navy">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-[10px] leading-5 text-muted">
+                <p className="mt-1.5 text-[13px] leading-5 text-muted">
                   {step.text}
                 </p>
               </article>
@@ -319,13 +319,13 @@ export default function ContactPage() {
             <span className="grid h-9 w-9 place-items-center rounded-full bg-mint text-brand-deep">
               <Icon name="shield" size={17} />
             </span>
-            <p className="flex-1 text-[10px] leading-5 text-navy/75">
+            <p className="flex-1 text-[13px] leading-5 text-navy/75">
               Compra protegida: tus datos y pagos viajan cifrados. No pedimos
               información médica sensible por canales públicos.
             </p>
             <Link
               href="/productos"
-              className="btn btn-primary h-10 px-4 text-[9.5px]"
+              className="btn btn-primary h-10 px-4 text-[12.5px]"
             >
               Empezar a comprar
               <Icon name="arrow-right" size={13} />
@@ -345,19 +345,19 @@ export default function ContactPage() {
           <div className="mt-7 divide-y divide-line rounded-2xl border border-line bg-white px-5">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-1">
-                <summary className="flex cursor-pointer items-center justify-between gap-4 py-4 text-[11px] font-extrabold text-navy">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 py-4 text-[14px] font-extrabold text-navy">
                   {faq.question}
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mist text-muted transition group-open:rotate-45 group-open:bg-brand-soft group-open:text-brand">
                     <Icon name="plus" size={12} />
                   </span>
                 </summary>
-                <p className="max-w-2xl pb-4 text-[10.5px] leading-5 text-muted">
+                <p className="max-w-2xl pb-4 text-[13.5px] leading-5 text-muted">
                   {faq.answer}
                 </p>
               </details>
             ))}
           </div>
-          <p className="mt-5 text-center text-[9.5px] text-muted">
+          <p className="mt-5 text-center text-[12.5px] text-muted">
             ¿No encontraste tu respuesta?{" "}
             <a
               href="https://wa.me/50370001100"
@@ -383,7 +383,7 @@ export default function ContactPage() {
             <h2 className="mt-4 font-display text-xl font-semibold tracking-[-0.03em] text-navy">
               Términos y condiciones
             </h2>
-            <div className="mt-3 space-y-3 text-[10.5px] leading-5 text-muted">
+            <div className="mt-3 space-y-3 text-[13.5px] leading-5 text-muted">
               <p>
                 Al comprar en Farmacia San Melvin aceptas que la tienda opera
                 únicamente en línea dentro de El Salvador. Los precios se
@@ -414,7 +414,7 @@ export default function ContactPage() {
             <h2 className="mt-4 font-display text-xl font-semibold tracking-[-0.03em] text-navy">
               Política de privacidad
             </h2>
-            <div className="mt-3 space-y-3 text-[10.5px] leading-5 text-muted">
+            <div className="mt-3 space-y-3 text-[13.5px] leading-5 text-muted">
               <p>
                 Usamos tus datos personales solo para procesar pedidos,
                 coordinar entregas y brindarte soporte. No vendemos ni

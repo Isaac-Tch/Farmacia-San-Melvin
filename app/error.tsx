@@ -32,7 +32,7 @@ export default function StorefrontError({
         <h1 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.03] tracking-[-0.05em] text-navy">
           Estamos cuidando este detalle.
         </h1>
-        <p className="mt-3 max-w-md text-[11px] leading-5 text-muted">
+        <p className="mt-3 max-w-md text-[14px] leading-5 text-muted">
           No pudimos mostrar esta página en este momento. Vuelve a intentarlo;
           si el problema persiste, escríbenos y te ayudamos con gusto.
         </p>
@@ -53,7 +53,7 @@ export default function StorefrontError({
         </div>
 
         {error.digest ? (
-          <p className="mt-5 text-[8px] font-semibold text-muted/70">
+          <p className="mt-5 text-[11px] font-semibold text-muted/70">
             Referencia del error: {error.digest}
           </p>
         ) : null}

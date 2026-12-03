@@ -91,14 +91,14 @@ export function CheckEmailPanel({ email }: CheckEmailPanelProps) {
       <h1 className="mt-7 font-sans text-[clamp(2rem,4.2vw,2.9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
         ¡Revisa tu correo!
       </h1>
-      <p className="mx-auto mt-4 max-w-[440px] text-[13.5px] leading-6 text-white/60">
+      <p className="mx-auto mt-4 max-w-[440px] text-[16.5px] leading-6 text-white/60">
         Hemos enviado un enlace de recuperación a tu correo electrónico.
         <br />
         Ábrelo para crear una nueva contraseña.
       </p>
 
       {email ? (
-        <span className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-2 text-[11.5px] font-semibold text-white/85">
+        <span className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-2 text-[14.5px] font-semibold text-white/85">
           <Icon name="mail" size={13} className="shrink-0 text-[#2ee6c8]" />
           <span className="truncate">{email}</span>
         </span>
@@ -111,7 +111,7 @@ export function CheckEmailPanel({ email }: CheckEmailPanelProps) {
         <Icon name="arrow-right" size={19} strokeWidth={2.2} />
       </Link>
 
-      <p className="mt-6 text-[11.5px] leading-5 text-white/75">
+      <p className="mt-6 text-[14.5px] leading-5 text-white/75">
         ¿No recibiste el correo? Revisa tu carpeta de spam.
         <br />
         <button
@@ -126,7 +126,7 @@ export function CheckEmailPanel({ email }: CheckEmailPanelProps) {
 
       {status ? (
         <p
-          className="mt-4 rounded-xl border border-[#2ee6c8]/20 bg-[#2ee6c8]/10 px-3.5 py-2.5 text-[10.5px] leading-4 text-[#aaf8ec]"
+          className="mt-4 rounded-xl border border-[#2ee6c8]/20 bg-[#2ee6c8]/10 px-3.5 py-2.5 text-[13.5px] leading-4 text-[#aaf8ec]"
           role="status"
         >
           {status}
@@ -135,7 +135,7 @@ export function CheckEmailPanel({ email }: CheckEmailPanelProps) {
 
       {error ? (
         <p
-          className="mt-4 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-2.5 text-[10.5px] leading-4 text-[#ffc3ce]"
+          className="mt-4 rounded-xl border border-coral/20 bg-coral/10 px-3.5 py-2.5 text-[13.5px] leading-4 text-[#ffc3ce]"
           role="alert"
         >
           {error}
@@ -144,12 +144,12 @@ export function CheckEmailPanel({ email }: CheckEmailPanelProps) {
 
       {process.env.NODE_ENV !== "production" && devLink ? (
         <div className="mt-5 rounded-xl border border-dashed border-white/20 bg-black/15 p-3 text-left">
-          <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/40">
+          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/40">
             Modo local · sin proveedor de correo
           </p>
           <Link
             href={devLink}
-            className="mt-1.5 inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-[#2ee6c8] underline underline-offset-2"
+            className="mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#2ee6c8] underline underline-offset-2"
           >
             Abrir enlace de recuperación de prueba
             <Icon name="arrow-up-right" size={11} />

@@ -140,3 +140,64 @@ export async function PATCH(request: Request) {
     product: data,
   });
 }
+
+export async function DELETE(request: Request) {
+  const admin = getSupabaseAdmin();
+  if (!admin) {
+    return NextResponse.json(
+      { message: "No se pudo conectar con Supabase Admin." },
+      { status: 500 },
+    );
+  }
+
+  const id = Number(new URL(request.url).searchParams.get("id"));
+  if (!id) {
+    return NextResponse.json(
+      { message: "Falta el ID del producto a eliminar." },
+      { status: 400 },
+    );
+  }
+
+  const { count: saleCount, error: saleError } = await admin
+    .from("detalle_venta")
+    .select("id_detalleventa", { count: "exact", head: true })
+    .eq("id_producto", id);
+
+  if (saleError) {
+    return NextResponse.json(
+      { message: saleError.message ?? "No se pudo validar el producto." },
+      { status: 500 },
+    );
+  }
+
+  if ((saleCount ?? 0) > 0) {
+    return NextResponse.json(
+      {
+        message:
+          "No se puede eliminar: el producto forma parte del historial de ventas. Puedes dejarlo agotado o editar su información.",
+      },
+      { status: 409 },
+    );
+  }
+
+  await Promise.all([
+    admin.from("alertas_stock").delete().eq("id_producto", id),
+    admin.from("resena").delete().eq("id_producto", id),
+  ]);
+
+  const { error } = await admin.from("producto").delete().eq("id_producto", id);
+
+  if (error) {
+    return NextResponse.json(
+      {
+        message:
+          error.code === "23503"
+            ? "No se puede eliminar porque tiene registros relacionados."
+            : error.message ?? "No se pudo eliminar el producto.",
+      },
+      { status: error.code === "23503" ? 409 : 500 },
+    );
+  }
+
+  return NextResponse.json({ message: "Producto eliminado correctamente." });
+}

@@ -77,10 +77,10 @@ export default async function HomePage() {
                 <Icon name={benefit.icon} size={17} />
               </span>
               <div>
-                <h3 className="text-[11px] font-extrabold text-navy sm:text-xs">
+                <h3 className="text-[14px] font-extrabold text-navy sm:text-xs">
                   {benefit.title}
                 </h3>
-                <p className="mt-0.5 hidden text-[10px] leading-4 text-muted sm:block">
+                <p className="mt-0.5 hidden text-[13px] leading-4 text-muted sm:block">
                   {benefit.description}
                 </p>
               </div>
@@ -99,25 +99,25 @@ export default async function HomePage() {
             <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[38px] border-white/25" />
             <div className="absolute bottom-8 right-10 h-20 w-20 rounded-full bg-[#f8d8c9]/70 blur-md" />
             <div className="relative z-10 max-w-[60%]">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.15em] text-brand">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.15em] text-brand">
                 <Icon name="sparkles" size={11} />
                 Nuevo ritual
               </span>
               <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-navy">
                 Calma que se siente en tu piel.
               </h3>
-              <p className="mt-3 max-w-[280px] text-[11.5px] leading-5 text-navy/65">
+              <p className="mt-3 max-w-[280px] text-[14.5px] leading-5 text-navy/65">
                 Una rutina suave con ceramidas y niacinamida para pieles
                 sensibles.
               </p>
               <Link
                 href="/productos?categoria=dermocosmetica"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[10px] font-extrabold text-brand shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-extrabold text-brand shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 Descubrir la rutina
                 <Icon name="arrow-right" size={13} />
               </Link>
-              <p className="mt-4 text-[8.5px] font-semibold text-navy/40">
+              <p className="mt-4 text-[11.5px] font-semibold text-navy/40">
                 *Precios especiales válidos hasta agotar stock.
               </p>
             </div>
@@ -139,24 +139,24 @@ export default async function HomePage() {
             <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/50 blur-2xl" />
             <div className="absolute -bottom-20 right-[30%] h-48 w-48 rounded-full bg-coral/20 blur-2xl" />
             <div className="relative z-10 max-w-[58%]">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.15em] text-mint-deep backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.15em] text-mint-deep backdrop-blur">
                 <Icon name="shield" size={11} />
                 Hasta 25% off
               </span>
               <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
                 Defensas que se sienten.
               </h3>
-              <p className="mt-3 max-w-[280px] text-[11.5px] leading-5 text-white/55">
+              <p className="mt-3 max-w-[280px] text-[14.5px] leading-5 text-white/55">
                 Vitaminas y minerales para acompañar tus días con más energía.
               </p>
               <Link
                 href="/productos?categoria=vitaminas"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-coral px-4 py-2.5 text-[10px] font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#e4526d]"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-coral px-4 py-2.5 text-[13px] font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#e4526d]"
               >
                 Explorar vitaminas
                 <Icon name="arrow-right" size={13} />
               </Link>
-              <div className="mt-5 flex items-center gap-2 text-[9px] text-white/40">
+              <div className="mt-5 flex items-center gap-2 text-[12px] text-white/40">
                 <Icon name="truck" size={12} />
                 Envío gratis desde $50
               </div>
@@ -178,7 +178,7 @@ export default async function HomePage() {
               <span className="grid h-6 w-6 place-items-center rounded-full bg-mint-deep text-navy">
                 <Icon name="check" size={12} />
               </span>
-              <span className="text-[9px] font-semibold text-white/80">
+              <span className="text-[12px] font-semibold text-white/80">
                 Fórmulas con respaldo farmacéutico
               </span>
             </div>
@@ -198,7 +198,7 @@ export default async function HomePage() {
                 <Link
                   key={category.slug}
                   href={`/productos?categoria=${category.slug}`}
-                  className={`rounded-full border px-3.5 py-2 text-[9.5px] font-bold transition hover:border-brand hover:bg-white hover:text-brand ${
+                  className={`rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition hover:border-brand hover:bg-white hover:text-brand ${
                     index === promoCategories.length - 1
                       ? "border-coral/30 bg-coral-soft text-coral"
                       : "border-line bg-white/70 text-navy"
@@ -209,7 +209,7 @@ export default async function HomePage() {
               ))}
               <Link
                 href="/productos?categoria=ofertas"
-                className="hidden text-[10px] font-extrabold text-navy underline-offset-4 transition hover:text-brand hover:underline sm:block"
+                className="hidden text-[13px] font-extrabold text-navy underline-offset-4 transition hover:text-brand hover:underline sm:block"
               >
                 Ver todas
               </Link>
@@ -222,7 +222,7 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-line/70 bg-white/55 px-4 py-2.5 text-center text-[10px] font-semibold text-muted">
+          <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-line/70 bg-white/55 px-4 py-2.5 text-center text-[13px] font-semibold text-muted">
             <Icon name="tag" size={13} className="text-coral" />
             Ahorra hasta {formatPrice(saved)} en esta selección de productos
           </div>
@@ -250,10 +250,10 @@ export default async function HomePage() {
                       <Icon name="stethoscope" size={18} />
                     </span>
                     <div>
-                      <p className="text-[10px] font-extrabold text-navy">
+                      <p className="text-[13px] font-extrabold text-navy">
                         Farmacéuticos certificados
                       </p>
-                      <p className="mt-0.5 text-[9px] text-muted">
+                      <p className="mt-0.5 text-[12px] text-muted">
                         Acompañándote en cada paso
                       </p>
                     </div>
@@ -267,8 +267,8 @@ export default async function HomePage() {
                   <Icon name="award" size={16} />
                 </span>
                 <div>
-                  <p className="text-[12px] font-extrabold text-navy">15+ años</p>
-                  <p className="text-[8.5px] text-muted">cuidando de ti</p>
+                  <p className="text-[15px] font-extrabold text-navy">15+ años</p>
+                  <p className="text-[11.5px] text-muted">cuidando de ti</p>
                 </div>
               </div>
             </div>
@@ -279,7 +279,7 @@ export default async function HomePage() {
             <h2 className="section-heading mt-3 max-w-lg text-balance">
               Tu bienestar no es una transacción. Es una conversación.
             </h2>
-            <p className="mt-4 max-w-lg text-[13px] leading-6 text-muted">
+            <p className="mt-4 max-w-lg text-[16px] leading-6 text-muted">
               En Farmacia San Melvin creemos que cada persona necesita algo
               distinto. Por eso combinamos productos de calidad con un equipo
               que escucha, orienta y te acompaña antes y después de tu compra.
@@ -314,7 +314,7 @@ export default async function HomePage() {
                     <h3 className="text-xs font-extrabold text-navy">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[11px] leading-5 text-muted">
+                    <p className="mt-1 text-[14px] leading-5 text-muted">
                       {item.text}
                     </p>
                   </div>
@@ -327,7 +327,7 @@ export default async function HomePage() {
                 Hablar con un especialista
                 <Icon name="arrow-right" size={15} />
               </Link>
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-2.5 text-[9.5px] font-bold text-brand shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-2.5 text-[12.5px] font-bold text-brand shadow-sm">
                 <Icon name="shield" size={14} />
                 Compra 100 % en línea y protegida
               </span>
@@ -341,7 +341,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-xl text-center">
             <p className="eyebrow justify-center">Clientes registrados</p>
             <h2 className="section-heading mt-2.5">Palabras que nos cuidan</h2>
-            <p className="mx-auto mt-3 max-w-md text-[11px] leading-5 text-muted">
+            <p className="mx-auto mt-3 max-w-md text-[14px] leading-5 text-muted">
               Solo mostramos reseñas reales de personas con una cuenta en
               Farmacia San Melvin.
             </p>
@@ -359,24 +359,24 @@ export default async function HomePage() {
                   </span>
                   <div className="flex items-center justify-between gap-3">
                     <Rating value={review.rating} size={11} />
-                    <span className="text-[8px] font-semibold text-muted">
+                    <span className="text-[11px] font-semibold text-muted">
                       {formatDate(review.date)}
                     </span>
                   </div>
-                  <blockquote className="mt-4 line-clamp-5 flex-1 text-[12px] leading-6 text-navy/75">
+                  <blockquote className="mt-4 line-clamp-5 flex-1 text-[15px] leading-6 text-navy/75">
                     “{review.comment}”
                   </blockquote>
                   <figcaption className="mt-5 flex items-center gap-2.5 border-t border-navy/[0.06] pt-4">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[10px] font-extrabold text-brand shadow-sm">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[13px] font-extrabold text-brand shadow-sm">
                       {review.userName.slice(0, 1).toUpperCase()}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-[10.5px] font-extrabold text-navy">
+                      <p className="truncate text-[13.5px] font-extrabold text-navy">
                         {review.userName}
                       </p>
                       <Link
                         href={`/productos/${review.productSlug}`}
-                        className="mt-0.5 block truncate text-[8.5px] text-muted transition hover:text-brand"
+                        className="mt-0.5 block truncate text-[11.5px] text-muted transition hover:text-brand"
                       >
                         {review.productName}
                       </Link>
@@ -395,10 +395,10 @@ export default async function HomePage() {
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-mist text-muted">
                 <Icon name="star" size={24} />
               </span>
-              <h3 className="mt-4 text-[13px] font-extrabold text-navy">
+              <h3 className="mt-4 text-[16px] font-extrabold text-navy">
                 Aún no hay opiniones publicadas
               </h3>
-              <p className="mx-auto mt-1.5 max-w-md text-[10.5px] leading-5 text-muted">
+              <p className="mx-auto mt-1.5 max-w-md text-[13.5px] leading-5 text-muted">
                 Las reseñas aparecerán aquí cuando nuestros clientes registrados
                 compartan su experiencia. No publicamos testimonios inventados.
               </p>
@@ -427,14 +427,14 @@ export default async function HomePage() {
 
           <div className="relative grid items-center gap-8 px-6 py-9 sm:px-10 lg:grid-cols-[1.05fr_.95fr] lg:px-14 lg:py-12">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-brand">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-[12px] font-extrabold uppercase tracking-[0.15em] text-brand">
                 <Icon name="mail" size={12} />
                 Comunidad San Melvin
               </span>
               <h2 className="mt-4 max-w-lg font-display text-[clamp(1.8rem,3vw,2.7rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-navy">
                 Tu bienestar, directo a tu correo.
               </h2>
-              <p className="mt-3 max-w-md text-[12px] leading-5 text-navy/60">
+              <p className="mt-3 max-w-md text-[15px] leading-5 text-navy/60">
                 Recibe consejos de nuestros farmacéuticos, novedades y
                 descuentos exclusivos. Lo importante, sin ruido.
               </p>
@@ -449,17 +449,17 @@ export default async function HomePage() {
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-coral-soft text-coral">
                     <Icon name="heart" size={15} filled />
                   </span>
-                  <span className="rounded-full bg-mint px-2 py-1 text-[8px] font-extrabold text-brand">
+                  <span className="rounded-full bg-mint px-2 py-1 text-[11px] font-extrabold text-brand">
                     NUEVO
                   </span>
                 </div>
-                <p className="mt-3 text-[10px] font-extrabold uppercase tracking-wide text-brand">
+                <p className="mt-3 text-[13px] font-extrabold uppercase tracking-wide text-brand">
                   Consejo de la semana
                 </p>
-                <p className="mt-1.5 text-[12px] font-bold leading-5 text-navy">
+                <p className="mt-1.5 text-[15px] font-bold leading-5 text-navy">
                   Cómo proteger tu barrera cutánea en climas fríos.
                 </p>
-                <p className="mt-3 flex items-center gap-1 text-[9px] font-bold text-brand">
+                <p className="mt-3 flex items-center gap-1 text-[12px] font-bold text-brand">
                   Leer artículo
                   <Icon name="arrow-right" size={10} />
                 </p>
@@ -469,17 +469,17 @@ export default async function HomePage() {
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-gold">
                     <Icon name="gift" size={15} />
                   </span>
-                  <p className="text-[9px] font-semibold text-white/55">
+                  <p className="text-[12px] font-semibold text-white/55">
                     Solo suscriptores
                   </p>
                 </div>
                 <p className="mt-3 font-display text-3xl font-semibold">
                   10% dto.
                 </p>
-                <p className="mt-1 text-[9px] leading-4 text-white/55">
+                <p className="mt-1 text-[12px] leading-4 text-white/55">
                   En tu primera compra de dermocosmética.
                 </p>
-                <span className="mt-3 block rounded-lg bg-white/10 px-2 py-1.5 text-center text-[8.5px] font-bold text-mint-deep">
+                <span className="mt-3 block rounded-lg bg-white/10 px-2 py-1.5 text-center text-[11.5px] font-bold text-mint-deep">
                   Código: PIEL10
                 </span>
               </div>

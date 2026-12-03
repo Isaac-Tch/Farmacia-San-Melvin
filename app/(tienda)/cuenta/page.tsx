@@ -15,10 +15,7 @@ export const metadata: Metadata = {
 
 const statusStyles: Record<OrderStatus, string> = {
   Pendiente: "bg-amber-50 text-amber-700",
-  Preparando: "bg-blue-50 text-blue-700",
-  Enviado: "bg-indigo-50 text-indigo-700",
-  Entregado: "bg-mint text-brand-deep",
-  Cancelado: "bg-coral-soft text-coral",
+  Completada: "bg-mint text-brand-deep",
 };
 
 export default async function AccountPage() {
@@ -34,7 +31,7 @@ export default async function AccountPage() {
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-navy sm:text-5xl">
                 Tu farmacia, más cerca de ti.
               </h1>
-              <p className="mt-4 max-w-md text-[12px] leading-6 text-muted">
+              <p className="mt-4 max-w-md text-[15px] leading-6 text-muted">
                 Inicia sesión para consultar tus pedidos, guardar tus productos
                 favoritos y disfrutar de beneficios pensados para tu bienestar.
               </p>
@@ -58,7 +55,7 @@ export default async function AccountPage() {
                     className="flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2.5"
                   >
                     <Icon name={benefit.icon} size={14} className="text-brand" />
-                    <span className="text-[9px] font-bold text-navy">
+                    <span className="text-[12px] font-bold text-navy">
                       {benefit.text}
                     </span>
                   </div>
@@ -74,10 +71,10 @@ export default async function AccountPage() {
                     <Icon name="user" size={20} />
                   </span>
                   <div>
-                    <p className="text-[11px] font-extrabold text-navy">
+                    <p className="text-[14px] font-extrabold text-navy">
                       Tu cuenta San Melvin
                     </p>
-                    <p className="mt-0.5 text-[8.5px] text-muted">
+                    <p className="mt-0.5 text-[11.5px] text-muted">
                       Siempre disponible para ti
                     </p>
                   </div>
@@ -90,7 +87,7 @@ export default async function AccountPage() {
                   ].map((item) => (
                     <p
                       key={item}
-                      className="flex items-center gap-2 text-[9.5px] font-semibold text-navy/70"
+                      className="flex items-center gap-2 text-[12.5px] font-semibold text-navy/70"
                     >
                       <Icon
                         name="check-circle"
@@ -102,7 +99,7 @@ export default async function AccountPage() {
                   ))}
                 </div>
                 <div className="mt-5 rounded-xl bg-mist p-3">
-                  <p className="text-[8.5px] font-bold leading-4 text-muted">
+                  <p className="text-[11.5px] font-bold leading-4 text-muted">
                     Protegemos tus datos y tu historial de compras. Si necesitas
                     ayuda con tu cuenta, escríbenos desde la página de contacto.
                   </p>
@@ -134,7 +131,7 @@ export default async function AccountPage() {
     .slice(0, 4);
   const displayedOrders = userOrders;
   const totalSpent = displayedOrders
-    .filter((order) => order.status !== "Cancelado")
+    .filter((order) => order.status === "Completada")
     .reduce((sum, order) => sum + order.total, 0);
 
   return (
@@ -147,25 +144,25 @@ export default async function AccountPage() {
                 {initials(user.name)}
               </span>
               <div>
-                <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-brand">
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-brand">
                   Mi cuenta · {user.role}
                 </p>
                 <h1 className="mt-1 font-display text-[clamp(1.9rem,3.5vw,2.8rem)] font-semibold leading-none tracking-[-0.04em] text-navy">
                   Hola, {firstName}.
                 </h1>
-                <p className="mt-1.5 text-[10px] text-muted">{user.email}</p>
+                <p className="mt-1.5 text-[13px] text-muted">{user.email}</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {user.role === "Administrador" ? (
-                <Link href="/admin" className="btn btn-dark h-9 rounded-lg text-[9.5px]">
+                <Link href="/admin" className="btn btn-dark h-9 rounded-lg text-[12.5px]">
                   <Icon name="grid" size={13} />
                   Panel de administración
                 </Link>
               ) : null}
               <Link
                 href="/productos"
-                className="btn btn-primary h-9 rounded-lg text-[9.5px]"
+                className="btn btn-primary h-9 rounded-lg text-[12.5px]"
               >
                 Seguir comprando
                 <Icon name="arrow-right" size={13} />
@@ -213,7 +210,7 @@ export default async function AccountPage() {
                   <Icon name={stat.icon} size={15} />
                 </span>
                 <p className="mt-3 text-lg font-extrabold text-navy">{stat.value}</p>
-                <p className="mt-0.5 text-[8.5px] font-semibold text-muted">
+                <p className="mt-0.5 text-[11.5px] font-semibold text-muted">
                   {stat.label}
                 </p>
               </div>
@@ -226,14 +223,14 @@ export default async function AccountPage() {
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-4 sm:px-5">
               <div>
-                <h2 className="text-[11.5px] font-extrabold text-navy">
+                <h2 className="text-[14.5px] font-extrabold text-navy">
                   Mis pedidos recientes
                 </h2>
-                <p className="mt-0.5 text-[8.5px] text-muted">
+                <p className="mt-0.5 text-[11.5px] text-muted">
                   Sigue el estado de tus compras.
                 </p>
               </div>
-              <span className="rounded-full bg-mist px-2.5 py-1 text-[8px] font-bold text-muted">
+              <span className="rounded-full bg-mist px-2.5 py-1 text-[11px] font-bold text-muted">
                 {displayedOrders.length} pedidos
               </span>
             </div>
@@ -243,16 +240,16 @@ export default async function AccountPage() {
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-mist text-brand">
                     <Icon name="package" size={20} />
                   </span>
-                  <p className="text-[11px] font-extrabold text-navy">
+                  <p className="text-[14px] font-extrabold text-navy">
                     Aún no tienes pedidos
                   </p>
-                  <p className="max-w-xs text-[8.5px] leading-4 text-muted">
+                  <p className="max-w-xs text-[11.5px] leading-4 text-muted">
                     Cuando realices tu primera compra, aquí podrás seguir el
                     estado y el historial de tus pedidos.
                   </p>
                   <Link
                     href="/productos"
-                    className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[8.5px] font-extrabold text-white transition hover:bg-brand-dark"
+                    className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[11.5px] font-extrabold text-white transition hover:bg-brand-dark"
                   >
                     Explorar productos
                     <Icon name="arrow-right" size={11} />
@@ -269,10 +266,10 @@ export default async function AccountPage() {
                         <Icon name="package" size={16} />
                       </span>
                       <div>
-                        <p className="text-[10.5px] font-extrabold text-navy">
+                        <p className="text-[13.5px] font-extrabold text-navy">
                           {order.number}
                         </p>
-                        <p className="mt-0.5 text-[8.5px] text-muted">
+                        <p className="mt-0.5 text-[11.5px] text-muted">
                           {formatDate(order.date)} · {order.items}{" "}
                           {order.items === 1 ? "producto" : "productos"}
                         </p>
@@ -280,11 +277,11 @@ export default async function AccountPage() {
                     </div>
                     <div className="flex items-center gap-3 sm:ml-auto">
                       <span
-                        className={`rounded-full px-2 py-1 text-[8px] font-bold ${statusStyles[order.status]}`}
+                        className={`rounded-full px-2 py-1 text-[11px] font-bold ${statusStyles[order.status]}`}
                       >
                         {order.status}
                       </span>
-                      <span className="text-[11px] font-extrabold text-navy">
+                      <span className="text-[14px] font-extrabold text-navy">
                         {formatPrice(order.total)}
                       </span>
                     </div>
@@ -293,7 +290,7 @@ export default async function AccountPage() {
               )}
             </div>
             <div className="border-t border-line bg-cream/40 px-4 py-3 sm:px-5">
-              <p className="flex items-center gap-1.5 text-[8.5px] text-muted">
+              <p className="flex items-center gap-1.5 text-[11.5px] text-muted">
                 <Icon name="help" size={11} className="text-brand" />
                 ¿Necesitas ayuda con un pedido?{" "}
                 <Link href="/contacto" className="font-bold text-brand">
@@ -310,18 +307,18 @@ export default async function AccountPage() {
                   <Icon name="alert" size={16} />
                 </span>
                 <div className="flex-1">
-                  <p className="text-[10.5px] font-extrabold text-navy">
+                  <p className="text-[13.5px] font-extrabold text-navy">
                     Hay {lowStock.length}{" "}
                     {lowStock.length === 1 ? "producto" : "productos"} con stock
                     bajo
                   </p>
-                  <p className="mt-0.5 text-[9px] text-muted">
+                  <p className="mt-0.5 text-[12px] text-muted">
                     Revisa las alertas de inventario y programa reposiciones.
                   </p>
                 </div>
                 <Link
                   href="/admin/inventario"
-                  className="text-[9px] font-extrabold text-amber-700 underline-offset-2 hover:underline"
+                  className="text-[12px] font-extrabold text-amber-700 underline-offset-2 hover:underline"
                 >
                   Revisar inventario
                 </Link>
@@ -333,10 +330,10 @@ export default async function AccountPage() {
         <aside className="space-y-4">
           <section className="rounded-2xl border border-line bg-white p-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-[10.5px] font-extrabold text-navy">
+              <h2 className="text-[13.5px] font-extrabold text-navy">
                 Datos personales
               </h2>
-              <span className="rounded-full bg-mint px-2 py-1 text-[8px] font-bold text-brand">
+              <span className="rounded-full bg-mint px-2 py-1 text-[11px] font-bold text-brand">
                 Verificado
               </span>
             </div>
@@ -347,10 +344,10 @@ export default async function AccountPage() {
                 { label: "Tipo de cuenta", value: user.role },
               ].map((item) => (
                 <div key={item.label}>
-                  <p className="text-[8px] font-bold uppercase tracking-wide text-muted">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-muted">
                     {item.label}
                   </p>
-                  <p className="mt-0.5 truncate text-[10px] font-semibold text-navy">
+                  <p className="mt-0.5 truncate text-[13px] font-semibold text-navy">
                     {item.value}
                   </p>
                 </div>
@@ -358,7 +355,7 @@ export default async function AccountPage() {
             </div>
             <Link
               href="/contacto"
-              className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[9px] font-bold text-brand transition hover:text-brand-dark"
+              className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[12px] font-bold text-brand transition hover:text-brand-dark"
             >
               Actualizar mis datos
               <Icon name="arrow-right" size={11} />
@@ -373,22 +370,22 @@ export default async function AccountPage() {
             <p className="mt-3 font-display text-2xl font-semibold">
               Beneficio del mes
             </p>
-            <p className="mt-1 text-[9px] leading-4 text-white/55">
+            <p className="mt-1 text-[12px] leading-4 text-white/55">
               Usa tu código en la tienda en línea y obtén 10% en tu próxima
               compra de dermocosmética.
             </p>
             <div className="mt-3 rounded-lg border border-dashed border-white/20 bg-white/5 px-3 py-2 text-center">
-              <p className="text-[8px] font-bold uppercase tracking-[0.16em] text-white/40">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
                 Código
               </p>
-              <p className="mt-0.5 text-[12px] font-extrabold text-mint-deep">
+              <p className="mt-0.5 text-[15px] font-extrabold text-mint-deep">
                 PIEL10
               </p>
             </div>
           </section>
 
           <section className="rounded-2xl border border-line bg-white p-5">
-            <h2 className="text-[10.5px] font-extrabold text-navy">
+            <h2 className="text-[13.5px] font-extrabold text-navy">
               Enlaces rápidos
             </h2>
             <div className="mt-3 space-y-1">
@@ -417,7 +414,7 @@ export default async function AccountPage() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-[9.5px] font-semibold text-navy transition hover:bg-mist hover:text-brand"
+                  className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-[12.5px] font-semibold text-navy transition hover:bg-mist hover:text-brand"
                 >
                   <Icon name={link.icon} size={14} className="text-muted" />
                   {link.label}

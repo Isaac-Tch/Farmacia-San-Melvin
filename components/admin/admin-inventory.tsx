@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { Icon } from "@/components/ui/icons";
 import { formatPrice } from "@/lib/format";
-import type { Product } from "@/lib/types";
+import type { Product, StockAlert } from "@/lib/types";
 
 type AdminInventoryProps = {
   products: Product[];
+  stockAlerts: StockAlert[];
   isDemo: boolean;
 };
 
@@ -46,13 +48,21 @@ function stateFor(product: Product) {
   };
 }
 
-export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
+export function AdminInventory({
+  products,
+  stockAlerts,
+  isDemo,
+}: AdminInventoryProps) {
+  const router = useRouter();
   const [items, setItems] = useState(products);
+  const [alerts, setAlerts] = useState(stockAlerts);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterKey>("todos");
   const [category, setCategory] = useState("todas");
   const [restockId, setRestockId] = useState<number | null>(null);
   const [quantity, setQuantity] = useState("20");
+  const [saving, setSaving] = useState(false);
+  const [resolving, setResolving] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const selected = items.find((product) => product.id === restockId) ?? null;
@@ -75,6 +85,8 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
     const timeout = window.setTimeout(() => setToast(null), 4000);
     return () => window.clearTimeout(timeout);
   }, [toast]);
+
+
 
   const categories = useMemo(
     () => Array.from(new Set(items.map((product) => product.category))),
@@ -195,25 +207,125 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
     setRestockId(product.id);
   };
 
-  const submitRestock = (event: FormEvent<HTMLFormElement>) => {
+  const submitRestock = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!selected) return;
-    const delta = Number(quantity);
+    if (!selected || saving) return;
+    const delta = Math.round(Number(quantity));
     if (!Number.isFinite(delta) || delta <= 0) return;
 
-    setItems((current) =>
-      current.map((product) =>
-        product.id === selected.id
-          ? { ...product, stock: product.stock + Math.round(delta) }
-          : product,
-      ),
-    );
-    setToast(
-      `Entrada registrada: +${Math.round(delta)} unidades de ${selected.name}.${
-        isDemo ? " Cambio solo en esta sesión demo." : ""
-      }`,
-    );
-    setRestockId(null);
+    if (isDemo) {
+      setItems((current) =>
+        current.map((product) =>
+          product.id === selected.id
+            ? { ...product, stock: product.stock + delta }
+            : product,
+        ),
+      );
+      setToast(
+        `Entrada registrada: +${delta} unidades de ${selected.name}. Cambio solo en esta sesión demo.`,
+      );
+      setRestockId(null);
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const response = await fetch("/api/admin/inventario", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "restock",
+          productId: selected.id,
+          quantity: delta,
+        }),
+      });
+      const data = (await response.json()) as {
+        message?: string;
+        product?: { existencia: number };
+        resolvedAlerts?: number;
+      };
+
+      if (!response.ok) {
+        throw new Error(data.message ?? "No se pudo reponer el producto.");
+      }
+
+      setItems((current) =>
+        current.map((product) =>
+          product.id === selected.id
+            ? {
+                ...product,
+                stock: Number(data.product?.existencia ?? product.stock + delta),
+              }
+            : product,
+        ),
+      );
+      if (data.resolvedAlerts) {
+        setAlerts((current) =>
+          current.filter((alert) => alert.productId !== selected.id),
+        );
+      }
+      setToast(data.message ?? `Entrada registrada para ${selected.name}.`);
+      setRestockId(null);
+      router.refresh();
+    } catch (error) {
+      setToast(
+        error instanceof Error
+          ? error.message
+          : "Ocurrió un error al registrar la entrada.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const resolveAlert = async (alert: StockAlert) => {
+    if (resolving !== null) return;
+
+    if (isDemo) {
+      setAlerts((current) => current.filter((item) => item.id !== alert.id));
+      setToast(`Alerta de ${alert.productName} marcada como atendida.`);
+      return;
+    }
+
+    setResolving(alert.id);
+    try {
+      const response = await fetch("/api/admin/inventario", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "resolve-alert",
+          alertId: alert.id,
+          productId: alert.productId,
+        }),
+      });
+      const data = (await response.json()) as { message?: string };
+
+      if (!response.ok) {
+        throw new Error(data.message ?? "No se pudo resolver la alerta.");
+      }
+
+      setAlerts((current) => current.filter((item) => item.id !== alert.id));
+      setToast(data.message ?? "Alerta marcada como atendida.");
+      router.refresh();
+    } catch (error) {
+      setToast(
+        error instanceof Error
+          ? error.message
+          : "Ocurrió un error al resolver la alerta.",
+      );
+    } finally {
+      setResolving(null);
+    }
+  };
+
+  const restockAlert = (alert: StockAlert) => {
+    const product = items.find((item) => item.id === alert.productId);
+    if (product) {
+      openRestock(product);
+      return;
+    }
+
+    setToast("El producto de esta alerta ya no está disponible en el catálogo.");
   };
 
   const nextStock = selected
@@ -227,7 +339,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Almacén</p>
             {isDemo ? (
-              <span className="rounded-full bg-amber-50 px-2 py-1 text-[8px] font-extrabold text-amber-700">
+              <span className="rounded-full bg-amber-50 px-2 py-1 text-[11px] font-extrabold text-amber-700">
                 Datos de demostración
               </span>
             ) : null}
@@ -235,7 +347,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
           <h1 className="mt-2 font-display text-[clamp(1.65rem,2.8vw,2.15rem)] font-semibold leading-tight tracking-[-0.04em] text-navy">
             Inventario
           </h1>
-          <p className="mt-1 max-w-lg text-[10.5px] leading-5 text-muted">
+          <p className="mt-1 max-w-lg text-[13.5px] leading-5 text-muted">
             Controla existencias, detecta faltantes y registra nuevas entradas
             de mercadería.
           </p>
@@ -244,7 +356,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
           <button
             type="button"
             onClick={exportCsv}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[9px] font-bold text-navy transition hover:border-brand/30 hover:text-brand"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[12px] font-bold text-navy transition hover:border-brand/30 hover:text-brand"
           >
             <Icon name="download" size={13} />
             Exportar inventario
@@ -253,7 +365,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
             type="button"
             onClick={() => openRestock(lowStock[0] ?? items[0])}
             disabled={!items.length}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-[9px] font-extrabold text-white shadow-[0_10px_20px_-12px_rgba(15,118,110,.7)] transition hover:bg-brand-dark disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-[12px] font-extrabold text-white shadow-[0_10px_20px_-12px_rgba(15,118,110,.7)] transition hover:bg-brand-dark disabled:opacity-50"
           >
             <Icon name="plus" size={13} />
             Registrar entrada
@@ -305,20 +417,100 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                 <Icon name={card.icon} size={15} />
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[8px] font-bold uppercase tracking-[0.08em] text-muted">
+                <p className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
                   {card.label}
                 </p>
-                <p className="mt-0.5 text-[17px] font-extrabold leading-tight tracking-tight text-navy">
+                <p className="mt-0.5 text-[19px] font-extrabold leading-tight tracking-tight text-navy">
                   {card.value}
                 </p>
               </div>
             </div>
-            <p className="mt-2 border-t border-line/60 pt-2 text-[7.5px] text-muted">
+            <p className="mt-2 border-t border-line/60 pt-2 text-[10.5px] text-muted">
               {card.helper}
             </p>
           </article>
         ))}
       </div>
+
+      {alerts.length > 0 ? (
+        <section className="rounded-2xl bg-gradient-to-br from-[#fff7ed] via-white to-white p-3.5 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-coral-soft text-coral">
+                <Icon name="alert" size={15} />
+              </span>
+              <div>
+                <h2 className="text-[14px] font-extrabold text-navy">
+                  Alertas de stock activas
+                </h2>
+                <p className="mt-0.5 text-[12px] leading-4 text-muted">
+                  Registros pendientes de <code>alertas_stock</code>. Repón o
+                  marca cada alerta como atendida.
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex w-fit items-center gap-1 rounded-full bg-coral-soft px-2.5 py-1 text-[13px] font-extrabold text-coral">
+              {alerts.length} {alerts.length === 1 ? "alerta" : "alertas"}
+            </span>
+          </div>
+
+          <div className="mt-3 grid gap-2 lg:grid-cols-2">
+            {alerts.slice(0, 6).map((alert) => (
+              <article
+                key={alert.id}
+                className="flex flex-col gap-2 rounded-xl bg-white p-3 shadow-[0_2px_8px_rgba(11,47,74,0.04)] sm:flex-row sm:items-center"
+              >
+                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-sand">
+                  <Image
+                    src={alert.productImage}
+                    alt=""
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="line-clamp-1 text-[13px] font-bold text-navy">
+                    {alert.productName}
+                  </p>
+                  <p className="mt-1 text-[12px] leading-4 text-muted">
+                    Alerta con {alert.alertStock} u. · mínimo{" "}
+                    {alert.alertMinStock} u. · existencia actual{" "}
+                    <span className="font-extrabold text-navy">
+                      {alert.currentStock} u.
+                    </span>
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => restockAlert(alert)}
+                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-brand px-2.5 text-[12px] font-extrabold text-white transition hover:bg-brand-dark"
+                  >
+                    <Icon name="plus" size={10} />
+                    Reponer
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => resolveAlert(alert)}
+                    disabled={resolving === alert.id}
+                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-mint px-2.5 text-[12px] font-bold text-brand-deep transition hover:bg-mint-deep disabled:opacity-50"
+                  >
+                    <Icon name="check" size={10} />
+                    {resolving === alert.id ? "Guardando..." : "Atendida"}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {alerts.length > 6 ? (
+            <p className="mt-2 text-[12px] font-semibold text-muted">
+              Mostrando 6 de {alerts.length} alertas activas.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
       {lowStock.length + outOfStock.length > 0 ? (
         <div className="flex flex-col gap-3 rounded-2xl border border-amber-200/70 bg-gradient-to-r from-amber-50 via-[#fffaf0] to-white p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
@@ -327,14 +519,14 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
               <Icon name="alert" size={15} />
             </span>
             <div>
-              <p className="text-[9.5px] font-extrabold text-amber-900">
+              <p className="text-[12.5px] font-extrabold text-amber-900">
                 {lowStock.length + outOfStock.length}{" "}
                 {lowStock.length + outOfStock.length === 1
                   ? "producto necesita"
                   : "productos necesitan"}{" "}
                 tu atención
               </p>
-              <p className="mt-0.5 text-[8px] leading-4 text-amber-800/70">
+              <p className="mt-0.5 text-[11px] leading-4 text-amber-800/70">
                 Repón los artículos con stock bajo para no perder ventas.
                 {outOfStock.length
                   ? ` ${outOfStock.length} ya están agotados.`
@@ -346,7 +538,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
             <button
               type="button"
               onClick={() => setFilter("bajo")}
-              className="rounded-lg bg-amber-500 px-3 py-1.5 text-[8px] font-extrabold text-white transition hover:bg-amber-600"
+              className="rounded-lg bg-amber-500 px-3 py-1.5 text-[11px] font-extrabold text-white transition hover:bg-amber-600"
             >
               Revisar alertas
             </button>
@@ -354,7 +546,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
               <button
                 type="button"
                 onClick={() => openRestock(lowStock[0])}
-                className="rounded-lg border border-amber-300/70 bg-white px-3 py-1.5 text-[8px] font-bold text-amber-800 transition hover:bg-amber-50"
+                className="rounded-lg border border-amber-300/70 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-800 transition hover:bg-amber-50"
               >
                 Reponer {lowStock[0].stock} u.
               </button>
@@ -373,7 +565,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                     key={item.key}
                     type="button"
                     onClick={() => setFilter(item.key)}
-                    className={`shrink-0 rounded-full px-2.5 py-1.5 text-[8.5px] font-bold transition ${
+                    className={`shrink-0 rounded-full px-2.5 py-1.5 text-[11.5px] font-bold transition ${
                       filter === item.key
                         ? "bg-white text-navy shadow-sm"
                         : "text-muted hover:text-navy"
@@ -395,14 +587,14 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Buscar producto..."
-                    className="h-9 w-full rounded-lg border border-line bg-[#fafcfb] pl-9 pr-3 text-[9px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:border-brand/30 focus:bg-white focus:ring-4 focus:ring-brand/5 sm:w-[180px]"
+                    className="h-9 w-full rounded-lg border border-line bg-[#fafcfb] pl-9 pr-3 text-[12px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:border-brand/30 focus:bg-white focus:ring-4 focus:ring-brand/5 sm:w-[180px]"
                   />
                 </label>
                 <select
                   value={category}
                   onChange={(event) => setCategory(event.target.value)}
                   aria-label="Filtrar por categoría"
-                  className="h-9 rounded-lg border border-line bg-[#fafcfb] px-2.5 text-[9px] font-semibold text-navy outline-none transition focus:border-brand/30"
+                  className="h-9 rounded-lg border border-line bg-[#fafcfb] px-2.5 text-[12px] font-semibold text-navy outline-none transition focus:border-brand/30"
                 >
                   <option value="todas">Todas</option>
                   {categories.map((item) => (
@@ -417,7 +609,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
             <div className="overflow-x-auto rounded-xl border border-line/70">
               <table className="w-full min-w-[660px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-line/70 bg-[#fafcfb] text-[7.5px] font-extrabold uppercase tracking-[0.12em] text-muted">
+                  <tr className="border-b border-line/70 bg-[#fafcfb] text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-muted">
                     <th className="px-3 py-2.5">Producto</th>
                     <th className="px-2.5 py-2.5">Existencia</th>
                     <th className="px-2.5 py-2.5">Mínimo</th>
@@ -455,10 +647,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                               />
                             </span>
                             <div className="min-w-0">
-                              <p className="max-w-[170px] truncate text-[9.5px] font-bold text-navy">
+                              <p className="max-w-[170px] truncate text-[12.5px] font-bold text-navy">
                                 {product.name}
                               </p>
-                              <p className="mt-0.5 text-[7px] text-muted">
+                              <p className="mt-0.5 text-[10px] text-muted">
                                 {product.category} · #{String(product.id).padStart(3, "0")}
                               </p>
                             </div>
@@ -467,11 +659,11 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                         <td className="px-2.5 py-2.5">
                           <div className="w-[100px]">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[9px] font-extrabold text-navy">
+                              <span className="text-[12px] font-extrabold text-navy">
                                 {product.stock} u.
                               </span>
                               <span
-                                className={`text-[6.5px] font-bold ${
+                                className={`text-[9.5px] font-bold ${
                                   product.stock <= product.minStock
                                     ? "text-amber-700"
                                     : "text-muted"
@@ -489,13 +681,13 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                           </div>
                         </td>
                         <td className="px-2.5 py-2.5">
-                          <span className="text-[8.5px] font-semibold text-navy/70">
+                          <span className="text-[11.5px] font-semibold text-navy/70">
                             {product.minStock} u.
                           </span>
                         </td>
                         <td className="px-2.5 py-2.5">
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[7px] font-extrabold ${state.className}`}
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-extrabold ${state.className}`}
                           >
                             <span
                               className={`h-1 w-1 rounded-full ${state.dot}`}
@@ -505,12 +697,12 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                         </td>
                         <td className="px-2.5 py-2.5">
                           {suggestion > 0 ? (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-[#f3f7f7] px-2 py-1 text-[7.5px] font-bold text-navy/70">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[#f3f7f7] px-2 py-1 text-[10.5px] font-bold text-navy/70">
                               <Icon name="plus" size={9} />
                               {suggestion} u.
                             </span>
                           ) : (
-                            <span className="text-[7.5px] text-muted">
+                            <span className="text-[10.5px] text-muted">
                               Sin reposición
                             </span>
                           )}
@@ -519,7 +711,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                           <button
                             type="button"
                             onClick={() => openRestock(product)}
-                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[7.5px] font-extrabold transition ${
+                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[10.5px] font-extrabold transition ${
                               suggestion > 0
                                 ? "bg-brand text-white hover:bg-brand-dark"
                                 : "border border-line text-navy hover:border-brand/30 hover:text-brand"
@@ -540,10 +732,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-mist text-muted">
                     <Icon name="search" size={18} />
                   </span>
-                  <p className="text-[10px] font-extrabold text-navy">
+                  <p className="text-[13px] font-extrabold text-navy">
                     Sin resultados
                   </p>
-                  <p className="max-w-xs text-[8.5px] leading-4 text-muted">
+                  <p className="max-w-xs text-[11.5px] leading-4 text-muted">
                     No hay productos que coincidan con este filtro.
                   </p>
                   <button
@@ -553,7 +745,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                       setFilter("todos");
                       setCategory("todas");
                     }}
-                    className="mt-1 rounded-lg bg-brand px-3 py-1.5 text-[8px] font-extrabold text-white"
+                    className="mt-1 rounded-lg bg-brand px-3 py-1.5 text-[11px] font-extrabold text-white"
                   >
                     Ver todo
                   </button>
@@ -561,7 +753,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
               ) : null}
             </div>
 
-            <p className="text-[8px] text-muted">
+            <p className="text-[11px] text-muted">
               Mostrando <span className="font-bold text-navy">{filtered.length}</span>{" "}
               de <span className="font-bold text-navy">{items.length}</span>{" "}
               referencias · Valor filtrado:{" "}
@@ -581,10 +773,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
           <article className="rounded-2xl border border-line bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-[13px] font-extrabold text-navy">
+                <h2 className="text-[16px] font-extrabold text-navy">
                   Salud del inventario
                 </h2>
-                <p className="mt-1 text-[9px] text-muted">
+                <p className="mt-1 text-[12px] text-muted">
                   Estado general del almacén
                 </p>
               </div>
@@ -605,10 +797,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                 />
                 <div className="absolute inset-[12px] grid place-items-center rounded-full bg-white">
                   <div className="text-center">
-                    <p className="text-[20px] font-extrabold leading-none text-navy">
+                    <p className="text-[22px] font-extrabold leading-none text-navy">
                       {healthyPct}%
                     </p>
-                    <p className="mt-0.5 text-[6.5px] font-semibold uppercase tracking-wider text-muted">
+                    <p className="mt-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-muted">
                       óptimo
                     </p>
                   </div>
@@ -641,10 +833,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                       style={{ backgroundColor: item.color }}
                     />
                     <div>
-                      <p className="text-[8.5px] font-bold text-navy">
+                      <p className="text-[11.5px] font-bold text-navy">
                         {item.value} productos
                       </p>
-                      <p className="text-[7px] text-muted">
+                      <p className="text-[10px] text-muted">
                         {item.label} · {item.pct}%
                       </p>
                     </div>
@@ -657,7 +849,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-brand">
                 <Icon name="sparkles" size={13} />
               </span>
-              <p className="text-[7.5px] leading-4 text-muted">
+              <p className="text-[10.5px] leading-4 text-muted">
                 {healthyPct >= 80
                   ? "Tu inventario está saludable. Mantén las alertas bajo control para seguir así."
                   : "Prioriza la reposición de los productos en amarillo y rojo para recuperar un nivel óptimo."}
@@ -668,10 +860,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
           <article className="rounded-2xl border border-line bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-[13px] font-extrabold text-navy">
+                <h2 className="text-[16px] font-extrabold text-navy">
                   Existencias por categoría
                 </h2>
-                <p className="mt-1 text-[9px] text-muted">
+                <p className="mt-1 text-[12px] text-muted">
                   Unidades disponibles
                 </p>
               </div>
@@ -684,10 +876,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
               {categorySummary.map((categoryItem) => (
                 <div key={categoryItem.name}>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-[8.5px] font-bold text-navy/80">
+                    <span className="truncate text-[11.5px] font-bold text-navy/80">
                       {categoryItem.name}
                     </span>
-                    <span className="shrink-0 text-[7.5px] font-extrabold text-navy">
+                    <span className="shrink-0 text-[10.5px] font-extrabold text-navy">
                       {categoryItem.units} u.
                     </span>
                   </div>
@@ -704,7 +896,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                       }}
                     />
                   </div>
-                  <p className="mt-1 text-[6.5px] text-muted">
+                  <p className="mt-1 text-[9.5px] text-muted">
                     {categoryItem.products} referencias
                     {categoryItem.alerts
                       ? ` · ${categoryItem.alerts} con alerta`
@@ -728,7 +920,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
           <div className="relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-[24px] bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-[24px] sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-1 text-[7.5px] font-extrabold uppercase tracking-wider text-brand">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-brand">
                   <Icon name="boxes" size={9} />
                   Entrada de inventario
                 </span>
@@ -757,10 +949,10 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                 />
               </span>
               <div className="min-w-0">
-                <p className="line-clamp-2 text-[9.5px] font-bold text-navy">
+                <p className="line-clamp-2 text-[12.5px] font-bold text-navy">
                   {selected.name}
                 </p>
-                <p className="mt-1 text-[7.5px] text-muted">
+                <p className="mt-1 text-[10.5px] text-muted">
                   Existencia actual:{" "}
                   <span className="font-extrabold text-navy">
                     {selected.stock} u.
@@ -772,7 +964,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
 
             <form onSubmit={submitRestock} className="mt-4 space-y-3">
               <label className="block">
-                <span className="mb-1 block text-[8px] font-extrabold uppercase tracking-wider text-muted">
+                <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-wider text-muted">
                   Unidades a ingresar
                 </span>
                 <input
@@ -781,7 +973,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                   type="number"
                   min="1"
                   step="1"
-                  className="field !min-h-10 !rounded-lg !py-2 !text-[11px]"
+                  className="field !min-h-10 !rounded-lg !py-2 !text-[14px]"
                   autoFocus
                 />
               </label>
@@ -792,7 +984,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
                     key={value}
                     type="button"
                     onClick={() => setQuantity(String(value))}
-                    className={`rounded-lg border px-2.5 py-1.5 text-[8px] font-bold transition ${
+                    className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
                       quantity === String(value)
                         ? "border-brand bg-brand-soft text-brand"
                         : "border-line bg-white text-muted hover:border-brand/30 hover:text-brand"
@@ -804,34 +996,35 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
               </div>
 
               <div className="flex items-center justify-between rounded-xl bg-mint/60 px-3 py-2.5">
-                <span className="text-[8.5px] font-semibold text-brand-deep">
+                <span className="text-[11.5px] font-semibold text-brand-deep">
                   Nueva existencia
                 </span>
-                <span className="text-[14px] font-extrabold text-brand-deep">
+                <span className="text-[17px] font-extrabold text-brand-deep">
                   {nextStock} u.
                 </span>
               </div>
 
-              <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[7.5px] leading-4 text-amber-800">
+              <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[12px] leading-4 text-amber-800">
                 {isDemo
                   ? "Modo demo: la entrada se refleja solo en esta sesión. Conecta la service role de Supabase para persistir movimientos."
-                  : "La entrada quedará registrada en el historial de inventario."}
+                  : "La entrada se guardará en Supabase y resolverá las alertas activas del producto si supera el mínimo."}
               </p>
 
               <div className="flex items-center justify-end gap-2 border-t border-line/70 pt-4">
                 <button
                   type="button"
                   onClick={() => setRestockId(null)}
-                  className="h-9 rounded-xl border border-line px-4 text-[9px] font-bold text-navy transition hover:bg-mist"
+                  className="h-9 rounded-xl border border-line px-4 text-[13px] font-bold text-navy transition hover:bg-mist"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-4 text-[9px] font-extrabold text-white transition hover:bg-brand-dark"
+                  disabled={saving}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-4 text-[13px] font-extrabold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Icon name="check" size={12} />
-                  Registrar entrada
+                  {saving ? "Guardando..." : "Registrar entrada"}
                 </button>
               </div>
             </form>
@@ -844,7 +1037,7 @@ export function AdminInventory({ products, isDemo }: AdminInventoryProps) {
           <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint text-brand-deep">
             <Icon name="check" size={12} />
           </span>
-          <p className="text-[9px] font-semibold leading-4">{toast}</p>
+          <p className="text-[12px] font-semibold leading-4">{toast}</p>
           <button
             type="button"
             onClick={() => setToast(null)}

@@ -105,7 +105,7 @@ export function CartDrawer() {
         ) : (
           <>
             <div className="border-b border-line bg-mist px-5 py-3.5">
-              <div className="flex items-center justify-between gap-3 text-[11px] font-semibold text-navy">
+              <div className="flex items-center justify-between gap-3 text-[14px] font-semibold text-navy">
                 <span>
                   {missingForFreeShipping > 0
                     ? `Te faltan ${formatPrice(missingForFreeShipping)} para envío gratis`
@@ -146,7 +146,7 @@ export function CartDrawer() {
                         <Link
                           href={`/productos/${item.slug}`}
                           onClick={closeCart}
-                          className="line-clamp-2 text-[13px] font-bold leading-5 text-navy transition hover:text-brand"
+                          className="line-clamp-2 text-[16px] font-bold leading-5 text-navy transition hover:text-brand"
                         >
                           {item.name}
                         </Link>
@@ -173,7 +173,7 @@ export function CartDrawer() {
                         >
                           <Icon name="minus" size={13} />
                         </button>
-                        <span className="w-6 text-center text-[11px] font-extrabold">
+                        <span className="w-6 text-center text-[14px] font-extrabold">
                           {item.quantity}
                         </span>
                         <button
@@ -200,7 +200,7 @@ export function CartDrawer() {
                 <div>
                   <p className="text-xs font-semibold text-muted">Subtotal</p>
                   {items[0] && getDiscount(items[0].price) > 0 ? (
-                    <p className="mt-1 text-[11px] font-semibold text-brand">
+                    <p className="mt-1 text-[14px] font-semibold text-brand">
                       Incluye descuentos de temporada
                     </p>
                   ) : null}
@@ -209,7 +209,7 @@ export function CartDrawer() {
                   {formatPrice(subtotal)}
                 </p>
               </div>
-              <p className="mt-1 text-[11px] leading-5 text-muted">
+              <p className="mt-1 text-[14px] leading-5 text-muted">
                 Envío calculado en el siguiente paso. Entrega a domicilio en
                 todo El Salvador.
               </p>

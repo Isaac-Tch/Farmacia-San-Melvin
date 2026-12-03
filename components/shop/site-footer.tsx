@@ -30,12 +30,12 @@ export function SiteFooter() {
         <div className="grid gap-10 border-b border-white/10 py-12 md:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_.8fr_1fr] lg:py-16">
           <div>
             <Logo variant="light" />
-            <p className="mt-5 max-w-xs text-[13px] leading-6 text-white/55">
+            <p className="mt-5 max-w-xs text-[16px] leading-6 text-white/55">
               Más que una farmacia, tu espacio de confianza para cuidar de ti y
               de los tuyos. 100 % en línea, con atención cercana y productos
               seleccionados.
             </p>
-            <div className="mt-6 space-y-3 text-[12px] text-white/65">
+            <div className="mt-6 space-y-3 text-[15px] text-white/65">
               <a
                 href="tel:+50322501100"
                 className="flex items-center gap-2.5 transition hover:text-white"
@@ -101,7 +101,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/40">
+            <h3 className="text-[14px] font-extrabold uppercase tracking-[0.18em] text-white/40">
               Tienda
             </h3>
             <ul className="mt-4 space-y-3">
@@ -109,7 +109,7 @@ export function SiteFooter() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[12.5px] text-white/65 transition hover:text-white"
+                    className="text-[15.5px] text-white/65 transition hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -119,7 +119,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/40">
+            <h3 className="text-[14px] font-extrabold uppercase tracking-[0.18em] text-white/40">
               Te ayudamos
             </h3>
             <ul className="mt-4 space-y-3">
@@ -127,7 +127,7 @@ export function SiteFooter() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[12.5px] text-white/65 transition hover:text-white"
+                    className="text-[15.5px] text-white/65 transition hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -137,41 +137,41 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/40">
+            <h3 className="text-[14px] font-extrabold uppercase tracking-[0.18em] text-white/40">
               Atención en línea
             </h3>
             <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-              <p className="flex items-center gap-2 text-[11px] font-bold text-white">
+              <p className="flex items-center gap-2 text-[14px] font-bold text-white">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,.12)]" />
                 En línea ahora
               </p>
-              <p className="mt-2 text-[11px] leading-5 text-white/55">
+              <p className="mt-2 text-[14px] leading-5 text-white/55">
                 Lunes a sábado
                 <br />
                 8:00 – 20:00
                 <br />
                 Domingo · 9:00 – 14:00
               </p>
-              <p className="mt-2 border-t border-white/10 pt-2 text-[10px] leading-4 text-white/40">
+              <p className="mt-2 border-t border-white/10 pt-2 text-[13px] leading-4 text-white/40">
                 Farmacia 100 % en línea. Sin sucursales ni puntos de retiro
                 físicos.
               </p>
               <Link
                 href="/contacto"
-                className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] font-bold text-mint-deep transition hover:text-white"
+                className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-[14px] font-bold text-mint-deep transition hover:text-white"
               >
                 Contactar al equipo
                 <Icon name="arrow-right" size={14} />
               </Link>
             </div>
-            <p className="mt-4 text-[10px] leading-5 text-white/35">
+            <p className="mt-4 text-[13px] leading-5 text-white/35">
               Proyecto académico de comercio electrónico. Los productos mostrados
               son referenciales.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-6 text-[10.5px] text-white/40 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 py-6 text-[13.5px] text-white/40 md:flex-row md:items-center md:justify-between">
           <p>
             © 2026 Farmacia San Melvin · San Salvador, El Salvador. Todos los
             derechos reservados.

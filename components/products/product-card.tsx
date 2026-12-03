@@ -65,15 +65,15 @@ export function ProductCard({
 
         <div className="absolute left-2.5 top-2.5 flex flex-col gap-1.5">
           {discount > 0 ? (
-            <span className="rounded-full bg-coral px-2 py-1 text-[9px] font-extrabold leading-none text-white shadow-sm">
+            <span className="rounded-full bg-coral px-2 py-1 text-[12px] font-extrabold leading-none text-white shadow-sm">
               -{discount}%
             </span>
           ) : product.isNew ? (
-            <span className="rounded-full bg-brand px-2 py-1 text-[9px] font-extrabold leading-none text-white shadow-sm">
+            <span className="rounded-full bg-brand px-2 py-1 text-[12px] font-extrabold leading-none text-white shadow-sm">
               Nuevo
             </span>
           ) : product.badge ? (
-            <span className="rounded-full bg-white/95 px-2 py-1 text-[9px] font-extrabold leading-none text-navy shadow-sm backdrop-blur">
+            <span className="rounded-full bg-white/95 px-2 py-1 text-[12px] font-extrabold leading-none text-navy shadow-sm backdrop-blur">
               {product.badge}
             </span>
           ) : null}
@@ -96,7 +96,7 @@ export function ProductCard({
         </button>
 
         {soldOut ? (
-          <span className="absolute inset-x-3 bottom-3 rounded-lg bg-navy/80 py-1.5 text-center text-[9px] font-extrabold uppercase tracking-wider text-white backdrop-blur">
+          <span className="absolute inset-x-3 bottom-3 rounded-lg bg-navy/80 py-1.5 text-center text-[12px] font-extrabold uppercase tracking-wider text-white backdrop-blur">
             Agotado
           </span>
         ) : null}
@@ -106,7 +106,7 @@ export function ProductCard({
         <div className="flex items-center justify-between gap-2">
           <Link
             href={`/productos?categoria=${product.categorySlug}`}
-            className="truncate text-[9px] font-extrabold uppercase tracking-[0.14em] text-brand transition hover:text-brand-dark"
+            className="truncate text-[12px] font-extrabold uppercase tracking-[0.14em] text-brand transition hover:text-brand-dark"
           >
             {product.category}
           </Link>
@@ -117,29 +117,29 @@ export function ProductCard({
 
         <Link
           href={`/productos/${product.slug}`}
-          className="mt-1.5 line-clamp-2 min-h-[2.45rem] text-[12.5px] font-bold leading-[1.3] text-navy transition hover:text-brand sm:text-[13px]"
+          className="mt-1.5 line-clamp-2 min-h-[2.45rem] text-[15.5px] font-bold leading-[1.3] text-navy transition hover:text-brand sm:text-[16px]"
         >
           {product.name}
         </Link>
 
         <div className="mt-2 flex items-end justify-between gap-2">
           <div>
-            <p className="text-[9px] font-semibold uppercase tracking-wide text-muted">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-muted">
               Precio
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
-              <p className="text-sm font-extrabold tracking-tight text-navy sm:text-[15px]">
+              <p className="text-sm font-extrabold tracking-tight text-navy sm:text-[17.5px]">
                 {formatPrice(product.price)}
               </p>
               {product.oldPrice ? (
-                <p className="text-[10px] font-medium text-muted line-through">
+                <p className="text-[13px] font-medium text-muted line-through">
                   {formatPrice(product.oldPrice)}
                 </p>
               ) : null}
             </div>
           </div>
           {lowStock ? (
-            <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-amber-50 px-1.5 py-1 text-[8px] font-bold leading-none text-amber-700">
+            <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-amber-50 px-1.5 py-1 text-[11px] font-bold leading-none text-amber-700">
               <span className="h-1 w-1 rounded-full bg-amber-500" />
               Últimos
             </span>
@@ -150,7 +150,7 @@ export function ProductCard({
           type="button"
           onClick={handleAdd}
           disabled={soldOut}
-          className={`mt-2.5 flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-[10.5px] font-extrabold transition sm:h-[38px] sm:text-[11px] ${
+          className={`mt-2.5 flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-[13.5px] font-extrabold transition sm:h-[38px] sm:text-[14px] ${
             added
               ? "bg-mint text-brand-deep"
               : "bg-brand text-white hover:bg-brand-dark"

@@ -287,14 +287,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-extrabold text-navy">{toast.title}</p>
-            <p className="mt-0.5 line-clamp-1 text-[11px] text-muted">
+            <p className="mt-0.5 line-clamp-1 text-[14px] text-muted">
               {toast.message} · {formatPrice(subtotal)}
             </p>
           </div>
           <Link
             href="/carrito"
             onClick={() => setToast(null)}
-            className="shrink-0 rounded-lg bg-navy px-3 py-2 text-[11px] font-bold text-white transition hover:bg-brand"
+            className="shrink-0 rounded-lg bg-navy px-3 py-2 text-[14px] font-bold text-white transition hover:bg-brand"
           >
             Ver carrito
           </Link>

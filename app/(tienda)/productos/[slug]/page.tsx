@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <>
       <div className="border-b border-line bg-[#f6f9f7]">
         <div className="shell flex flex-wrap items-center justify-between gap-2 py-3.5">
-          <nav className="flex items-center gap-1.5 text-[9.5px] font-semibold text-muted">
+          <nav className="flex items-center gap-1.5 text-[12.5px] font-semibold text-muted">
             <Link href="/" className="transition hover:text-brand">
               Inicio
             </Link>
@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.name}
             </span>
           </nav>
-          <span className="hidden items-center gap-1.5 text-[9px] font-bold text-brand sm:flex">
+          <span className="hidden items-center gap-1.5 text-[12px] font-bold text-brand sm:flex">
             <Icon name="shield" size={12} />
             Producto verificado por San Melvin
           </span>
@@ -96,18 +96,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
               <div className="absolute left-4 top-4 flex flex-col gap-2">
                 {discount > 0 ? (
-                  <span className="rounded-full bg-coral px-3 py-1.5 text-[10px] font-extrabold text-white shadow">
+                  <span className="rounded-full bg-coral px-3 py-1.5 text-[13px] font-extrabold text-white shadow">
                     -{discount}% de descuento
                   </span>
                 ) : null}
                 {product.isNew ? (
-                  <span className="rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-extrabold text-navy backdrop-blur">
+                  <span className="rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-extrabold text-navy backdrop-blur">
                     Recién llegado
                   </span>
                 ) : null}
               </div>
 
-              <span className="absolute bottom-4 left-4 rounded-full border border-white/40 bg-white/75 px-3 py-1.5 text-[8.5px] font-bold text-navy backdrop-blur">
+              <span className="absolute bottom-4 left-4 rounded-full border border-white/40 bg-white/75 px-3 py-1.5 text-[11.5px] font-bold text-navy backdrop-blur">
                 Imagen referencial del producto
               </span>
             </div>
@@ -123,7 +123,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   className="flex flex-col items-center gap-1.5 rounded-xl border border-line px-2 py-3 text-center"
                 >
                   <Icon name={item.icon} size={17} className="text-brand" />
-                  <span className="text-[8.5px] font-bold leading-4 text-navy">
+                  <span className="text-[11.5px] font-bold leading-4 text-navy">
                     {item.label}
                   </span>
                 </div>
@@ -136,16 +136,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <Icon name="stethoscope" size={18} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-extrabold text-navy">
+                  <p className="text-[13px] font-extrabold text-navy">
                     ¿Tienes dudas sobre este producto?
                   </p>
-                  <p className="mt-1 text-[9.5px] leading-4 text-muted">
+                  <p className="mt-1 text-[12.5px] leading-4 text-muted">
                     Conversa con un farmacéutico antes de comprar. La asesoría
                     es gratuita y personalizada.
                   </p>
                   <Link
                     href="/contacto"
-                    className="mt-2 inline-flex items-center gap-1 text-[9px] font-extrabold text-brand transition hover:text-brand-dark"
+                    className="mt-2 inline-flex items-center gap-1 text-[12px] font-extrabold text-brand transition hover:text-brand-dark"
                   >
                     Consultar ahora
                     <Icon name="arrow-right" size={10} />
@@ -159,12 +159,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="flex items-center gap-2">
               <Link
                 href={`/productos?categoria=${product.categorySlug}`}
-                className="rounded-full bg-brand-soft px-2.5 py-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.13em] text-brand"
+                className="rounded-full bg-brand-soft px-2.5 py-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.13em] text-brand"
               >
                 {product.category}
               </Link>
               {product.badge ? (
-                <span className="rounded-full bg-sand px-2.5 py-1.5 text-[8.5px] font-bold text-navy/60">
+                <span className="rounded-full bg-sand px-2.5 py-1.5 text-[11.5px] font-bold text-navy/60">
                   {product.badge}
                 </span>
               ) : null}
@@ -184,14 +184,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
               ) : (
                 <a
                   href="#resenas"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1.5 text-[9px] font-semibold text-muted transition hover:text-brand"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1.5 text-[12px] font-semibold text-muted transition hover:text-brand"
                 >
                   <Icon name="star" size={11} className="text-gold" />
                   Sin reseñas todavía · Sé el primero en opinar
                 </a>
               )}
               <span className="h-3 w-px bg-line" />
-              <span className="text-[10px] font-semibold text-muted">
+              <span className="text-[13px] font-semibold text-muted">
                 {product.size ?? "Presentación seleccionada"}
               </span>
             </div>
@@ -205,18 +205,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <p className="pb-1 text-sm font-semibold text-muted line-through">
                     {formatPrice(product.oldPrice)}
                   </p>
-                  <span className="mb-1 rounded-md bg-coral-soft px-2 py-1 text-[9px] font-extrabold text-coral">
+                  <span className="mb-1 rounded-md bg-coral-soft px-2 py-1 text-[12px] font-extrabold text-coral">
                     Ahorra {formatPrice(product.oldPrice - product.price)}
                   </span>
                 </>
               ) : null}
             </div>
-            <p className="mt-1 text-[9.5px] text-muted">
+            <p className="mt-1 text-[12.5px] text-muted">
               Precio con IVA incluido · Compra 100 % en línea y recibe en tu
               domicilio.
             </p>
 
-            <p className="mt-5 max-w-xl text-[12px] leading-6 text-navy/65">
+            <p className="mt-5 max-w-xl text-[15px] leading-6 text-navy/65">
               {product.description}
             </p>
 
@@ -249,7 +249,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   open={item.open}
                   className="group py-1"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between py-4 text-[11px] font-extrabold text-navy">
+                  <summary className="flex cursor-pointer items-center justify-between py-4 text-[14px] font-extrabold text-navy">
                     {item.title}
                     <Icon
                       name="chevron-down"
@@ -257,14 +257,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
                       className="text-muted transition group-open:rotate-180"
                     />
                   </summary>
-                  <p className="pb-4 text-[11px] leading-6 text-muted">
+                  <p className="pb-4 text-[14px] leading-6 text-muted">
                     {item.content}
                   </p>
                 </details>
               ))}
             </div>
 
-            <p className="mt-4 text-[8.5px] leading-4 text-muted/80">
+            <p className="mt-4 text-[11.5px] leading-4 text-muted/80">
               Este producto no sustituye una consulta médica. Ante cualquier
               duda o reacción adversa, suspende su uso y contacta a un
               profesional de la salud.
@@ -284,7 +284,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <h2 className="section-heading mt-2.5">
                 Lo que dicen de este producto
               </h2>
-              <p className="mt-2 max-w-md text-[10.5px] leading-5 text-muted">
+              <p className="mt-2 max-w-md text-[13.5px] leading-5 text-muted">
                 Publicamos únicamente comentarios de personas con una cuenta
                 real en Farmacia San Melvin.
               </p>
@@ -296,7 +296,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </span>
                 <div>
                   <Rating value={product.rating} size={12} />
-                  <p className="mt-1 text-[9px] text-muted">
+                  <p className="mt-1 text-[12px] text-muted">
                     Basado en {reviews.length}{" "}
                     {reviews.length === 1 ? "opinión" : "opiniones"}
                   </p>
@@ -308,10 +308,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <Icon name="star" size={17} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-extrabold text-navy">
+                  <p className="text-[13px] font-extrabold text-navy">
                     Sin opiniones todavía
                   </p>
-                  <p className="mt-0.5 text-[8.5px] text-muted">
+                  <p className="mt-0.5 text-[11.5px] text-muted">
                     Este producto aún no tiene reseñas.
                   </p>
                 </div>
@@ -329,26 +329,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   >
                     <div className="flex items-center justify-between gap-3">
                       <Rating value={review.rating} size={10} />
-                      <span className="text-[8.5px] text-muted">
+                      <span className="text-[11.5px] text-muted">
                         {formatDate(review.date)}
                       </span>
                     </div>
-                    <p className="mt-3 whitespace-pre-line text-[11px] leading-5 text-navy/70">
+                    <p className="mt-3 whitespace-pre-line text-[14px] leading-5 text-navy/70">
                       “{review.comment}”
                     </p>
                     <div className="mt-4 flex items-center gap-2.5 border-t border-line/70 pt-3">
-                      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-soft text-[9px] font-extrabold text-brand">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-soft text-[12px] font-extrabold text-brand">
                         {review.userName.slice(0, 1).toUpperCase()}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-[9.5px] font-bold text-navy">
+                        <p className="truncate text-[12.5px] font-bold text-navy">
                           {review.userName}
                         </p>
-                        <p className="text-[7.5px] text-muted">
+                        <p className="text-[10.5px] text-muted">
                           Cliente registrado
                         </p>
                       </div>
-                      <span className="ml-auto flex shrink-0 items-center gap-1 rounded-full bg-mint px-2 py-1 text-[8px] font-bold text-brand">
+                      <span className="ml-auto flex shrink-0 items-center gap-1 rounded-full bg-mint px-2 py-1 text-[11px] font-bold text-brand">
                         <Icon name="check-circle" size={9} />
                         Cuenta real
                       </span>
@@ -360,10 +360,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-mist text-muted">
                     <Icon name="star" size={22} />
                   </span>
-                  <h3 className="mt-3 text-[11px] font-extrabold text-navy">
+                  <h3 className="mt-3 text-[14px] font-extrabold text-navy">
                     Este producto todavía no tiene reseñas
                   </h3>
-                  <p className="mx-auto mt-1 max-w-sm text-[9.5px] leading-4 text-muted">
+                  <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-4 text-muted">
                     Si ya lo compraste, inicia sesión y comparte tu experiencia
                     con otros clientes.
                   </p>
@@ -388,7 +388,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
           <Link
             href={`/productos?categoria=${product.categorySlug}`}
-            className="group hidden items-center gap-2 text-[10.5px] font-extrabold text-navy transition hover:text-brand sm:flex"
+            className="group hidden items-center gap-2 text-[13.5px] font-extrabold text-navy transition hover:text-brand sm:flex"
           >
             Ver más
             <span className="grid h-7 w-7 place-items-center rounded-full border border-line transition group-hover:border-brand">

@@ -16,7 +16,7 @@ export function CategoryRail({ categories }: { categories: Category[] }) {
         </div>
         <Link
           href="/productos"
-          className="group hidden items-center gap-2 text-[11px] font-extrabold text-navy transition hover:text-brand sm:flex"
+          className="group hidden items-center gap-2 text-[14px] font-extrabold text-navy transition hover:text-brand sm:flex"
         >
           Ver todo el catálogo
           <span className="grid h-7 w-7 place-items-center rounded-full border border-line transition group-hover:border-brand group-hover:bg-brand-soft">
@@ -61,13 +61,13 @@ export function CategoryRail({ categories }: { categories: Category[] }) {
                 />
               </span>
               <span
-                className={`mt-3 text-[11px] font-extrabold ${
+                className={`mt-3 text-[14px] font-extrabold ${
                   isOffer ? "text-coral" : "text-navy"
                 }`}
               >
                 {category.name}
               </span>
-              <span className="mt-1 line-clamp-1 max-w-[130px] text-[9px] leading-4 text-muted">
+              <span className="mt-1 line-clamp-1 max-w-[130px] text-[12px] leading-4 text-muted">
                 {category.description}
               </span>
               <span

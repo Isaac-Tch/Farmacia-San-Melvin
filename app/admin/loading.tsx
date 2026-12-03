@@ -92,7 +92,7 @@ export default function AdminLoading() {
         </div>
       </div>
 
-      <p className="flex items-center justify-center gap-2 py-2 text-[8.5px] font-semibold text-muted">
+      <p className="flex items-center justify-center gap-2 py-2 text-[11.5px] font-semibold text-muted">
         <Icon name="clock" size={11} className="text-brand" />
         Cargando tu panel…
       </p>

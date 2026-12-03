@@ -50,7 +50,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
           <h2 className="section-heading mt-2.5">
             Los favoritos de tu farmacia
           </h2>
-          <p className="mt-2 max-w-lg text-[12px] leading-5 text-muted">
+          <p className="mt-2 max-w-lg text-[15px] leading-5 text-muted">
             Productos confiables, elegidos por nuestro equipo farmacéutico para
             acompañar tu bienestar.
           </p>
@@ -58,7 +58,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
         <div className="flex items-center gap-2.5">
           <Link
             href="/productos"
-            className="group flex items-center gap-2 text-[11px] font-extrabold text-navy transition hover:text-brand"
+            className="group flex items-center gap-2 text-[14px] font-extrabold text-navy transition hover:text-brand"
           >
             Ver todos
             <span className="grid h-8 w-8 place-items-center rounded-full border border-line transition group-hover:border-brand group-hover:bg-brand-soft">
@@ -99,7 +99,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
               onClick={() => setActiveTab(tab.id)}
               disabled={disabled}
               aria-pressed={activeTab === tab.id}
-              className={`rounded-full px-4 py-2 text-[10.5px] font-extrabold transition ${
+              className={`rounded-full px-4 py-2 text-[13.5px] font-extrabold transition ${
                 activeTab === tab.id
                   ? "bg-navy text-white shadow-[0_8px_18px_-10px_rgba(11,47,74,.5)]"
                   : "border border-line bg-white text-navy hover:border-brand/30 hover:bg-mist"
@@ -126,7 +126,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
       </div>
 
       <div className="mt-3 flex justify-center sm:hidden">
-        <span className="flex items-center gap-1.5 text-[9px] font-semibold text-muted">
+        <span className="flex items-center gap-1.5 text-[12px] font-semibold text-muted">
           Desliza para descubrir más
           <Icon name="arrow-right" size={11} />
         </span>

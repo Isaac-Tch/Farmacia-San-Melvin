@@ -22,8 +22,11 @@ type AdminShellProps = {
 const primaryNav: { label: string; href: string; icon: IconName }[] = [
   { label: "Panel de control", href: "/admin", icon: "grid" },
   { label: "Productos", href: "/admin/productos", icon: "pill" },
+  { label: "Categorías", href: "/admin/categorias", icon: "tag" },
+  { label: "Proveedores", href: "/admin/proveedores", icon: "truck" },
   { label: "Ventas", href: "/admin/ventas", icon: "chart" },
   { label: "Inventario", href: "/admin/inventario", icon: "boxes" },
+  { label: "Usuarios", href: "/admin/usuarios", icon: "users" },
 ];
 
 const secondaryNav: { label: string; href: string; icon: IconName }[] = [
@@ -34,8 +37,11 @@ const secondaryNav: { label: string; href: string; icon: IconName }[] = [
 const pageLabels: Record<string, string> = {
   "/admin": "Resumen general",
   "/admin/productos": "Productos",
+  "/admin/categorias": "Categorías",
+  "/admin/proveedores": "Proveedores",
   "/admin/ventas": "Ventas",
   "/admin/inventario": "Inventario",
+  "/admin/usuarios": "Usuarios",
 };
 
 export function AdminShell({ children, user }: AdminShellProps) {
@@ -128,7 +134,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
           setNotificationsOpen(false);
         }}
         aria-current={active ? "page" : undefined}
-        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[11px] font-bold transition ${
+        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-bold transition ${
           active
             ? "bg-navy text-white shadow-[0_8px_20px_-12px_rgba(11,47,74,.7)]"
             : "text-navy/60 hover:bg-[#eef4f6] hover:text-navy"
@@ -155,18 +161,18 @@ export function AdminShell({ children, user }: AdminShellProps) {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-5 pb-6 pt-5">
         <Logo compact />
-        <span className="rounded-full bg-brand-soft px-2 py-1 text-[8px] font-extrabold uppercase tracking-wide text-brand">
+        <span className="rounded-full bg-brand-soft px-2 py-1 text-[11px] font-extrabold uppercase tracking-wide text-brand">
           Admin
         </span>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3">
-        <p className="px-3 pb-2 text-[8.5px] font-extrabold uppercase tracking-[0.17em] text-muted/70">
+        <p className="px-3 pb-2 text-[11.5px] font-extrabold uppercase tracking-[0.17em] text-muted/70">
           General
         </p>
         <div className="space-y-1">{primaryNav.map(navLink)}</div>
 
-        <p className="px-3 pb-2 pt-5 text-[8.5px] font-extrabold uppercase tracking-[0.17em] text-muted/70">
+        <p className="px-3 pb-2 pt-5 text-[11.5px] font-extrabold uppercase tracking-[0.17em] text-muted/70">
           Cuenta
         </p>
         <div className="space-y-1">{secondaryNav.map(navLink)}</div>
@@ -176,15 +182,15 @@ export function AdminShell({ children, user }: AdminShellProps) {
           <span className="relative grid h-8 w-8 place-items-center rounded-full bg-white text-brand">
             <Icon name="stethoscope" size={15} />
           </span>
-          <p className="relative mt-3 text-[10px] font-extrabold text-navy">
+          <p className="relative mt-3 text-[13px] font-extrabold text-navy">
             ¿Necesitas ayuda?
           </p>
-          <p className="relative mt-1 text-[8.5px] leading-4 text-muted">
+          <p className="relative mt-1 text-[11.5px] leading-4 text-muted">
             Contacta al equipo de soporte de San Melvin.
           </p>
           <a
             href="tel:+50322501100"
-            className="relative mt-2.5 flex items-center gap-1 text-[8.5px] font-extrabold text-brand transition hover:text-brand-dark"
+            className="relative mt-2.5 flex items-center gap-1 text-[11.5px] font-extrabold text-brand transition hover:text-brand-dark"
           >
             <Icon name="phone" size={10} />
             +503 2250-1100
@@ -194,14 +200,14 @@ export function AdminShell({ children, user }: AdminShellProps) {
 
       <div className="border-t border-line p-3">
         <div className="flex items-center gap-2.5 rounded-xl px-2 py-2">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-navy text-[9px] font-extrabold text-white">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-navy text-[12px] font-extrabold text-white">
             {user ? initials(user.name) : "AD"}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[9.5px] font-extrabold text-navy">
+            <p className="truncate text-[12.5px] font-extrabold text-navy">
               {user?.name ?? "Administrador demo"}
             </p>
-            <p className="truncate text-[8px] text-muted">
+            <p className="truncate text-[11px] text-muted">
               {user?.email ?? "Sesión de demostración"}
             </p>
           </div>
@@ -225,7 +231,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
             </Link>
           )}
         </div>
-        <p className="mt-1 px-2 text-[7.5px] text-muted/60">
+        <p className="mt-1 px-2 text-[10.5px] text-muted/60">
           San Melvin Admin · v1.0
         </p>
       </div>
@@ -268,7 +274,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
               <Logo compact />
             </div>
 
-            <div className="hidden items-center gap-2 text-[9px] font-semibold text-muted lg:flex">
+            <div className="hidden items-center gap-2 text-[12px] font-semibold text-muted lg:flex">
               <span>Administración</span>
               <Icon name="chevron-right" size={10} />
               <span className="font-extrabold text-navy">
@@ -290,9 +296,9 @@ export function AdminShell({ children, user }: AdminShellProps) {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar productos..."
-                className="h-9 w-full rounded-full border border-line bg-white pl-9 pr-12 text-[10px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:border-brand/30 focus:ring-4 focus:ring-brand/5"
+                className="h-9 w-full rounded-full border border-line bg-white pl-9 pr-12 text-[13px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:border-brand/30 focus:ring-4 focus:ring-brand/5"
               />
-              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-line px-1.5 py-0.5 text-[7.5px] font-bold text-muted/60">
+              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-line px-1.5 py-0.5 text-[10.5px] font-bold text-muted/60">
                 ↵
               </span>
             </form>
@@ -301,7 +307,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
               {!user ? (
                 <Link
                   href="/login"
-                  className="hidden items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-[8.5px] font-bold text-amber-700 md:flex"
+                  className="hidden items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-[11.5px] font-bold text-amber-700 md:flex"
                 >
                   <Icon name="alert" size={11} />
                   Modo demo
@@ -309,10 +315,10 @@ export function AdminShell({ children, user }: AdminShellProps) {
               ) : null}
 
               <div className="hidden items-center gap-2 border-l border-line pl-3 xl:flex">
-                <span className="text-[8.5px] font-semibold capitalize text-muted">
+                <span className="text-[11.5px] font-semibold capitalize text-muted">
                   {todayLabel}
                 </span>
-                <span className="rounded-md bg-white px-1.5 py-1 text-[8.5px] font-bold text-navy">
+                <span className="rounded-md bg-white px-1.5 py-1 text-[11.5px] font-bold text-navy">
                   {clock || "--:--"}
                 </span>
               </div>
@@ -332,10 +338,10 @@ export function AdminShell({ children, user }: AdminShellProps) {
                 {notificationsOpen ? (
                   <div className="absolute right-0 top-[calc(100%+8px)] w-[280px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-25px_rgba(11,47,74,.35)]">
                     <div className="flex items-center justify-between border-b border-line px-4 py-3">
-                      <p className="text-[10px] font-extrabold text-navy">
+                      <p className="text-[13px] font-extrabold text-navy">
                         Notificaciones
                       </p>
-                      <span className="rounded-full bg-coral-soft px-2 py-0.5 text-[8px] font-bold text-coral">
+                      <span className="rounded-full bg-coral-soft px-2 py-0.5 text-[11px] font-bold text-coral">
                         3 nuevas
                       </span>
                     </div>
@@ -373,13 +379,13 @@ export function AdminShell({ children, user }: AdminShellProps) {
                             <Icon name={notification.icon} size={14} />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-[9.5px] font-extrabold text-navy">
+                            <p className="text-[12.5px] font-extrabold text-navy">
                               {notification.title}
                             </p>
-                            <p className="mt-0.5 text-[8.5px] leading-4 text-muted">
+                            <p className="mt-0.5 text-[11.5px] leading-4 text-muted">
                               {notification.text}
                             </p>
-                            <p className="mt-1 text-[7.5px] text-muted/60">
+                            <p className="mt-1 text-[10.5px] text-muted/60">
                               {notification.time}
                             </p>
                           </div>
@@ -389,7 +395,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
                     <Link
                       href="/admin/inventario"
                       onClick={() => setNotificationsOpen(false)}
-                      className="block bg-mist px-4 py-2.5 text-center text-[8.5px] font-extrabold text-navy transition hover:text-brand"
+                      className="block bg-mist px-4 py-2.5 text-center text-[11.5px] font-extrabold text-navy transition hover:text-brand"
                     >
                       Ver todas las notificaciones
                     </Link>
@@ -398,14 +404,14 @@ export function AdminShell({ children, user }: AdminShellProps) {
               </div>
 
               <div className="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-2.5">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-[8.5px] font-extrabold text-white">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-[11.5px] font-extrabold text-white">
                   {user ? initials(user.name) : "JC"}
                 </span>
                 <div className="hidden sm:block">
-                  <p className="text-[8.5px] font-extrabold leading-tight text-navy">
+                  <p className="text-[11.5px] font-extrabold leading-tight text-navy">
                     {user?.name.split(" ").slice(0, 2).join(" ") ?? "Julio César"}
                   </p>
-                  <p className="text-[7px] text-muted">
+                  <p className="text-[10px] text-muted">
                     {user?.role ?? "Administrador"}
                   </p>
                 </div>
@@ -421,7 +427,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
 
         <main className="p-4 sm:p-6 lg:p-7">{children}</main>
 
-        <footer className="flex flex-col items-center justify-between gap-1.5 border-t border-line/70 px-5 py-4 text-[8px] text-muted sm:flex-row lg:px-7">
+        <footer className="flex flex-col items-center justify-between gap-1.5 border-t border-line/70 px-5 py-4 text-[11px] text-muted sm:flex-row lg:px-7">
           <p>© 2026 Farmacia San Melvin · Panel administrativo</p>
           <p className="flex items-center gap-1">
             Hecho con cuidado para un mejor bienestar

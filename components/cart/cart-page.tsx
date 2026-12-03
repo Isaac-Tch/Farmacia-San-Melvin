@@ -188,14 +188,14 @@ export function CartPage({ user }: CartPageProps) {
               <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.045em] text-navy sm:text-5xl">
                 ¡Gracias, {customerName.split(" ")[0] || "por tu compra"}!
               </h1>
-              <p className="mx-auto mt-3 max-w-md text-[12px] leading-6 text-muted">
+              <p className="mx-auto mt-3 max-w-md text-[15px] leading-6 text-muted">
                 Hemos recibido tu pedido en línea. Te enviaremos un correo con
                 los detalles y el seguimiento a {customerEmail}.
               </p>
 
               <div className="mt-7 grid gap-2.5 rounded-2xl border border-line bg-cream/50 p-4 text-left sm:grid-cols-2">
                 <div className="rounded-xl bg-white p-3">
-                  <p className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
                     Número de pedido
                   </p>
                   <p className="mt-1 text-sm font-extrabold text-navy">
@@ -203,7 +203,7 @@ export function CartPage({ user }: CartPageProps) {
                   </p>
                 </div>
                 <div className="rounded-xl bg-white p-3">
-                  <p className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
                     Total del pedido
                   </p>
                   <p className="mt-1 text-sm font-extrabold text-brand">
@@ -211,23 +211,23 @@ export function CartPage({ user }: CartPageProps) {
                   </p>
                 </div>
                 <div className="rounded-xl bg-white p-3">
-                  <p className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
                     Dirección de envío
                   </p>
-                  <p className="mt-1 text-[10.5px] font-bold text-navy">
+                  <p className="mt-1 text-[13.5px] font-bold text-navy">
                     {order.delivery}
                   </p>
                 </div>
                 <div className="rounded-xl bg-white p-3">
-                  <p className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-muted">
                     Pago
                   </p>
-                  <p className="mt-1 text-[10.5px] font-bold text-navy">
+                  <p className="mt-1 text-[13.5px] font-bold text-navy">
                     {order.payment}
                   </p>
                 </div>
               </div>
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-brand">
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-[13px] font-semibold text-brand">
                 <Icon name="clock" size={12} />
                 {order.estimated}
               </p>
@@ -241,7 +241,7 @@ export function CartPage({ user }: CartPageProps) {
                   Ver mis pedidos
                 </Link>
               </div>
-              <p className="mt-5 text-[8.5px] text-muted">
+              <p className="mt-5 text-[11.5px] text-muted">
                 Guarda tu número de pedido para cualquier consulta. También
                 puedes escribirnos a hola@sanmelvin.com.
               </p>
@@ -263,7 +263,7 @@ export function CartPage({ user }: CartPageProps) {
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.045em] text-navy sm:text-5xl">
             Aún no tienes productos aquí.
           </h1>
-          <p className="mt-3 max-w-md text-[12px] leading-6 text-muted">
+          <p className="mt-3 max-w-md text-[15px] leading-6 text-muted">
             Explora nuestro catálogo y encuentra todo lo que necesitas para
             cuidar de ti y de tu familia.
           </p>
@@ -280,7 +280,7 @@ export function CartPage({ user }: CartPageProps) {
     <>
       <div className="border-b border-line bg-[#f5f9f7]">
         <div className="shell py-8 lg:py-10">
-          <nav className="flex items-center gap-1.5 text-[9.5px] font-semibold text-muted">
+          <nav className="flex items-center gap-1.5 text-[12.5px] font-semibold text-muted">
             <Link href="/" className="transition hover:text-brand">
               Inicio
             </Link>
@@ -294,7 +294,7 @@ export function CartPage({ user }: CartPageProps) {
                 Tu carrito
               </h1>
             </div>
-            <p className="text-[10.5px] font-semibold text-muted">
+            <p className="text-[13.5px] font-semibold text-muted">
               {itemCount} {itemCount === 1 ? "producto" : "productos"} ·{" "}
               {formatPrice(subtotal)}
             </p>
@@ -309,13 +309,13 @@ export function CartPage({ user }: CartPageProps) {
         <div className="space-y-5">
           <section className="overflow-hidden rounded-2xl border border-line bg-white">
             <div className="flex items-center justify-between border-b border-line px-4 py-3.5 sm:px-5">
-              <h2 className="text-[11.5px] font-extrabold text-navy">
+              <h2 className="text-[14.5px] font-extrabold text-navy">
                 Productos ({itemCount})
               </h2>
               <button
                 type="button"
                 onClick={clearCart}
-                className="flex items-center gap-1 text-[9.5px] font-bold text-muted transition hover:text-coral"
+                className="flex items-center gap-1 text-[12.5px] font-bold text-muted transition hover:text-coral"
               >
                 <Icon name="trash" size={12} />
                 Vaciar
@@ -344,14 +344,14 @@ export function CartPage({ user }: CartPageProps) {
                       <div className="min-w-0">
                         <Link
                           href={`/productos/${item.slug}`}
-                          className="line-clamp-2 text-[11.5px] font-extrabold leading-5 text-navy transition hover:text-brand sm:text-[13px]"
+                          className="line-clamp-2 text-[14.5px] font-extrabold leading-5 text-navy transition hover:text-brand sm:text-[16px]"
                         >
                           {item.name}
                         </Link>
-                        <p className="mt-1 text-[9.5px] text-muted">
+                        <p className="mt-1 text-[12.5px] text-muted">
                           {formatPrice(item.price)} por unidad
                         </p>
-                        <p className="mt-1 inline-flex items-center gap-1 text-[8.5px] font-bold text-brand">
+                        <p className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-bold text-brand">
                           <span className="h-1 w-1 rounded-full bg-brand" />
                           Disponible · Envío en 24h
                         </p>
@@ -377,7 +377,7 @@ export function CartPage({ user }: CartPageProps) {
                         >
                           <Icon name="minus" size={13} />
                         </button>
-                        <span className="w-7 text-center text-[10.5px] font-extrabold text-navy">
+                        <span className="w-7 text-center text-[13.5px] font-extrabold text-navy">
                           {item.quantity}
                         </span>
                         <button
@@ -393,7 +393,7 @@ export function CartPage({ user }: CartPageProps) {
                         </button>
                       </div>
                       <div className="text-right">
-                        <p className="text-[8.5px] font-semibold text-muted">
+                        <p className="text-[11.5px] font-semibold text-muted">
                           Subtotal
                         </p>
                         <p className="text-sm font-extrabold text-navy">
@@ -406,7 +406,7 @@ export function CartPage({ user }: CartPageProps) {
               ))}
             </div>
             <div className="flex flex-col items-start justify-between gap-2 border-t border-line bg-cream/40 px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
-              <p className="flex items-center gap-2 text-[9.5px] font-semibold text-navy">
+              <p className="flex items-center gap-2 text-[12.5px] font-semibold text-navy">
                 <Icon name="truck" size={14} className="text-brand" />
                 {missingForFreeShipping > 0
                   ? `Agrega ${formatPrice(missingForFreeShipping)} más y obtén envío exprés gratis`
@@ -427,10 +427,10 @@ export function CartPage({ user }: CartPageProps) {
                 <Icon name="truck" size={15} />
               </span>
               <div>
-                <h2 className="text-[11.5px] font-extrabold text-navy">
+                <h2 className="text-[14.5px] font-extrabold text-navy">
                   Envío a domicilio y datos de contacto
                 </h2>
-                <p className="mt-0.5 text-[9px] text-muted">
+                <p className="mt-0.5 text-[12px] text-muted">
                   Selecciona la velocidad de entrega para tu pedido en línea
                 </p>
               </div>
@@ -451,10 +451,10 @@ export function CartPage({ user }: CartPageProps) {
                     <Icon name="truck" size={14} />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-extrabold text-navy">
+                    <span className="block text-[13px] font-extrabold text-navy">
                       Envío estándar a domicilio
                     </span>
-                    <span className="mt-1 block text-[8.5px] leading-4 text-muted">
+                    <span className="mt-1 block text-[11.5px] leading-4 text-muted">
                       24 a 48 horas · Gratis
                     </span>
                   </span>
@@ -475,10 +475,10 @@ export function CartPage({ user }: CartPageProps) {
                     <Icon name="clock" size={14} />
                   </span>
                   <span>
-                    <span className="block text-[10px] font-extrabold text-navy">
+                    <span className="block text-[13px] font-extrabold text-navy">
                       Envío exprés prioritario
                     </span>
-                    <span className="mt-1 block text-[8.5px] leading-4 text-muted">
+                    <span className="mt-1 block text-[11.5px] leading-4 text-muted">
                       {subtotal >= FREE_SHIPPING
                         ? "Gratis en tu compra · Hoy"
                         : `${formatPrice(EXPRESS_SHIPPING)} · Entrega en 24h`}
@@ -490,7 +490,7 @@ export function CartPage({ user }: CartPageProps) {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block text-[9px] font-bold text-navy">
+                <span className="mb-1.5 block text-[12px] font-bold text-navy">
                   Nombre completo
                 </span>
                 <input
@@ -498,11 +498,11 @@ export function CartPage({ user }: CartPageProps) {
                   value={customerName}
                   onChange={(event) => setCustomerName(event.target.value)}
                   placeholder="Tu nombre"
-                  className="field h-10 text-[11px]"
+                  className="field h-10 text-[14px]"
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-[9px] font-bold text-navy">
+                <span className="mb-1.5 block text-[12px] font-bold text-navy">
                   Correo electrónico
                 </span>
                 <input
@@ -511,11 +511,11 @@ export function CartPage({ user }: CartPageProps) {
                   value={customerEmail}
                   onChange={(event) => setCustomerEmail(event.target.value)}
                   placeholder="tu@correo.com"
-                  className="field h-10 text-[11px]"
+                  className="field h-10 text-[14px]"
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-[9px] font-bold text-navy">
+                <span className="mb-1.5 block text-[12px] font-bold text-navy">
                   Teléfono
                 </span>
                 <input
@@ -523,11 +523,11 @@ export function CartPage({ user }: CartPageProps) {
                   value={customerPhone}
                   onChange={(event) => setCustomerPhone(event.target.value)}
                   placeholder="+503 7000-0000"
-                  className="field h-10 text-[11px]"
+                  className="field h-10 text-[14px]"
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-[9px] font-bold text-navy">
+                <span className="mb-1.5 block text-[12px] font-bold text-navy">
                   Ciudad / Municipio
                 </span>
                 <input
@@ -535,14 +535,14 @@ export function CartPage({ user }: CartPageProps) {
                   value={city}
                   onChange={(event) => setCity(event.target.value)}
                   placeholder="San Salvador"
-                  className="field h-10 text-[11px]"
+                  className="field h-10 text-[14px]"
                 />
               </label>
             </div>
 
             <div className="mt-3 grid gap-3 sm:grid-cols-[1.25fr_.75fr]">
               <label className="block">
-                <span className="mb-1.5 block text-[9px] font-bold text-navy">
+                <span className="mb-1.5 block text-[12px] font-bold text-navy">
                   Dirección exacta de entrega
                 </span>
                 <input
@@ -550,24 +550,24 @@ export function CartPage({ user }: CartPageProps) {
                   value={address}
                   onChange={(event) => setAddress(event.target.value)}
                   placeholder="Colonia, calle, número de casa o apartamento"
-                  className="field h-10 text-[11px]"
+                  className="field h-10 text-[14px]"
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-[9px] font-bold text-navy">
+                <span className="mb-1.5 block text-[12px] font-bold text-navy">
                   Punto de referencia
                 </span>
                 <input
                   value={reference}
                   onChange={(event) => setReference(event.target.value)}
                   placeholder="Opcional"
-                  className="field h-10 text-[11px]"
+                  className="field h-10 text-[14px]"
                 />
               </label>
             </div>
 
             <label className="mt-3 block">
-              <span className="mb-1.5 block text-[9px] font-bold text-navy">
+              <span className="mb-1.5 block text-[12px] font-bold text-navy">
                 Notas para tu pedido <span className="font-medium text-muted">(opcional)</span>
               </span>
               <textarea
@@ -575,7 +575,7 @@ export function CartPage({ user }: CartPageProps) {
                 onChange={(event) => setNotes(event.target.value)}
                 placeholder="Instrucciones de entrega..."
                 rows={2}
-                className="field resize-none text-[11px]"
+                className="field resize-none text-[14px]"
               />
             </label>
           </section>
@@ -586,10 +586,10 @@ export function CartPage({ user }: CartPageProps) {
                 <Icon name="credit-card" size={15} />
               </span>
               <div>
-                <h2 className="text-[11.5px] font-extrabold text-navy">
+                <h2 className="text-[14.5px] font-extrabold text-navy">
                   Método de pago
                 </h2>
-                <p className="mt-0.5 text-[9px] text-muted">
+                <p className="mt-0.5 text-[12px] text-muted">
                   Elige cómo prefieres pagar.
                 </p>
               </div>
@@ -612,10 +612,10 @@ export function CartPage({ user }: CartPageProps) {
                       size={16}
                       className="text-brand"
                     />
-                    <span className="mt-2 text-[10px] font-extrabold text-navy">
+                    <span className="mt-2 text-[13px] font-extrabold text-navy">
                       {option.label}
                     </span>
-                    <span className="mt-0.5 text-[8px] text-muted">
+                    <span className="mt-0.5 text-[11px] text-muted">
                       {option.description}
                     </span>
                   </span>
@@ -623,7 +623,7 @@ export function CartPage({ user }: CartPageProps) {
               ))}
             </div>
 
-            <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl bg-mist/70 p-3 text-[8.5px] leading-4 text-muted">
+            <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl bg-mist/70 p-3 text-[11.5px] leading-4 text-muted">
               <input
                 type="checkbox"
                 required
@@ -648,25 +648,25 @@ export function CartPage({ user }: CartPageProps) {
               </h2>
             </div>
             <div className="space-y-3 p-5">
-              <div className="flex items-center justify-between text-[10.5px]">
+              <div className="flex items-center justify-between text-[13.5px]">
                 <span className="text-muted">Subtotal</span>
                 <span className="font-bold text-navy">{formatPrice(subtotal)}</span>
               </div>
-              <div className="flex items-center justify-between text-[10.5px]">
+              <div className="flex items-center justify-between text-[13.5px]">
                 <span className="text-muted">Envío</span>
                 <span className="font-bold text-brand">
                   {shipping === 0 ? "Gratis" : formatPrice(shipping)}
                 </span>
               </div>
               {couponApplied ? (
-                <div className="flex items-center justify-between text-[10.5px]">
+                <div className="flex items-center justify-between text-[13.5px]">
                   <span className="text-brand">Descuento (10%)</span>
                   <span className="font-bold text-brand">
                     -{formatPrice(discount)}
                   </span>
                 </div>
               ) : null}
-              <div className="flex items-center justify-between text-[9.5px]">
+              <div className="flex items-center justify-between text-[12.5px]">
                 <span className="text-muted">IVA incluido</span>
                 <span className="font-semibold text-navy">
                   {formatPrice(total - total / 1.15)}
@@ -676,7 +676,7 @@ export function CartPage({ user }: CartPageProps) {
               <div className="border-t border-dashed border-line pt-3">
                 <label
                   htmlFor="coupon"
-                  className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-navy"
+                  className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-navy"
                 >
                   ¿Tienes un cupón?
                 </label>
@@ -686,19 +686,19 @@ export function CartPage({ user }: CartPageProps) {
                     value={couponInput}
                     onChange={(event) => setCouponInput(event.target.value)}
                     placeholder="Código de descuento"
-                    className="field h-9 min-w-0 flex-1 text-[10px]"
+                    className="field h-9 min-w-0 flex-1 text-[13px]"
                   />
                   <button
                     type="button"
                     onClick={applyCoupon}
-                    className="rounded-lg bg-navy px-3 text-[9.5px] font-bold text-white transition hover:bg-brand"
+                    className="rounded-lg bg-navy px-3 text-[12.5px] font-bold text-white transition hover:bg-brand"
                   >
                     Aplicar
                   </button>
                 </div>
                 {couponMessage ? (
                   <p
-                    className={`mt-2 flex items-start gap-1 text-[8.5px] leading-4 ${
+                    className={`mt-2 flex items-start gap-1 text-[11.5px] leading-4 ${
                       couponApplied ? "text-brand" : "text-coral"
                     }`}
                   >
@@ -715,8 +715,8 @@ export function CartPage({ user }: CartPageProps) {
               <div className="border-t border-line pt-3">
                 <div className="flex items-end justify-between">
                   <div>
-                    <p className="text-[11px] font-extrabold text-navy">Total</p>
-                    <p className="mt-0.5 text-[8.5px] text-muted">
+                    <p className="text-[14px] font-extrabold text-navy">Total</p>
+                    <p className="mt-0.5 text-[11.5px] text-muted">
                       IVA incluido
                     </p>
                   </div>
@@ -728,7 +728,7 @@ export function CartPage({ user }: CartPageProps) {
 
               {status === "error" ? (
                 <div
-                  className="flex items-start gap-2 rounded-xl bg-coral-soft p-2.5 text-[9px] leading-4 text-coral"
+                  className="flex items-start gap-2 rounded-xl bg-coral-soft p-2.5 text-[12px] leading-4 text-coral"
                   role="alert"
                 >
                   <Icon name="alert" size={13} className="mt-0.5 shrink-0" />
@@ -753,13 +753,13 @@ export function CartPage({ user }: CartPageProps) {
                   </>
                 )}
               </button>
-              <p className="flex items-center justify-center gap-1.5 text-[8.5px] text-muted">
+              <p className="flex items-center justify-center gap-1.5 text-[11.5px] text-muted">
                 <Icon name="shield" size={11} className="text-brand" />
                 Transacción protegida y encriptada
               </p>
               <Link
                 href="/productos"
-                className="flex items-center justify-center gap-1 pt-1 text-[9.5px] font-bold text-brand transition hover:text-brand-dark"
+                className="flex items-center justify-center gap-1 pt-1 text-[12.5px] font-bold text-brand transition hover:text-brand-dark"
               >
                 <Icon name="chevron-left" size={11} />
                 Seguir comprando
@@ -773,12 +773,12 @@ export function CartPage({ user }: CartPageProps) {
                 <Icon name="help" size={15} />
               </span>
               <div>
-                <p className="text-[9.5px] font-extrabold text-navy">
+                <p className="text-[12.5px] font-extrabold text-navy">
                   ¿Necesitas ayuda?
                 </p>
                 <a
                   href="tel:+50322501100"
-                  className="mt-0.5 block text-[8.5px] font-semibold text-brand"
+                  className="mt-0.5 block text-[11.5px] font-semibold text-brand"
                 >
                   +503 2250-1100
                 </a>

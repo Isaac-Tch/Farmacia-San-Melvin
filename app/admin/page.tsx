@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { SalesChart } from "@/components/admin/sales-chart";
 import { Icon, type IconName } from "@/components/ui/icons";
-import { getAdminOverview } from "@/lib/catalog";
-import { demoCategorySales, demoWeeklySales } from "@/lib/data/demo";
-import { formatDate, formatLongDate, formatPrice, initials } from "@/lib/format";
 import { getSession } from "@/lib/auth";
+import { getAdminOverview } from "@/lib/catalog";
+import { buildDashboard, dashboardChanges } from "@/lib/dashboard";
+import { formatDate, formatLongDate, formatPrice, initials } from "@/lib/format";
 import type { OrderStatus } from "@/lib/types";
 
 export const metadata = {
@@ -15,18 +15,12 @@ export const metadata = {
 
 const statusStyles: Record<OrderStatus, string> = {
   Pendiente: "bg-amber-50 text-amber-700",
-  Preparando: "bg-[#eef0fd] text-[#6575db]",
-  Enviado: "bg-brand-soft text-brand",
-  Entregado: "bg-mint text-brand-deep",
-  Cancelado: "bg-coral-soft text-coral",
+  Completada: "bg-mint text-brand-deep",
 };
 
 const statusDots: Record<OrderStatus, string> = {
   Pendiente: "bg-amber-500",
-  Preparando: "bg-[#6575db]",
-  Enviado: "bg-brand",
-  Entregado: "bg-brand-deep",
-  Cancelado: "bg-coral",
+  Completada: "bg-brand",
 };
 
 const metricStyles: Record<
@@ -39,18 +33,17 @@ const metricStyles: Record<
     line: "#7d8cf8",
     icon: "bag",
   },
-  amber: { tile: "bg-amber-50 text-amber-600", line: "#f1b84b", icon: "credit-card" },
+  amber: {
+    tile: "bg-amber-50 text-amber-600",
+    line: "#f1b84b",
+    icon: "credit-card",
+  },
   coral: { tile: "bg-coral-soft text-coral", line: "#ee5f7a", icon: "alert" },
 };
 
-function money(value: number) {
-  return `$${value.toLocaleString("es-SV", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
 function Sparkline({ values, color }: { values: number[]; color: string }) {
+  if (!values.length) return null;
+
   const max = Math.max(...values);
   const min = Math.min(...values);
   const points = values
@@ -78,25 +71,20 @@ function Sparkline({ values, color }: { values: number[]; color: string }) {
   );
 }
 
+function percentage(value: number) {
+  return `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
+}
+
 export default async function AdminDashboardPage() {
   const [overview, session] = await Promise.all([
     getAdminOverview(),
     getSession(),
   ]);
-  const { products, orders, lowStock, isDemo } = overview;
+  const { products, orders, lowStock, stockAlerts, isDemo } = overview;
+  const data = buildDashboard(orders);
+  const changes = dashboardChanges(data);
 
-  const validOrders = orders.filter((order) => order.status !== "Cancelado");
-  const weeklyRevenue = isDemo
-    ? demoWeeklySales.reduce((sum, item) => sum + item.value, 0)
-    : validOrders.reduce((sum, order) => sum + order.total, 0);
-  const orderCount = isDemo ? 148 : orders.length;
-  const averageTicket = isDemo
-    ? weeklyRevenue / orderCount
-    : validOrders.length
-      ? validOrders.reduce((sum, order) => sum + order.total, 0) /
-        validOrders.length
-      : 0;
-  const pending = orders.filter((order) => order.status === "Pendiente").length;
+  const pending = data.pendingOrders.length;
   const inventoryValue = products.reduce(
     (sum, product) => sum + product.price * product.stock,
     0,
@@ -105,6 +93,18 @@ export default async function AdminDashboardPage() {
     .filter((product) => product.reviewCount > 0)
     .sort((a, b) => b.reviewCount - a.reviewCount)
     .slice(0, 4);
+
+  const alertSparkline = Array.from({ length: 7 }, (_, index) => {
+    const day = new Date();
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() - 6 + index);
+    const next = new Date(day);
+    next.setDate(next.getDate() + 1);
+    return stockAlerts.filter((alert) => {
+      const date = new Date(alert.date);
+      return date >= day && date < next;
+    }).length;
+  });
 
   const metrics: {
     label: string;
@@ -117,63 +117,72 @@ export default async function AdminDashboardPage() {
   }[] = [
     {
       label: "Ventas de la semana",
-      value: money(weeklyRevenue),
-      change: "+12.4%",
-      positive: true,
-      helper: "vs. $9.366 la semana pasada",
+      value: formatPrice(data.weeklyRevenue),
+      change: percentage(changes.revenue),
+      positive: changes.revenue >= 0,
+      helper: `${data.weeklyOrders} pedidos completados`,
       tone: "teal",
-      sparkline: demoWeeklySales.map((item) => item.value),
+      sparkline: data.weeklySparkline,
     },
     {
       label: "Pedidos completados",
-      value: String(orderCount),
-      change: "+8.2%",
-      positive: true,
-      helper: `${pending} pedidos esperan preparación`,
+      value: String(data.completedOrders.length),
+      change: percentage(changes.orders),
+      positive: changes.orders >= 0,
+      helper: `${pending} pedidos pendientes`,
       tone: "violet",
-      sparkline: [78, 92, 84, 108, 116, 124, 132, orderCount],
+      sparkline: data.orderSparkline,
     },
     {
       label: "Ticket promedio",
-      value: money(averageTicket),
-      change: "+3.1%",
-      positive: true,
+      value: formatPrice(data.averageTicket),
+      change: percentage(changes.ticket),
+      positive: changes.ticket >= 0,
       helper: "por pedido completado",
       tone: "amber",
-      sparkline: [58, 62, 59, 66, 64, 69, 73, averageTicket],
+      sparkline: data.ticketSparkline,
     },
     {
-      label: "Productos con stock bajo",
-      value: String(lowStock.length),
-      change: "-2",
-      positive: false,
-      helper: `Valor de inventario: ${money(inventoryValue)}`,
+      label: "Alertas de stock",
+      value: String(stockAlerts.length),
+      change: stockAlerts.length ? "Activas" : "Al día",
+      positive: stockAlerts.length === 0,
+      helper: `${lowStock.length} bajo mínimo · Inventario ${formatPrice(
+        inventoryValue,
+      )}`,
       tone: "coral",
-      sparkline: [7, 6, 7, 5, 6, 4, 5, lowStock.length],
+      sparkline: alertSparkline,
     },
   ];
 
-  const donutStops = demoCategorySales.reduce<{
+  const categoryTotal = data.categorySales.reduce(
+    (sum, category) => sum + category.amount,
+    0,
+  );
+  const donutStops = data.categorySales.reduce<{
     stops: string[];
     cursor: number;
   }>(
     (state, category) => {
       const start = state.cursor;
-      state.cursor += category.value;
+      const share = categoryTotal ? (category.amount / categoryTotal) * 100 : 0;
+      state.cursor += share;
       state.stops.push(`${category.color} ${start}% ${state.cursor}%`);
       return state;
     },
     { stops: [], cursor: 0 },
   ).stops;
+  const leadingCategory = data.categorySales[0];
 
   const firstName = session?.name.split(" ")[0] ?? "Julio";
-  const salvadorHour = Number(
-    new Intl.DateTimeFormat("en-US", {
-      hour: "numeric",
-      hour12: false,
-      timeZone: "America/El_Salvador",
-    }).format(new Date()),
-  ) % 24;
+  const salvadorHour =
+    Number(
+      new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        hour12: false,
+        timeZone: "America/El_Salvador",
+      }).format(new Date()),
+    ) % 24;
   const greeting =
     salvadorHour < 12
       ? "Buenos días"
@@ -188,14 +197,14 @@ export default async function AdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Resumen general</p>
             {isDemo ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 text-[8px] font-extrabold text-amber-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 text-[11px] font-extrabold text-amber-700">
                 <Icon name="info" size={9} />
                 Datos de demostración
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-mint px-2 py-1 text-[8px] font-extrabold text-brand-deep">
+              <span className="inline-flex items-center gap-1 rounded-full bg-mint px-2 py-1 text-[11px] font-extrabold text-brand-deep">
                 <span className="h-1 w-1 rounded-full bg-brand" />
-                Datos en vivo
+                Datos en vivo desde Supabase
               </span>
             )}
           </div>
@@ -205,27 +214,27 @@ export default async function AdminDashboardPage() {
               👋
             </span>
           </h1>
-          <p className="mt-1 max-w-lg text-[10.5px] leading-5 text-muted">
+          <p className="mt-1 max-w-lg text-[13.5px] leading-5 text-muted">
             Este es el pulso de tu farmacia hoy. Revisa tus ventas, pedidos y
             alertas de inventario en un solo lugar.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[9px] font-bold capitalize text-navy">
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3 text-[12px] font-bold capitalize text-navy">
             <Icon name="calendar" size={13} className="text-brand" />
             {formatLongDate(new Date())}
           </span>
           <Link
             href="/admin/ventas"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[9px] font-bold text-navy transition hover:border-brand/30 hover:text-brand"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3 text-[12px] font-bold text-navy transition hover:text-brand"
           >
             <Icon name="download" size={13} />
             Reporte de ventas
           </Link>
           <Link
             href="/admin/productos"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-[9px] font-extrabold text-white shadow-[0_10px_20px_-12px_rgba(15,118,110,.7)] transition hover:bg-brand-dark"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-[12px] font-extrabold text-white shadow-[0_10px_20px_-12px_rgba(15,118,110,.7)] transition hover:bg-brand-dark"
           >
             <Icon name="plus" size={13} />
             Gestionar catálogo
@@ -239,7 +248,7 @@ export default async function AdminDashboardPage() {
           return (
             <article
               key={metric.label}
-              className="group rounded-2xl border border-line bg-white p-3.5 shadow-[0_2px_10px_rgba(11,47,74,0.025)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_35px_-24px_rgba(11,47,74,.4)] sm:p-4"
+              className="group rounded-2xl bg-white p-3.5 shadow-[0_2px_10px_rgba(11,47,74,0.025)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_35px_-24px_rgba(11,47,74,.4)] sm:p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <span
@@ -248,7 +257,7 @@ export default async function AdminDashboardPage() {
                   <Icon name={style.icon} size={15} />
                 </span>
                 <span
-                  className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-1 text-[8px] font-extrabold ${
+                  className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-1 text-[11px] font-extrabold ${
                     metric.positive
                       ? "bg-mint text-brand-deep"
                       : "bg-amber-50 text-amber-700"
@@ -261,14 +270,14 @@ export default async function AdminDashboardPage() {
                   {metric.change}
                 </span>
               </div>
-              <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.08em] text-muted">
+              <p className="mt-3 text-[12px] font-bold uppercase tracking-[0.08em] text-muted">
                 {metric.label}
               </p>
-              <p className="mt-1 text-[20px] font-extrabold leading-none tracking-tight text-navy sm:text-[22px]">
+              <p className="mt-1 text-[22px] font-extrabold leading-none tracking-tight text-navy sm:text-[24px]">
                 {metric.value}
               </p>
               <div className="mt-3 flex items-end justify-between gap-2 border-t border-line/60 pt-2.5">
-                <p className="min-w-0 text-[7.5px] leading-3 text-muted">
+                <p className="min-w-0 text-[10.5px] leading-3 text-muted">
                   {metric.helper}
                 </p>
                 <Sparkline values={metric.sparkline} color={style.line} />
@@ -279,16 +288,16 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-3 xl:grid-cols-[1.65fr_1fr]">
-        <SalesChart />
+        <SalesChart series={data.series} />
 
-        <article className="flex flex-col rounded-2xl border border-line bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
+        <article className="flex flex-col rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-[13px] font-extrabold text-navy">
+              <h2 className="text-[16px] font-extrabold text-navy">
                 Ventas por categoría
               </h2>
-              <p className="mt-1 text-[9px] text-muted">
-                Distribución del último mes
+              <p className="mt-1 text-[12px] text-muted">
+                Pedidos completados en Supabase
               </p>
             </div>
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#f3f7f7] text-muted">
@@ -301,40 +310,48 @@ export default async function AdminDashboardPage() {
               <div
                 className="h-full w-full rounded-full"
                 style={{
-                  background: `conic-gradient(${donutStops.join(", ")})`,
+                  background: donutStops.length
+                    ? `conic-gradient(${donutStops.join(", ")})`
+                    : "#eef2f0",
                 }}
               />
               <div className="absolute inset-[13px] grid place-items-center rounded-full bg-white">
                 <div className="text-center">
-                  <p className="text-[17px] font-extrabold leading-none text-navy">
-                    100%
+                  <p className="text-[19px] font-extrabold leading-none text-navy">
+                    {data.completedOrders.length}
                   </p>
-                  <p className="mt-0.5 text-[7px] font-semibold uppercase tracking-wider text-muted">
-                    del total
+                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                    pedidos
                   </p>
                 </div>
               </div>
             </div>
             <div className="min-w-0 flex-1 space-y-2.5">
-              {demoCategorySales.map((category) => (
-                <div
-                  key={category.name}
-                  className="flex items-center justify-between gap-2"
-                >
-                  <span className="flex min-w-0 items-center gap-1.5">
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: category.color }}
-                    />
-                    <span className="truncate text-[8.5px] font-semibold text-navy/75">
-                      {category.name}
+              {data.categorySales.length ? (
+                data.categorySales.map((category) => (
+                  <div
+                    key={category.name}
+                    className="flex items-center justify-between gap-2"
+                  >
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: category.color }}
+                      />
+                      <span className="truncate text-[11.5px] font-semibold text-navy/75">
+                        {category.name}
+                      </span>
                     </span>
-                  </span>
-                  <span className="text-[8.5px] font-extrabold text-navy">
-                    {category.value}%
-                  </span>
-                </div>
-              ))}
+                    <span className="text-[11.5px] font-extrabold text-navy">
+                      {category.value}%
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-[11.5px] leading-4 text-muted">
+                  Aún no hay ventas completadas para distribuir por categoría.
+                </p>
+              )}
             </div>
           </div>
 
@@ -343,11 +360,15 @@ export default async function AdminDashboardPage() {
               <Icon name="trending-up" size={14} />
             </span>
             <div>
-              <p className="text-[8.5px] font-extrabold text-navy">
-                Dermocosmética lidera las ventas
+              <p className="text-[11.5px] font-extrabold text-navy">
+                {leadingCategory
+                  ? `${leadingCategory.name} lidera las ventas`
+                  : "Sin ventas completadas todavía"}
               </p>
-              <p className="mt-0.5 text-[7.5px] leading-3 text-muted">
-                +6.2% frente al mes anterior.
+              <p className="mt-0.5 text-[10.5px] leading-3 text-muted">
+                {leadingCategory
+                  ? `${leadingCategory.value}% del total vendido.`
+                  : "Los pedidos completados aparecerán aquí."}
               </p>
             </div>
           </div>
@@ -355,19 +376,19 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-3 xl:grid-cols-[1.65fr_1fr]">
-        <article className="min-w-0 rounded-2xl border border-line bg-white shadow-[0_2px_10px_rgba(11,47,74,0.025)]">
+        <article className="min-w-0 rounded-2xl bg-white shadow-[0_2px_10px_rgba(11,47,74,0.025)]">
           <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-4 sm:px-5">
             <div>
-              <h2 className="text-[13px] font-extrabold text-navy">
+              <h2 className="text-[16px] font-extrabold text-navy">
                 Pedidos recientes
               </h2>
-              <p className="mt-1 text-[9px] text-muted">
+              <p className="mt-1 text-[12px] text-muted">
                 Últimos movimientos de la tienda en línea.
               </p>
             </div>
             <Link
               href="/admin/ventas"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-[8.5px] font-bold text-navy transition hover:border-brand/30 hover:text-brand"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#fafcfb] px-2.5 py-1.5 text-[11.5px] font-bold text-navy transition hover:text-brand"
             >
               Ver todos
               <Icon name="arrow-right" size={10} />
@@ -377,7 +398,7 @@ export default async function AdminDashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left">
               <thead>
-                <tr className="border-y border-line/70 bg-[#fafcfb] text-[7.5px] font-extrabold uppercase tracking-[0.12em] text-muted">
+                <tr className="bg-[#fafcfb] text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-muted">
                   <th className="px-4 py-2.5 sm:px-5">Pedido</th>
                   <th className="px-3 py-2.5">Cliente</th>
                   <th className="px-3 py-2.5">Fecha</th>
@@ -392,44 +413,44 @@ export default async function AdminDashboardPage() {
                     className="group transition hover:bg-[#fafcfb]"
                   >
                     <td className="px-4 py-3 sm:px-5">
-                      <span className="text-[9px] font-extrabold text-brand">
+                      <span className="text-[12px] font-extrabold text-brand">
                         {order.number}
                       </span>
-                      <p className="mt-0.5 text-[7.5px] text-muted">
+                      <p className="mt-0.5 text-[10.5px] text-muted">
                         {order.items} artículo{order.items === 1 ? "" : "s"}
                       </p>
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex items-center gap-2">
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-soft text-[7.5px] font-extrabold text-brand">
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-soft text-[10.5px] font-extrabold text-brand">
                           {initials(order.customer)}
                         </span>
                         <div className="min-w-0">
-                          <p className="max-w-[135px] truncate text-[9px] font-bold text-navy">
+                          <p className="max-w-[135px] truncate text-[12px] font-bold text-navy">
                             {order.customer}
                           </p>
-                          <p className="max-w-[135px] truncate text-[7px] text-muted">
+                          <p className="max-w-[135px] truncate text-[10px] text-muted">
                             {order.email}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="text-[8.5px] font-semibold text-navy/70">
+                      <p className="text-[11.5px] font-semibold text-navy/70">
                         {formatDate(order.date)}
                       </p>
-                      <p className="mt-0.5 text-[7px] text-muted">
-                        {order.paymentMethod}
+                      <p className="mt-0.5 text-[10px] text-muted">
+                        {order.paymentMethod} · {order.paymentStatus}
                       </p>
                     </td>
                     <td className="px-3 py-3">
-                      <span className="text-[9px] font-extrabold text-navy">
+                      <span className="text-[12px] font-extrabold text-navy">
                         {formatPrice(order.total)}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right sm:px-5">
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[7.5px] font-extrabold ${statusStyles[order.status]}`}
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10.5px] font-extrabold ${statusStyles[order.status]}`}
                       >
                         <span
                           className={`h-1 w-1 rounded-full ${statusDots[order.status]}`}
@@ -443,14 +464,14 @@ export default async function AdminDashboardPage() {
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/60 px-4 py-3 sm:px-5">
-            <p className="text-[8px] text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#fafcfb] px-4 py-3 sm:px-5">
+            <p className="text-[11px] text-muted">
               Mostrando {Math.min(6, orders.length)} de {orders.length} pedidos
               recientes
             </p>
             <Link
               href="/admin/ventas"
-              className="inline-flex items-center gap-1 text-[8px] font-extrabold text-brand hover:text-brand-dark"
+              className="inline-flex items-center gap-1 text-[11px] font-extrabold text-brand hover:text-brand-dark"
             >
               Gestionar pedidos
               <Icon name="chevron-right" size={9} />
@@ -459,89 +480,108 @@ export default async function AdminDashboardPage() {
         </article>
 
         <div className="space-y-3">
-          <article className="rounded-2xl border border-line bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
+          <article className="rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-[13px] font-extrabold text-navy">
+                <h2 className="text-[16px] font-extrabold text-navy">
                   Alertas de inventario
                 </h2>
-                <p className="mt-1 text-[9px] text-muted">
-                  Productos en o por debajo del mínimo.
+                <p className="mt-1 text-[12px] text-muted">
+                  Registros pendientes en Supabase.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-coral-soft px-2 py-1 text-[8px] font-extrabold text-coral">
+              <span className="inline-flex items-center gap-1 rounded-full bg-coral-soft px-2 py-1 text-[11px] font-extrabold text-coral">
                 <Icon name="alert" size={9} />
-                {lowStock.length}
+                {stockAlerts.length}
               </span>
             </div>
 
             <div className="mt-3 divide-y divide-line/60">
-              {lowStock.slice(0, 4).map((product) => {
-                const ratio = Math.min(
-                  100,
-                  Math.round((product.stock / Math.max(product.minStock, 1)) * 100),
-                );
-                return (
-                  <div key={product.id} className="flex gap-2.5 py-3">
-                    <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-sand">
-                      <Image
-                        src={product.image}
-                        alt=""
-                        fill
-                        sizes="36px"
-                        className="object-cover"
-                      />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="line-clamp-1 text-[9px] font-bold text-navy">
-                        {product.name}
-                      </p>
-                      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-[#eef2f0]">
-                        <div
-                          className={`h-full rounded-full ${
-                            product.stock <= 0
-                              ? "bg-coral"
-                              : ratio < 60
-                                ? "bg-coral/80"
-                                : "bg-amber-400"
-                          }`}
-                          style={{ width: `${Math.max(ratio, 6)}%` }}
+              {stockAlerts.length ? (
+                stockAlerts.slice(0, 4).map((alert) => {
+                  const ratio = Math.min(
+                    100,
+                    Math.round(
+                      (alert.currentStock / Math.max(alert.minStock, 1)) * 100,
+                    ),
+                  );
+                  return (
+                    <div key={alert.id} className="flex gap-2.5 py-3">
+                      <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-sand">
+                        <Image
+                          src={alert.productImage}
+                          alt=""
+                          fill
+                          sizes="36px"
+                          className="object-cover"
                         />
-                      </div>
-                      <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="text-[7px] text-muted">
-                          Mín. {product.minStock} u.
-                        </span>
-                        <span
-                          className={`text-[7.5px] font-extrabold ${
-                            product.stock <= 0 ? "text-coral" : "text-amber-700"
-                          }`}
-                        >
-                          {product.stock} disponibles
-                        </span>
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="line-clamp-1 text-[12px] font-bold text-navy">
+                          {alert.productName}
+                        </p>
+                        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-[#eef2f0]">
+                          <div
+                            className={`h-full rounded-full ${
+                              alert.currentStock <= 0
+                                ? "bg-coral"
+                                : ratio < 60
+                                  ? "bg-coral/80"
+                                  : "bg-amber-400"
+                            }`}
+                            style={{ width: `${Math.max(ratio, 6)}%` }}
+                          />
+                        </div>
+                        <div className="mt-1 flex items-center justify-between gap-2">
+                          <span className="text-[10px] text-muted">
+                            Alerta: {alert.alertStock} u. · Mín.{" "}
+                            {alert.minStock} u.
+                          </span>
+                          <span
+                            className={`text-[10.5px] font-extrabold ${
+                              alert.currentStock <= alert.minStock
+                                ? "text-coral"
+                                : "text-amber-700"
+                            }`}
+                          >
+                            {alert.currentStock} actuales
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })
+              ) : (
+                <div className="flex flex-col items-center px-3 py-8 text-center">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-mint text-brand">
+                    <Icon name="check-circle" size={18} />
+                  </span>
+                  <p className="mt-2 text-[12.5px] font-extrabold text-navy">
+                    Sin alertas pendientes
+                  </p>
+                  <p className="mt-1 max-w-[190px] text-[11px] leading-4 text-muted">
+                    Todas las alertas de stock están atendidas.
+                  </p>
+                </div>
+              )}
             </div>
 
             <Link
               href="/admin/inventario"
-              className="mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-[#fafcfb] py-2.5 text-[8.5px] font-extrabold text-navy transition hover:border-brand/30 hover:bg-brand-soft hover:text-brand"
+              className="mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#fafcfb] py-2.5 text-[11.5px] font-extrabold text-navy transition hover:bg-brand-soft hover:text-brand"
             >
               <Icon name="boxes" size={12} />
               Gestionar inventario
             </Link>
           </article>
 
-          <article className="rounded-2xl border border-line bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
+          <article className="rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-5">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-[13px] font-extrabold text-navy">
+                <h2 className="text-[16px] font-extrabold text-navy">
                   Productos mejor valorados
                 </h2>
-                <p className="mt-1 text-[9px] text-muted">
+                <p className="mt-1 text-[12px] text-muted">
                   Según las reseñas de clientes registrados.
                 </p>
               </div>
@@ -557,7 +597,7 @@ export default async function AdminDashboardPage() {
                     key={product.id}
                     className="flex items-center gap-2.5 py-2.5"
                   >
-                    <span className="w-3 shrink-0 text-center text-[9px] font-extrabold text-muted/60">
+                    <span className="w-3 shrink-0 text-center text-[12px] font-extrabold text-muted/60">
                       {index + 1}
                     </span>
                     <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-sand">
@@ -570,16 +610,16 @@ export default async function AdminDashboardPage() {
                       />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-1 text-[8.5px] font-bold text-navy">
+                      <p className="line-clamp-1 text-[11.5px] font-bold text-navy">
                         {product.name}
                       </p>
-                      <p className="mt-0.5 text-[7px] text-muted">
+                      <p className="mt-0.5 text-[10px] text-muted">
                         {product.reviewCount}{" "}
                         {product.reviewCount === 1 ? "reseña" : "reseñas"} ·{" "}
                         {product.category}
                       </p>
                     </div>
-                    <span className="shrink-0 text-[8.5px] font-extrabold text-brand">
+                    <span className="shrink-0 text-[11.5px] font-extrabold text-brand">
                       {formatPrice(product.price)}
                     </span>
                   </div>
@@ -589,10 +629,10 @@ export default async function AdminDashboardPage() {
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-mist text-muted">
                     <Icon name="star" size={18} />
                   </span>
-                  <p className="mt-2 text-[9.5px] font-extrabold text-navy">
+                  <p className="mt-2 text-[12.5px] font-extrabold text-navy">
                     Aún no hay reseñas
                   </p>
-                  <p className="mt-1 max-w-[190px] text-[8px] leading-4 text-muted">
+                  <p className="mt-1 max-w-[190px] text-[11px] leading-4 text-muted">
                     Las opiniones de clientes registrados aparecerán aquí.
                   </p>
                 </div>
@@ -601,7 +641,7 @@ export default async function AdminDashboardPage() {
 
             <Link
               href="/admin/productos"
-              className="mt-1 flex items-center justify-center gap-1 text-[8px] font-extrabold text-brand transition hover:text-brand-dark"
+              className="mt-1 flex items-center justify-center gap-1 text-[11px] font-extrabold text-brand transition hover:text-brand-dark"
             >
               Ver todo el catálogo
               <Icon name="arrow-right" size={10} />
