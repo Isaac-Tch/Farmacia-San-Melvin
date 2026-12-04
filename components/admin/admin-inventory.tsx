@@ -417,7 +417,7 @@ export function AdminInventory({
                 <Icon name={card.icon} size={15} />
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
+                <p className="text-[10.5px] font-bold uppercase leading-4 tracking-[0.08em] text-muted sm:text-[11px]">
                   {card.label}
                 </p>
                 <p className="mt-0.5 text-[19px] font-extrabold leading-tight tracking-tight text-navy">
@@ -473,9 +473,9 @@ export function AdminInventory({
                   <p className="line-clamp-1 text-[13px] font-bold text-navy">
                     {alert.productName}
                   </p>
-                  <p className="mt-1 text-[12px] leading-4 text-muted">
-                    Alerta con {alert.alertStock} u. · mínimo{" "}
-                    {alert.alertMinStock} u. · existencia actual{" "}
+                  <p className="mt-1 text-[11.5px] leading-4 text-muted">
+                    Alerta {alert.alertStock} u. · mín. {alert.alertMinStock} u.
+                    · actual{" "}
                     <span className="font-extrabold text-navy">
                       {alert.currentStock} u.
                     </span>
@@ -607,7 +607,15 @@ export function AdminInventory({
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-line/70">
-              <table className="w-full min-w-[660px] border-collapse text-left">
+              <table className="w-full min-w-[660px] table-fixed border-collapse text-left">
+                <colgroup>
+                  <col className="w-[29%]" />
+                  <col className="w-[16%]" />
+                  <col className="w-[9%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[16%]" />
+                </colgroup>
                 <thead>
                   <tr className="border-b border-line/70 bg-[#fafcfb] text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-muted">
                     <th className="px-3 py-2.5">Producto</th>
@@ -647,7 +655,7 @@ export function AdminInventory({
                               />
                             </span>
                             <div className="min-w-0">
-                              <p className="max-w-[170px] truncate text-[12.5px] font-bold text-navy">
+                              <p className="truncate text-[12.5px] font-bold text-navy">
                                 {product.name}
                               </p>
                               <p className="mt-0.5 text-[10px] text-muted">

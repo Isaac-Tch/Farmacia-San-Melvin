@@ -106,7 +106,8 @@ export function ProductCard({
         <div className="flex items-center justify-between gap-2">
           <Link
             href={`/productos?categoria=${product.categorySlug}`}
-            className="truncate text-[12px] font-extrabold uppercase tracking-[0.14em] text-brand transition hover:text-brand-dark"
+            className="line-clamp-2 min-h-[1.9rem] text-[10.5px] font-extrabold uppercase leading-[0.95rem] tracking-[0.1em] text-brand transition hover:text-brand-dark"
+            title={product.category}
           >
             {product.category}
           </Link>

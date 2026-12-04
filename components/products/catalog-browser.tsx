@@ -182,9 +182,9 @@ export function CatalogBrowser({
                     : "text-navy hover:bg-mist"
                 }`}
               >
-                <span className="flex items-center gap-2">
+                <span className="flex min-w-0 items-start gap-2 text-left leading-4">
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${
+                    className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
                       selectedCategory === category.slug
                         ? "bg-mint"
                         : category.slug === "ofertas"
@@ -192,10 +192,10 @@ export function CatalogBrowser({
                           : "bg-brand/35"
                     }`}
                   />
-                  {category.name}
+                  <span className="min-w-0">{category.name}</span>
                 </span>
                 <span
-                  className={`text-[12px] ${
+                  className={`shrink-0 pl-2 text-[12px] ${
                     selectedCategory === category.slug
                       ? "text-white/65"
                       : "text-muted"

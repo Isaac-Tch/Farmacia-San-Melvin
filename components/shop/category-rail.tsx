@@ -60,11 +60,7 @@ export function CategoryRail({ categories }: { categories: Category[] }) {
                   }`}
                 />
               </span>
-              <span
-                className={`mt-3 text-[14px] font-extrabold ${
-                  isOffer ? "text-coral" : "text-navy"
-                }`}
-              >
+              <span className="mt-3 line-clamp-2 text-[13.5px] font-extrabold leading-[1.1rem] text-navy">
                 {category.name}
               </span>
               <span className="mt-1 line-clamp-1 max-w-[130px] text-[12px] leading-4 text-muted">
