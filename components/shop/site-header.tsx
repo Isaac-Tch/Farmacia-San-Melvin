@@ -270,6 +270,13 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
   }, [mobileOpen]);
 
   const navCategories = categories.slice(0, 5);
+  const navCategoryVisibility = [
+    "flex",
+    "flex",
+    "flex",
+    "hidden xl:flex",
+    "hidden 2xl:flex",
+  ];
 
   return (
     <>
@@ -358,7 +365,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
           <div className="shell flex h-12 items-center gap-5 xl:gap-7">
             <Link
               href="/productos"
-              className={`flex h-full items-center gap-1.5 border-b-2 text-[14.5px] font-bold transition ${
+              className={`flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 text-[14.5px] font-bold transition ${
                 pathname === "/productos"
                   ? "border-brand text-brand"
                   : "border-transparent text-navy hover:text-brand"
@@ -367,23 +374,24 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
               <Icon name="grid" size={14} />
               Todo el catálogo
             </Link>
-            {navCategories.map((category) => (
+            {navCategories.map((category, index) => (
               <Link
                 key={category.id}
                 href={`/productos?categoria=${category.slug}`}
-                className="flex h-full items-center gap-1.5 border-b-2 border-transparent text-[14.5px] font-bold text-navy transition hover:border-brand/30 hover:text-brand"
+                className={`${navCategoryVisibility[index] ?? "hidden"} h-full shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent text-[14.5px] font-bold text-navy transition hover:border-brand/30 hover:text-brand`}
               >
                 {category.name}
               </Link>
             ))}
             <Link
               href="/contacto"
-              className="ml-auto flex items-center gap-2 pl-4 text-[14px] font-bold text-brand transition hover:text-brand-dark"
+              className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap pl-4 text-[14px] font-bold text-brand transition hover:text-brand-dark"
             >
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-soft">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-soft">
                 <Icon name="stethoscope" size={14} />
               </span>
-              Asesoría farmacéutica
+              <span className="hidden 2xl:inline">Asesoría farmacéutica</span>
+              <span className="2xl:hidden">Asesoría</span>
             </Link>
           </div>
         </div>
