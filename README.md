@@ -96,9 +96,11 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 > **Nunca** subas `.env.local` ni la service role key al repositorio. `.env*` ya está ignorado en Git.
 
-### Recuperación de contraseña en desarrollo
+### Recuperación de contraseña y correo transaccional
 
-Sin `RESEND_API_KEY`, el endpoint `/api/auth/forgot-password` registra el enlace en la consola del servidor y la pantalla “Revisa tu correo” muestra un botón de prueba. Con Resend configurado, el enlace se envía al correo del usuario y el botón de prueba desaparece.
+La recuperación de contraseña envía un enlace firmado mediante [Resend](https://resend.com). Configura `RESEND_API_KEY`, `EMAIL_FROM` y `NEXT_PUBLIC_APP_URL` con la URL pública del sitio para que el enlace funcione fuera del equipo local.
+
+Sin `RESEND_API_KEY`, el endpoint registra el enlace únicamente en la consola del servidor; la interfaz no muestra enlaces de prueba. Para entregar correos a cualquier destinatario, verifica un dominio en **Resend → Domains** y usa un remitente de ese dominio. El remitente de pruebas `onboarding@resend.dev` solo entrega al correo propietario de la cuenta Resend.
 
 ---
 

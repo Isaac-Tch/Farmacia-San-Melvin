@@ -7,7 +7,7 @@ type PasswordResetEmail = {
 
 type EmailResult = {
   delivered: boolean;
-  devLink?: string;
+  id?: string;
   error?: string;
 };
 
@@ -35,11 +35,13 @@ export async function sendPasswordResetEmail({
   const logoUrl = appUrl ? `${appUrl.replace(/\/$/, "")}/brand/san-melvin-mascot.png` : "";
 
   if (!apiKey) {
-    console.warn(
-      "[email] RESEND_API_KEY no está configurada. Enlace de recuperación generado:",
-      resetUrl,
-    );
-    return { delivered: false, devLink: resetUrl };
+    if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        "[email] RESEND_API_KEY no está configurada. Enlace de recuperación (solo servidor):",
+        resetUrl,
+      );
+    }
+    return { delivered: false, error: "El envío de correo no está configurado." };
   }
 
   const html = `
@@ -114,10 +116,20 @@ export async function sendPasswordResetEmail({
     if (!response.ok) {
       const detail = await response.text();
       console.error("[email] Resend error:", response.status, detail);
+      if (response.status === 403 && detail.includes("testing emails")) {
+        console.warn(
+          "[email] EMAIL_FROM usa onboarding@resend.dev. Resend solo entrega al propietario de la cuenta hasta verificar un dominio en resend.com/domains.",
+        );
+      }
       return { delivered: false, error: "No se pudo enviar el correo." };
     }
 
-    return { delivered: true };
+    const data = (await response.json().catch(() => ({}))) as { id?: string };
+    console.info(
+      `[email] Resend aceptó el correo${data.id ? ` ${data.id}` : ""} para ${to}.`,
+    );
+
+    return { delivered: true, id: data.id };
   } catch (error) {
     console.error("[email] Error de red al enviar el correo:", error);
     return { delivered: false, error: "No se pudo enviar el correo." };

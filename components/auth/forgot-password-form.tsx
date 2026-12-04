@@ -9,7 +9,6 @@ import { Icon } from "@/components/ui/icons";
 
 type ForgotResponse = {
   message?: string;
-  devLink?: string;
 };
 
 export function ForgotPasswordForm() {
@@ -43,12 +42,6 @@ export function ForgotPasswordForm() {
         throw new Error(data.message ?? "No pudimos enviar el enlace.");
       }
 
-      if (data.devLink) {
-        window.sessionStorage.setItem("sm_reset_dev_link", data.devLink);
-      } else {
-        window.sessionStorage.removeItem("sm_reset_dev_link");
-      }
-
       router.push(`/recuperar/enviado?email=${encodeURIComponent(normalized)}`);
     } catch (requestError) {
       setError(
@@ -62,14 +55,14 @@ export function ForgotPasswordForm() {
 
   return (
     <div className="text-center">
-      <span className="mx-auto grid h-[86px] w-[86px] place-items-center rounded-full border border-[#2ee6c8]/20 bg-[#0c5b52] text-white shadow-[0_0_46px_rgba(46,230,200,0.18)]">
+      <span className="mx-auto grid h-21.5 w-21.5 place-items-center rounded-full border border-[#2ee6c8]/20 bg-[#0c5b52] text-white shadow-[0_0_46px_rgba(46,230,200,0.18)]">
         <Icon name="lock" size={36} strokeWidth={1.9} />
       </span>
 
       <h1 className="mt-7 font-sans text-[clamp(2rem,4.2vw,2.9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
         Recuperar contraseña
       </h1>
-      <p className="mx-auto mt-4 max-w-[440px] text-[16.5px] leading-6 text-white/60">
+      <p className="mx-auto mt-4 max-w-110 text-[16.5px] leading-6 text-white/60">
         Ingresa tu correo electrónico y te enviaremos las instrucciones para
         restablecer tu clave.
       </p>
@@ -124,3 +117,4 @@ export function ForgotPasswordForm() {
     </div>
   );
 }
+

@@ -44,11 +44,14 @@ export function AuthSplit({
   videoLabel,
   children,
 }: AuthSplitProps) {
+  const resolvedVideo =
+    video === "/videos/auth-login.mp4" ? "/videos/auth-login1.mp4" : video;
+
   return (
     <div className="min-h-screen bg-[#041b1a] lg:grid lg:grid-cols-[1.16fr_1fr]">
       <aside className="relative hidden min-h-screen overflow-hidden lg:block">
         <video
-          key={video}
+          key={resolvedVideo}
           autoPlay
           loop
           muted
@@ -58,17 +61,17 @@ export function AuthSplit({
           aria-label={videoLabel}
           className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src={video} type="video/mp4" />
+          <source src={resolvedVideo} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,27,26,0.72)_0%,rgba(4,27,26,0.28)_42%,rgba(4,27,26,0.88)_100%)]" />
         <div className="absolute inset-0 bg-[#041b1a]/20" />
-        <div className="absolute -right-[16%] -top-[32%] h-[560px] w-[560px] rounded-full bg-[#19a093]/10 blur-3xl" />
+        <div className="absolute right-[-16%] top-[-32%] h-140 w-140 rounded-full bg-[#19a093]/10 blur-3xl" />
         <div className="absolute -left-24 bottom-[18%] h-72 w-72 rounded-full bg-[#0b8f82]/25 blur-3xl" />
 
         <div className="relative z-10 flex min-h-screen flex-col p-10 xl:p-14">
           <Logo variant="light" size="large" href="/" />
 
-          <div className="my-auto max-w-[600px] py-12">
+          <div className="my-auto max-w-150 py-12">
             <h1 className="font-sans text-[clamp(2.9rem,4.5vw,4.35rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">
               Cuídate bien
               <br />
@@ -83,7 +86,7 @@ export function AuthSplit({
             </p>
           </div>
 
-          <div className="grid max-w-[610px] grid-cols-3 divide-x divide-white/10 rounded-2xl bg-white/[0.09] px-2 py-5 backdrop-blur-md">
+          <div className="grid max-w-152.5 grid-cols-3 divide-x divide-white/10 rounded-2xl bg-white/9 px-2 py-5 backdrop-blur-md">
             {features.map((feature) => (
               <div
                 key={feature.label}
@@ -95,7 +98,7 @@ export function AuthSplit({
                   className="text-[#2ee6c8]"
                   strokeWidth={1.5}
                 />
-                <span className="max-w-[110px] text-[15px] font-semibold leading-4 text-white/90">
+                <span className="max-w-27.5 text-[15px] font-semibold leading-4 text-white/90">
                   {feature.label}
                 </span>
               </div>
@@ -117,7 +120,7 @@ export function AuthSplit({
         </div>
 
         <div className="flex flex-1 items-center justify-center py-10 sm:py-12">
-          <div className="w-full max-w-[430px]">{children}</div>
+          <div className="w-full max-w-107.5">{children}</div>
         </div>
 
         <footer className="flex flex-col items-center gap-4 pt-6">
@@ -143,3 +146,4 @@ export function AuthSplit({
     </div>
   );
 }
+

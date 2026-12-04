@@ -68,21 +68,14 @@ export async function POST(request: Request) {
         const resetUrl = new URL("/restablecer", origin);
         resetUrl.searchParams.set("token", token);
 
-        const result = await sendPasswordResetEmail({
+        await sendPasswordResetEmail({
           to: user.correo,
           name: user.nombre,
           resetUrl: resetUrl.toString(),
           expiresInMinutes: RESET_TOKEN_MINUTES,
         });
 
-        const isDevelopment = process.env.NODE_ENV !== "production";
-
-        return NextResponse.json({
-          message: genericMessage,
-          ...(isDevelopment && result.devLink
-            ? { devLink: result.devLink }
-            : {}),
-        });
+        return NextResponse.json({ message: genericMessage });
       }
     }
 
