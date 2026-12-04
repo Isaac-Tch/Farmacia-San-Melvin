@@ -8,7 +8,7 @@ import { HeroCarousel } from "@/components/shop/hero-carousel";
 import { NewsletterForm } from "@/components/shop/newsletter-form";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { Rating } from "@/components/ui/rating";
-import { getCatalog, getLatestReviews } from "@/lib/catalog";
+import { getCatalog, getLatestReviews, getPopularCategories } from "@/lib/catalog";
 import { formatDate, formatPrice } from "@/lib/format";
 
 export const revalidate = 60;
@@ -47,10 +47,12 @@ const promoCategories = [
 const testimonialTones = ["bg-[#f1f7f2]", "bg-[#fff4eb]", "bg-[#f2f4fb]"];
 
 export default async function HomePage() {
-  const [{ products, categories }, latestReviews] = await Promise.all([
-    getCatalog(),
-    getLatestReviews(3),
-  ]);
+  const [{ products, categories }, latestReviews, popularCategories] =
+    await Promise.all([
+      getCatalog(),
+      getLatestReviews(3),
+      getPopularCategories(6),
+    ]);
   const promoProducts = products
     .filter((product) => product.oldPrice)
     .slice(0, 4);
@@ -89,7 +91,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <CategoryRail categories={categories} />
+      <CategoryRail categories={categories} popular={popularCategories} />
 
       <FeaturedProducts products={products} />
 

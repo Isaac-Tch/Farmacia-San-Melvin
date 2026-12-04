@@ -470,6 +470,27 @@ async function loadOrders(): Promise<Order[]> {
 
 export const getOrders = cache(loadOrders);
 
+export async function getPopularCategories(limit = 6) {
+  const [{ categories }, orders] = await Promise.all([getCatalog(), getOrders()]);
+  const unitsByCategory = new Map<string, number>();
+
+  for (const order of orders) {
+    if (order.status !== "Completada") continue;
+    for (const line of order.lines) {
+      unitsByCategory.set(
+        line.category,
+        (unitsByCategory.get(line.category) ?? 0) + line.quantity,
+      );
+    }
+  }
+
+  const units = (category: Category) => unitsByCategory.get(category.name) ?? 0;
+
+  return [...categories]
+    .sort((a, b) => units(b) - units(a) || a.id - b.id)
+    .slice(0, Math.max(1, limit));
+}
+
 export async function getLowStockProducts() {
   const { products } = await getCatalog();
   return products
