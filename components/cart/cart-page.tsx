@@ -24,7 +24,6 @@ type CartPageProps = {
 
 type DeliveryType = "standard" | "express";
 
-const COUPON_CODE = "SANMELVIN10";
 const FREE_SHIPPING = 50;
 const EXPRESS_SHIPPING = 4.9;
 
@@ -60,9 +59,6 @@ export function CartPage({ user }: CartPageProps) {
     clearCart,
   } = useCart();
 
-  const [couponInput, setCouponInput] = useState("");
-  const [couponApplied, setCouponApplied] = useState(false);
-  const [couponMessage, setCouponMessage] = useState("");
   const [delivery, setDelivery] = useState<DeliveryType>("standard");
   const [payment, setPayment] = useState(paymentOptions[0].value);
   const [customerName, setCustomerName] = useState(user?.name ?? "");
@@ -81,23 +77,11 @@ export function CartPage({ user }: CartPageProps) {
     if (order) window.scrollTo({ top: 0, behavior: "smooth" });
   }, [order]);
 
-  const discount = couponApplied ? subtotal * 0.1 : 0;
   const shipping =
     delivery === "standard" || subtotal >= FREE_SHIPPING ? 0 : EXPRESS_SHIPPING;
-  const total = Math.max(subtotal - discount + shipping, 0);
+  const total = subtotal + shipping;
   const missingForFreeShipping = Math.max(FREE_SHIPPING - subtotal, 0);
   const shippingProgress = Math.min((subtotal / FREE_SHIPPING) * 100, 100);
-
-  const applyCoupon = () => {
-    if (couponInput.trim().toUpperCase() === COUPON_CODE) {
-      setCouponApplied(true);
-      setCouponMessage("¡Cupón aplicado! Tienes 10% de descuento.");
-      return;
-    }
-
-    setCouponApplied(false);
-    setCouponMessage("El código no es válido. Intenta con SANMELVIN10.");
-  };
 
   const submitOrder = async (event: FormEvent) => {
     event.preventDefault();
@@ -128,7 +112,6 @@ export function CartPage({ user }: CartPageProps) {
           deliveryType: delivery,
           payment,
           notes,
-          coupon: couponApplied ? COUPON_CODE : null,
         }),
       });
 
@@ -658,58 +641,11 @@ export function CartPage({ user }: CartPageProps) {
                   {shipping === 0 ? "Gratis" : formatPrice(shipping)}
                 </span>
               </div>
-              {couponApplied ? (
-                <div className="flex items-center justify-between text-[13.5px]">
-                  <span className="text-brand">Descuento (10%)</span>
-                  <span className="font-bold text-brand">
-                    -{formatPrice(discount)}
-                  </span>
-                </div>
-              ) : null}
               <div className="flex items-center justify-between text-[12.5px]">
                 <span className="text-muted">IVA incluido</span>
                 <span className="font-semibold text-navy">
                   {formatPrice(total - total / 1.15)}
                 </span>
-              </div>
-
-              <div className="border-t border-dashed border-line pt-3">
-                <label
-                  htmlFor="coupon"
-                  className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-navy"
-                >
-                  ¿Tienes un cupón?
-                </label>
-                <div className="mt-2 flex gap-1.5">
-                  <input
-                    id="coupon"
-                    value={couponInput}
-                    onChange={(event) => setCouponInput(event.target.value)}
-                    placeholder="Código de descuento"
-                    className="field h-9 min-w-0 flex-1 text-[13px]"
-                  />
-                  <button
-                    type="button"
-                    onClick={applyCoupon}
-                    className="rounded-lg bg-navy px-3 text-[12.5px] font-bold text-white transition hover:bg-brand"
-                  >
-                    Aplicar
-                  </button>
-                </div>
-                {couponMessage ? (
-                  <p
-                    className={`mt-2 flex items-start gap-1 text-[11.5px] leading-4 ${
-                      couponApplied ? "text-brand" : "text-coral"
-                    }`}
-                  >
-                    <Icon
-                      name={couponApplied ? "check-circle" : "alert"}
-                      size={11}
-                      className="mt-0.5 shrink-0"
-                    />
-                    {couponMessage}
-                  </p>
-                ) : null}
               </div>
 
               <div className="border-t border-line pt-3">

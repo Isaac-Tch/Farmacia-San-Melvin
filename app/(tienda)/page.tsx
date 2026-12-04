@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ProductCard } from "@/components/products/product-card";
 import { FeaturedProducts } from "@/components/products/featured-products";
 import { CategoryRail } from "@/components/shop/category-rail";
 import { HeroCarousel } from "@/components/shop/hero-carousel";
@@ -9,7 +8,7 @@ import { NewsletterForm } from "@/components/shop/newsletter-form";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { Rating } from "@/components/ui/rating";
 import { getCatalog, getLatestReviews, getPopularCategories } from "@/lib/catalog";
-import { formatDate, formatPrice } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 
 export const revalidate = 60;
 
@@ -36,14 +35,6 @@ const benefits: { icon: IconName; title: string; description: string }[] = [
   },
 ];
 
-const promoCategories = [
-  { label: "Dermocosmética", slug: "dermocosmetica" },
-  { label: "Vitaminas", slug: "vitaminas" },
-  { label: "Cuidado personal", slug: "cuidado-personal" },
-  { label: "Botiquín", slug: "botiquin-salud" },
-  { label: "Ofertas", slug: "ofertas" },
-];
-
 const testimonialTones = ["bg-[#f1f7f2]", "bg-[#fff4eb]", "bg-[#f2f4fb]"];
 
 export default async function HomePage() {
@@ -53,16 +44,6 @@ export default async function HomePage() {
       getLatestReviews(3),
       getPopularCategories(6),
     ]);
-  const promoProducts = products
-    .filter((product) => product.oldPrice)
-    .slice(0, 4);
-  const offersToShow =
-    promoProducts.length >= 4 ? promoProducts : products.slice(0, 4);
-  const saved = offersToShow.reduce(
-    (total, product) =>
-      total + (product.oldPrice ? product.oldPrice - product.price : 0),
-    0,
-  );
 
   return (
     <>
@@ -143,7 +124,7 @@ export default async function HomePage() {
             <div className="relative z-10 max-w-[58%]">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.15em] text-mint-deep backdrop-blur">
                 <Icon name="shield" size={11} />
-                Hasta 25% off
+                Bienestar diario
               </span>
               <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
                 Defensas que se sienten.
@@ -185,49 +166,6 @@ export default async function HomePage() {
               </span>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section className="bg-cream/80 py-12 lg:py-16">
-        <div className="shell">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="eyebrow">Por tiempo limitado</p>
-              <h2 className="section-heading mt-2.5">Promociones especiales</h2>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {promoCategories.map((category, index) => (
-                <Link
-                  key={category.slug}
-                  href={`/productos?categoria=${category.slug}`}
-                  className={`rounded-full border px-3.5 py-2 text-[12.5px] font-bold transition hover:border-brand hover:bg-white hover:text-brand ${
-                    index === promoCategories.length - 1
-                      ? "border-coral/30 bg-coral-soft text-coral"
-                      : "border-line bg-white/70 text-navy"
-                  }`}
-                >
-                  {category.label}
-                </Link>
-              ))}
-              <Link
-                href="/productos?categoria=ofertas"
-                className="hidden text-[13px] font-extrabold text-navy underline-offset-4 transition hover:text-brand hover:underline sm:block"
-              >
-                Ver todas
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {offersToShow.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-
-          <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-line/70 bg-white/55 px-4 py-2.5 text-center text-[13px] font-semibold text-muted">
-            <Icon name="tag" size={13} className="text-coral" />
-            Ahorra hasta {formatPrice(saved)} en esta selección de productos
-          </div>
         </div>
       </section>
 
@@ -438,7 +376,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-3 max-w-md text-[15px] leading-5 text-navy/60">
                 Recibe consejos de nuestros farmacéuticos, novedades y
-                descuentos exclusivos. Lo importante, sin ruido.
+                recomendaciones para tu bienestar. Lo importante, sin ruido.
               </p>
               <div className="mt-5">
                 <NewsletterForm />
@@ -472,17 +410,17 @@ export default async function HomePage() {
                     <Icon name="gift" size={15} />
                   </span>
                   <p className="text-[12px] font-semibold text-white/55">
-                    Solo suscriptores
+                    Para suscriptores
                   </p>
                 </div>
-                <p className="mt-3 font-display text-3xl font-semibold">
-                  10% dto.
+                <p className="mt-3 font-display text-2xl font-semibold">
+                  Guía de cuidado
                 </p>
                 <p className="mt-1 text-[12px] leading-4 text-white/55">
-                  En tu primera compra de dermocosmética.
+                  Rutina para piel sensible, paso a paso.
                 </p>
                 <span className="mt-3 block rounded-lg bg-white/10 px-2 py-1.5 text-center text-[11.5px] font-bold text-mint-deep">
-                  Código: PIEL10
+                  Descargar guía
                 </span>
               </div>
               <div className="absolute bottom-14 right-0 grid h-14 w-14 place-items-center rounded-full bg-white text-brand shadow-lg">

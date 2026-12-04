@@ -809,11 +809,6 @@ export function AdminProducts({
                         <p className="text-[12px] font-extrabold text-navy">
                           {formatPrice(product.price)}
                         </p>
-                        {product.oldPrice ? (
-                          <p className="mt-0.5 text-[10px] text-muted line-through">
-                            {formatPrice(product.oldPrice)}
-                          </p>
-                        ) : null}
                       </td>
                       <td className="px-3 py-2.5">
                         <div className="w-21.5">

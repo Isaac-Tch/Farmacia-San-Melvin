@@ -13,12 +13,10 @@ type CheckoutBody = {
   deliveryType?: "home" | "standard" | "express";
   payment?: string;
   notes?: string;
-  coupon?: string | null;
 };
 
 const FREE_SHIPPING = 50;
 const HOME_SHIPPING = 4.9;
-const COUPON_CODE = "SANMELVIN10";
 
 export async function POST(request: Request) {
   let body: CheckoutBody;
@@ -122,11 +120,9 @@ export async function POST(request: Request) {
       .reduce((sum, item) => sum + item.subtotal, 0)
       .toFixed(2),
   );
-  const couponApplied = body.coupon?.trim().toUpperCase() === COUPON_CODE;
-  const discount = couponApplied ? Number((subtotal * 0.1).toFixed(2)) : 0;
   const shipping =
     isExpressHome && subtotal < FREE_SHIPPING ? HOME_SHIPPING : 0;
-  const total = Number((subtotal - discount + shipping).toFixed(2));
+  const total = Number((subtotal + shipping).toFixed(2));
   const session = await getSession();
   const payment = body.payment?.trim() || "Tarjeta de crédito/débito";
   const deliveryLabel = body.delivery?.trim()
@@ -248,9 +244,7 @@ export async function POST(request: Request) {
     },
     summary: {
       subtotal,
-      discount,
       shipping,
-      coupon: couponApplied ? COUPON_CODE : null,
     },
   });
 }

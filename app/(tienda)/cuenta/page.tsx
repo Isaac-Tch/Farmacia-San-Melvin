@@ -368,20 +368,19 @@ export default async function AccountPage() {
               <Icon name="gift" size={16} />
             </span>
             <p className="mt-3 font-display text-2xl font-semibold">
-              Beneficio del mes
+              Asesoría personalizada
             </p>
             <p className="mt-1 text-[12px] leading-4 text-white/55">
-              Usa tu código en la tienda en línea y obtén 10% en tu próxima
-              compra de dermocosmética.
+              Resuelve tus dudas sobre medicamentos, suplementos y cuidado de la
+              piel con nuestro equipo farmacéutico.
             </p>
-            <div className="mt-3 rounded-lg border border-dashed border-white/20 bg-white/5 px-3 py-2 text-center">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
-                Código
-              </p>
-              <p className="mt-0.5 text-[15px] font-extrabold text-mint-deep">
-                PIEL10
-              </p>
-            </div>
+            <Link
+              href="/contacto"
+              className="mt-3 flex items-center justify-between rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-[12px] font-bold text-mint-deep transition hover:bg-white/10"
+            >
+              Hablar con un farmacéutico
+              <Icon name="arrow-right" size={11} />
+            </Link>
           </section>
 
           <section className="rounded-2xl border border-line bg-white p-5">

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import { Icon } from "@/components/ui/icons";
 import { Rating } from "@/components/ui/rating";
-import { formatPrice, getDiscount } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 type ProductCardProps = {
@@ -24,7 +24,6 @@ export function ProductCard({
   const { addItem } = useCart();
   const [favorite, setFavorite] = useState(false);
   const [added, setAdded] = useState(false);
-  const discount = getDiscount(product.price, product.oldPrice);
   const lowStock = product.stock > 0 && product.stock <= product.minStock;
   const soldOut = product.stock <= 0;
 
@@ -64,11 +63,7 @@ export function ProductCard({
         </Link>
 
         <div className="absolute left-2.5 top-2.5 flex flex-col gap-1.5">
-          {discount > 0 ? (
-            <span className="rounded-full bg-coral px-2 py-1 text-[12px] font-extrabold leading-none text-white shadow-sm">
-              -{discount}%
-            </span>
-          ) : product.isNew ? (
+          {product.isNew ? (
             <span className="rounded-full bg-brand px-2 py-1 text-[12px] font-extrabold leading-none text-white shadow-sm">
               Nuevo
             </span>
@@ -132,11 +127,6 @@ export function ProductCard({
               <p className="text-sm font-extrabold tracking-tight text-navy sm:text-[17.5px]">
                 {formatPrice(product.price)}
               </p>
-              {product.oldPrice ? (
-                <p className="text-[13px] font-medium text-muted line-through">
-                  {formatPrice(product.oldPrice)}
-                </p>
-              ) : null}
             </div>
           </div>
           {lowStock ? (

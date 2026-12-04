@@ -10,7 +10,7 @@ import { Icon } from "@/components/ui/icons";
 import { Rating } from "@/components/ui/rating";
 import { getSession } from "@/lib/auth";
 import { getProductBySlug, getProductReviews } from "@/lib/catalog";
-import { formatDate, formatPrice, getDiscount } from "@/lib/format";
+import { formatDate, formatPrice } from "@/lib/format";
 
 export const revalidate = 60;
 
@@ -41,7 +41,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!data) notFound();
 
   const { product, related } = data;
-  const discount = getDiscount(product.price, product.oldPrice);
   const [session, reviews] = await Promise.all([
     getSession(),
     getProductReviews(product.id),
@@ -95,11 +94,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
 
               <div className="absolute left-4 top-4 flex flex-col gap-2">
-                {discount > 0 ? (
-                  <span className="rounded-full bg-coral px-3 py-1.5 text-[13px] font-extrabold text-white shadow">
-                    -{discount}% de descuento
-                  </span>
-                ) : null}
                 {product.isNew ? (
                   <span className="rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-extrabold text-navy backdrop-blur">
                     Recién llegado
@@ -200,16 +194,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p className="font-display text-[2.3rem] font-semibold leading-none text-navy">
                 {formatPrice(product.price)}
               </p>
-              {product.oldPrice ? (
-                <>
-                  <p className="pb-1 text-sm font-semibold text-muted line-through">
-                    {formatPrice(product.oldPrice)}
-                  </p>
-                  <span className="mb-1 rounded-md bg-coral-soft px-2 py-1 text-[12px] font-extrabold text-coral">
-                    Ahorra {formatPrice(product.oldPrice - product.price)}
-                  </span>
-                </>
-              ) : null}
             </div>
             <p className="mt-1 text-[12.5px] text-muted">
               Precio con IVA incluido · Compra 100 % en línea y recibe en tu

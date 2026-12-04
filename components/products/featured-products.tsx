@@ -13,7 +13,6 @@ type FeaturedProductsProps = {
 
 const tabs = [
   { id: "populares", label: "Los más vendidos" },
-  { id: "ofertas", label: "Ofertas" },
   { id: "nuevos", label: "Recién llegados" },
 ] as const;
 
@@ -23,17 +22,12 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
   const [activeTab, setActiveTab] = useState<TabId>("populares");
   const railRef = useRef<HTMLDivElement>(null);
 
-  const offerProducts = products.filter((product) => product.oldPrice);
   const newProducts = products.filter(
     (product) => product.isNew || product.id > products.length - 5,
   );
 
   const visibleProducts =
-    activeTab === "ofertas" && offerProducts.length > 0
-      ? offerProducts
-      : activeTab === "nuevos" && newProducts.length > 0
-        ? newProducts
-        : products;
+    activeTab === "nuevos" && newProducts.length > 0 ? newProducts : products;
 
   const scroll = (direction: 1 | -1) => {
     railRef.current?.scrollBy({
@@ -88,9 +82,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
 
       <div className="mt-5 flex flex-wrap gap-2">
         {tabs.map((tab) => {
-          const disabled =
-            (tab.id === "ofertas" && offerProducts.length === 0) ||
-            (tab.id === "nuevos" && newProducts.length === 0);
+          const disabled = tab.id === "nuevos" && newProducts.length === 0;
 
           return (
             <button

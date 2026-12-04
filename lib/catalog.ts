@@ -124,7 +124,6 @@ const categoryImageFallbacks: Record<string, string> = {
   dermocosmetica: "/products/p5.jpg",
   "cuidado-personal": "/products/p6-new.jpg",
   "botiquin-salud": "/products/p10.jpg",
-  ofertas: "/products/p12.jpg",
 };
 
 function numberValue(value: number | string | null | undefined) {

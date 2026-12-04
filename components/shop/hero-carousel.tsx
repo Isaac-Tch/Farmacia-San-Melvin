@@ -14,8 +14,8 @@ const slides = [
       "Rutinas simples y efectivas con activos que respetan tu barrera cutánea. Encuentra tu favorito hoy.",
     primaryLabel: "Comprar dermocosmética",
     primaryHref: "/productos?categoria=dermocosmetica",
-    secondaryLabel: "Ver ofertas",
-    secondaryHref: "/productos?categoria=ofertas",
+    secondaryLabel: "Ver catálogo",
+    secondaryHref: "/productos",
     bg: "bg-[#e2f0e8]",
     orb: "bg-[#b9dfcd]",
     accent: "bg-[#f8d8c9]",
@@ -24,7 +24,7 @@ const slides = [
     miniTitle: "Sérum niacinamida",
     miniPrice: "$18.90",
     floatingLabel: "Hidratación 24h",
-    badge: "-20%",
+    badge: "Nuevo",
   },
   {
     eyebrow: "Bienestar diario",
@@ -204,8 +204,6 @@ export function HeroCarousel() {
 
                       <div className="absolute right-[1%] top-[16%] flex h-16 w-16 rotate-12 items-center justify-center rounded-full bg-coral text-center text-[13px] font-extrabold leading-tight text-white shadow-lg sm:h-[74px] sm:w-[74px]">
                         {slide.badge}
-                        <br />
-                        hoy
                       </div>
 
                       <Icon

@@ -7,8 +7,7 @@ const shopLinks = [
   { label: "Todos los productos", href: "/productos" },
   { label: "Medicamentos", href: "/productos?categoria=medicamentos" },
   { label: "Vitaminas", href: "/productos?categoria=vitaminas" },
-  { label: "Dermocosmética", href: "/productos?categoria=dermocosmetica" },
-  { label: "Ofertas", href: "/productos?categoria=ofertas" },
+  { label: "Cuidado personal", href: "/productos?categoria=cuidado-personal" },
 ];
 
 const helpLinks = [

@@ -46,24 +46,14 @@ export function CategoryRail({ categories, popular }: CategoryRailProps) {
 
       <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-3">
         {visible.map((category, index) => {
-          const isOffer = category.slug === "ofertas";
-
           return (
             <Link
               key={category.id}
               href={`/productos?categoria=${category.slug}`}
-              className={`group relative flex flex-col items-center rounded-[20px] border p-3 text-center transition duration-300 hover:-translate-y-1 ${
-                isOffer
-                  ? "border-coral/20 bg-coral-soft/70 hover:border-coral/40"
-                  : "border-line/70 bg-cream/60 hover:border-brand/20 hover:bg-white hover:shadow-[0_18px_35px_-24px_rgba(11,47,74,.35)]"
-              }`}
+              className="group relative flex flex-col items-center rounded-[20px] border border-line/70 bg-cream/60 p-3 text-center transition duration-300 hover:-translate-y-1 hover:border-brand/20 hover:bg-white hover:shadow-[0_18px_35px_-24px_rgba(11,47,74,.35)]"
               style={{ animationDelay: `${index * 60}ms` }}
             >
-              <span
-                className={`relative h-[74px] w-[74px] overflow-hidden rounded-full border-4 shadow-sm transition duration-500 group-hover:scale-105 ${
-                  isOffer ? "border-white/80" : "border-white"
-                }`}
-              >
+              <span className="relative h-[74px] w-[74px] overflow-hidden rounded-full border-4 border-white shadow-sm transition duration-500 group-hover:scale-105">
                 <Image
                   src={category.image}
                   alt=""
@@ -71,13 +61,7 @@ export function CategoryRail({ categories, popular }: CategoryRailProps) {
                   sizes="74px"
                   className="object-cover"
                 />
-                <span
-                  className={`absolute inset-0 ${
-                    isOffer
-                      ? "bg-coral/10"
-                      : "bg-gradient-to-t from-navy/15 to-transparent"
-                  }`}
-                />
+                <span className="absolute inset-0 bg-gradient-to-t from-navy/15 to-transparent" />
               </span>
               <span className="mt-3 line-clamp-2 text-[13.5px] font-extrabold leading-[1.1rem] text-navy">
                 {category.name}
@@ -85,13 +69,7 @@ export function CategoryRail({ categories, popular }: CategoryRailProps) {
               <span className="mt-1 line-clamp-2 min-h-8 max-w-[150px] text-[11.5px] leading-4 text-muted">
                 {category.description}
               </span>
-              <span
-                className={`mt-2 grid h-5 w-5 place-items-center rounded-full transition group-hover:translate-x-0.5 ${
-                  isOffer
-                    ? "bg-coral text-white"
-                    : "bg-white text-brand shadow-sm"
-                }`}
-              >
+              <span className="mt-2 grid h-5 w-5 place-items-center rounded-full bg-white text-brand shadow-sm transition group-hover:translate-x-0.5">
                 <Icon name="arrow-right" size={10} />
               </span>
             </Link>

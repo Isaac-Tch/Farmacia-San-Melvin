@@ -11,10 +11,10 @@ const suggestions = [
     icon: "bag" as const,
   },
   {
-    href: "/productos?categoria=ofertas",
-    label: "Ver ofertas",
-    description: "Precios especiales por tiempo limitado.",
-    icon: "tag" as const,
+    href: "/carrito",
+    label: "Revisar mi carrito",
+    description: "Completa tu pedido y recibe en casa.",
+    icon: "cart" as const,
   },
   {
     href: "/contacto",

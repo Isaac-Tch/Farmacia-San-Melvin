@@ -21,10 +21,9 @@ export async function GET(request: Request) {
   });
 
   if (category && category !== "todas") {
-    filtered =
-      category === "ofertas"
-        ? filtered.filter((product) => Boolean(product.oldPrice))
-        : filtered.filter((product) => product.categorySlug === category);
+    filtered = filtered.filter(
+      (product) => product.categorySlug === category,
+    );
   }
 
   return Response.json(

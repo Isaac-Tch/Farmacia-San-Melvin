@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { Logo } from "@/components/brand/logo";
 import { useCart } from "@/components/cart/cart-provider";
 import { Icon } from "@/components/ui/icons";
-import { formatPrice, getDiscount } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 
 const FREE_SHIPPING = 50;
 
@@ -197,14 +197,7 @@ export function CartDrawer() {
 
             <div className="border-t border-line bg-white px-5 pb-6 pt-4">
               <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-muted">Subtotal</p>
-                  {items[0] && getDiscount(items[0].price) > 0 ? (
-                    <p className="mt-1 text-[14px] font-semibold text-brand">
-                      Incluye descuentos de temporada
-                    </p>
-                  ) : null}
-                </div>
+                <p className="text-xs font-semibold text-muted">Subtotal</p>
                 <p className="font-display text-2xl font-semibold text-navy">
                   {formatPrice(subtotal)}
                 </p>

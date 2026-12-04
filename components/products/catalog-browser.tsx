@@ -40,9 +40,6 @@ export function CatalogBrowser({
   const [sort, setSort] = useState<SortOption>("featured");
   const [maxPrice, setMaxPrice] = useState(maxProductPrice);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
-  const [onlyDiscounts, setOnlyDiscounts] = useState(
-    validInitialCategory === "ofertas",
-  );
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
@@ -65,9 +62,7 @@ export function CatalogBrowser({
       const categoryMatch =
         selectedCategory === "todas"
           ? true
-          : selectedCategory === "ofertas"
-            ? Boolean(product.oldPrice)
-            : product.categorySlug === selectedCategory;
+          : product.categorySlug === selectedCategory;
 
       const searchMatch =
         !normalizedQuery ||
@@ -77,22 +72,15 @@ export function CatalogBrowser({
 
       const priceMatch = product.price <= maxPrice;
       const availabilityMatch = !onlyAvailable || product.stock > 0;
-      const discountMatch = !onlyDiscounts || Boolean(product.oldPrice);
 
-      return (
-        categoryMatch &&
-        searchMatch &&
-        priceMatch &&
-        availabilityMatch &&
-        discountMatch
-      );
+      return categoryMatch && searchMatch && priceMatch && availabilityMatch;
     });
 
     return [...list].sort((a, b) => {
       if (sort === "price-asc") return a.price - b.price;
       if (sort === "price-desc") return b.price - a.price;
       if (sort === "rating") return b.rating - a.rating;
-      return Number(Boolean(b.oldPrice)) - Number(Boolean(a.oldPrice));
+      return 0;
     });
   }, [
     products,
@@ -101,15 +89,13 @@ export function CatalogBrowser({
     sort,
     maxPrice,
     onlyAvailable,
-    onlyDiscounts,
   ]);
 
   const hasActiveFilters =
     query.trim().length > 0 ||
     selectedCategory !== "todas" ||
     maxPrice < maxProductPrice ||
-    onlyAvailable ||
-    onlyDiscounts;
+    onlyAvailable;
 
   const clearFilters = () => {
     setQuery("");
@@ -117,13 +103,9 @@ export function CatalogBrowser({
     setSort("featured");
     setMaxPrice(maxProductPrice);
     setOnlyAvailable(false);
-    setOnlyDiscounts(false);
   };
 
   const categoryCount = (slug: string) => {
-    if (slug === "ofertas") {
-      return products.filter((product) => product.oldPrice).length;
-    }
     return products.filter((product) => product.categorySlug === slug).length;
   };
 
@@ -149,7 +131,6 @@ export function CatalogBrowser({
             type="button"
             onClick={() => {
               setSelectedCategory("todas");
-              setOnlyDiscounts(false);
             }}
             className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[14px] font-bold transition ${
               selectedCategory === "todas"
@@ -174,7 +155,6 @@ export function CatalogBrowser({
                 type="button"
                 onClick={() => {
                   setSelectedCategory(category.slug);
-                  setOnlyDiscounts(category.slug === "ofertas");
                 }}
                 className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold transition ${
                   selectedCategory === category.slug
@@ -187,9 +167,7 @@ export function CatalogBrowser({
                     className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
                       selectedCategory === category.slug
                         ? "bg-mint"
-                        : category.slug === "ofertas"
-                          ? "bg-coral"
-                          : "bg-brand/35"
+                        : "bg-brand/35"
                     }`}
                   />
                   <span className="min-w-0">{category.name}</span>
@@ -247,15 +225,6 @@ export function CatalogBrowser({
               className="h-4 w-4 rounded border-line accent-brand"
             />
             Solo productos disponibles
-          </label>
-          <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-navy">
-            <input
-              type="checkbox"
-              checked={onlyDiscounts}
-              onChange={(event) => setOnlyDiscounts(event.target.checked)}
-              className="h-4 w-4 rounded border-line accent-brand"
-            />
-            Solo con descuento
           </label>
         </div>
       </div>
@@ -401,11 +370,6 @@ export function CatalogBrowser({
                 <span className="rounded-full bg-brand-soft px-2.5 py-1.5 text-[12px] font-bold text-brand">
                   {categories.find((category) => category.slug === selectedCategory)
                     ?.name ?? selectedCategory}
-                </span>
-              ) : null}
-              {onlyDiscounts ? (
-                <span className="rounded-full bg-coral-soft px-2.5 py-1.5 text-[12px] font-bold text-coral">
-                  Con descuento
                 </span>
               ) : null}
               {query ? (

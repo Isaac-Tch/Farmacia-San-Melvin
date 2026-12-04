@@ -32,11 +32,6 @@ export function formatTime(value: string | Date) {
   }).format(typeof value === "string" ? new Date(value) : value);
 }
 
-export function getDiscount(price: number, oldPrice?: number) {
-  if (!oldPrice || oldPrice <= price) return 0;
-  return Math.round(((oldPrice - price) / oldPrice) * 100);
-}
-
 export function slugify(value: string) {
   return value
     .normalize("NFD")

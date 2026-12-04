@@ -377,13 +377,6 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
               </Link>
             ))}
             <Link
-              href="/productos?categoria=ofertas"
-              className="flex h-full items-center gap-1.5 border-b-2 border-transparent text-[14.5px] font-extrabold text-coral transition hover:border-coral"
-            >
-              <Icon name="tag" size={14} />
-              Ofertas
-            </Link>
-            <Link
               href="/contacto"
               className="ml-auto flex items-center gap-2 pl-4 text-[14px] font-bold text-brand transition hover:text-brand-dark"
             >
@@ -464,13 +457,11 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-mist text-muted">
                     <Icon
                       name={
-                        category.slug === "ofertas"
-                          ? "tag"
-                          : category.slug === "medicamentos"
-                            ? "pill"
-                            : category.slug === "dermocosmetica"
-                              ? "sparkles"
-                              : "leaf"
+                        category.slug === "medicamentos"
+                          ? "pill"
+                          : category.slug === "dermocosmetica"
+                            ? "sparkles"
+                            : "leaf"
                       }
                       size={15}
                     />

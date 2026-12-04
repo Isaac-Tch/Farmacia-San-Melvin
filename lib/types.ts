@@ -19,7 +19,6 @@ export type Product = {
   description: string;
   image: string;
   price: number;
-  oldPrice?: number;
   stock: number;
   minStock: number;
   categoryId: number;
