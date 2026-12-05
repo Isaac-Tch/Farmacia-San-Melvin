@@ -44,7 +44,7 @@ export function CartDrawer() {
   const progress = Math.min((subtotal / FREE_SHIPPING) * 100, 100);
 
   return (
-    <div className="fixed inset-0 z-[90]">
+    <div className="fixed inset-0 z-90">
       <button
         type="button"
         className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"

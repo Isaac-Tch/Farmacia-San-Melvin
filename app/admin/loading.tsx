@@ -50,12 +50,12 @@ export default function AdminLoading() {
             <div className="skeleton h-7 w-40 rounded-full" />
           </div>
           <div className="skeleton mt-4 h-7 w-32 rounded-md" />
-          <div className="skeleton mt-4 h-[210px] rounded-xl" />
+          <div className="skeleton mt-4 h-52.5 rounded-xl" />
         </div>
         <div className="rounded-2xl border border-line bg-white p-5">
           <div className="skeleton h-3 w-36 rounded-full" />
           <div className="mt-4 flex items-center gap-5">
-            <div className="skeleton h-[122px] w-[122px] shrink-0 rounded-full" />
+            <div className="skeleton h-30.5 w-30.5 shrink-0 rounded-full" />
             <div className="flex-1 space-y-3">
               {[0, 1, 2, 3].map((item) => (
                 <div key={item} className="skeleton h-2.5 rounded-full" />

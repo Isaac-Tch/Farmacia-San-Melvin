@@ -17,8 +17,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <AuthSplit
-      video="/videos/auth-login.mp4"
-      poster="/videos/auth-login.jpg"
+      video="/videos/auth-login1.mp4"
       videoLabel="Medicamentos y productos de farmacia en movimiento"
     >
       <AuthForm

@@ -56,7 +56,7 @@ function Sparkline({ values, color }: { values: number[]; color: string }) {
   const last = points.split(" ").at(-1)?.split(",") ?? ["82", "5"];
 
   return (
-    <svg viewBox="0 0 86 30" className="h-7 w-[76px]" aria-hidden="true">
+    <svg viewBox="0 0 86 30" className="h-7 w-19" aria-hidden="true">
       <polyline
         points={points}
         fill="none"
@@ -306,7 +306,7 @@ export default async function AdminDashboardPage() {
           </div>
 
           <div className="mt-4 flex items-center justify-center gap-5">
-            <div className="relative h-[122px] w-[122px] shrink-0">
+            <div className="relative h-30.5 w-30.5 shrink-0">
               <div
                 className="h-full w-full rounded-full"
                 style={{
@@ -315,7 +315,7 @@ export default async function AdminDashboardPage() {
                     : "#eef2f0",
                 }}
               />
-              <div className="absolute inset-[13px] grid place-items-center rounded-full bg-white">
+              <div className="absolute inset-3.25 grid place-items-center rounded-full bg-white">
                 <div className="text-center">
                   <p className="text-[19px] font-extrabold leading-none text-navy">
                     {data.completedOrders.length}
@@ -396,7 +396,7 @@ export default async function AdminDashboardPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-left">
+            <table className="w-full min-w-140 border-collapse text-left">
               <thead>
                 <tr className="bg-[#fafcfb] text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-muted">
                   <th className="px-4 py-2.5 sm:px-5">Pedido</th>
@@ -426,10 +426,10 @@ export default async function AdminDashboardPage() {
                           {initials(order.customer)}
                         </span>
                         <div className="min-w-0">
-                          <p className="max-w-[135px] truncate text-[12px] font-bold text-navy">
+                          <p className="max-w-33.75 truncate text-[12px] font-bold text-navy">
                             {order.customer}
                           </p>
-                          <p className="max-w-[135px] truncate text-[10px] text-muted">
+                          <p className="max-w-33.75 truncate text-[10px] text-muted">
                             {order.email}
                           </p>
                         </div>
@@ -559,7 +559,7 @@ export default async function AdminDashboardPage() {
                   <p className="mt-2 text-[12.5px] font-extrabold text-navy">
                     Sin alertas pendientes
                   </p>
-                  <p className="mt-1 max-w-[190px] text-[11px] leading-4 text-muted">
+                  <p className="mt-1 max-w-47.5 text-[11px] leading-4 text-muted">
                     Todas las alertas de stock están atendidas.
                   </p>
                 </div>
@@ -632,7 +632,7 @@ export default async function AdminDashboardPage() {
                   <p className="mt-2 text-[12.5px] font-extrabold text-navy">
                     Aún no hay reseñas
                   </p>
-                  <p className="mt-1 max-w-[190px] text-[11px] leading-4 text-muted">
+                  <p className="mt-1 max-w-47.5 text-[11px] leading-4 text-muted">
                     Las opiniones de clientes registrados aparecerán aquí.
                   </p>
                 </div>

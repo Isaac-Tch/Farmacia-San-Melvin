@@ -18,7 +18,7 @@ export default function AdminError({
 
   return (
     <div className="flex min-h-[65vh] items-center justify-center py-8">
-      <div className="w-full max-w-lg rounded-[24px] border border-line bg-white p-7 text-center shadow-[0_25px_70px_-45px_rgba(11,47,74,.45)] sm:p-9">
+      <div className="w-full max-w-lg rounded-3xl border border-line bg-white p-7 text-center shadow-[0_25px_70px_-45px_rgba(11,47,74,.45)] sm:p-9">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-coral-soft text-coral">
           <Icon name="alert" size={25} />
         </span>

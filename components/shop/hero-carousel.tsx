@@ -90,7 +90,7 @@ export function HeroCarousel() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-[26px] sm:rounded-[32px]">
+      <div className="relative overflow-hidden rounded-[26px] sm:rounded-4xl">
         {slides.map((slide, index) => {
           const isActive = index === active;
 
@@ -104,18 +104,18 @@ export function HeroCarousel() {
                   : "pointer-events-none absolute inset-0 z-0 opacity-0"
               }`}
             >
-              <div className={`absolute -right-28 -top-40 h-[420px] w-[420px] rounded-full ${slide.orb} opacity-70 blur-[2px]`} />
+              <div className={`absolute -right-28 -top-40 h-105 w-105 rounded-full ${slide.orb} opacity-70 blur-[2px]`} />
               <div className={`absolute -bottom-32 right-[34%] h-64 w-64 rounded-full ${slide.accent} opacity-55 blur-xl`} />
               <div className="dotted-grid absolute bottom-8 left-[42%] h-24 w-24 opacity-20" />
 
-              <div className="relative grid min-h-[510px] items-center gap-3 px-5 py-8 sm:px-8 lg:grid-cols-[1.04fr_.96fr] lg:px-12 lg:py-0 xl:px-16">
+              <div className="relative grid min-h-127.5 items-center gap-3 px-5 py-8 sm:px-8 lg:grid-cols-[1.04fr_.96fr] lg:px-12 lg:py-0 xl:px-16">
                 <div className="relative z-10 max-w-xl py-2 sm:py-5 lg:py-14">
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/55 px-3.5 py-2 text-[12px] font-extrabold uppercase tracking-[0.15em] text-brand-dark shadow-sm backdrop-blur sm:text-[13px]">
                     <Icon name="sparkles" size={13} />
                     {slide.eyebrow}
                   </span>
 
-                  <h1 className="mt-5 max-w-[560px] font-display text-[clamp(2.6rem,5.4vw,4.6rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-navy">
+                  <h1 className="mt-5 max-w-140 font-display text-[clamp(2.6rem,5.4vw,4.6rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-navy">
                     {slide.title}
                   </h1>
 
@@ -127,7 +127,7 @@ export function HeroCarousel() {
                     <Link
                       href={slide.primaryHref}
                       tabIndex={isActive ? 0 : -1}
-                      className="btn btn-primary min-h-[46px] rounded-xl px-5 text-[14.5px]"
+                      className="btn btn-primary min-h-11.5 rounded-xl px-5 text-[14.5px]"
                     >
                       {slide.primaryLabel}
                       <Icon name="arrow-right" size={15} />
@@ -135,7 +135,7 @@ export function HeroCarousel() {
                     <Link
                       href={slide.secondaryHref}
                       tabIndex={isActive ? 0 : -1}
-                      className="btn min-h-[46px] rounded-xl border border-navy/10 bg-white/55 px-5 text-[14.5px] text-navy backdrop-blur transition hover:bg-white"
+                      className="btn min-h-11.5 rounded-xl border border-navy/10 bg-white/55 px-5 text-[14.5px] text-navy backdrop-blur transition hover:bg-white"
                     >
                       {slide.secondaryLabel}
                     </Link>
@@ -153,10 +153,10 @@ export function HeroCarousel() {
                   </div>
                 </div>
 
-                <div className="relative h-[300px] sm:h-[350px] lg:h-[480px]">
+                <div className="relative h-75 sm:h-87.5 lg:h-120">
                   <div className="absolute inset-x-6 bottom-0 top-8 sm:inset-x-12 lg:inset-x-4 lg:top-10">
                     <div className="relative h-full w-full">
-                      <div className="absolute right-[7%] top-0 h-[84%] w-[58%] overflow-hidden rounded-t-[160px] rounded-b-[28px] border-[6px] border-white/55 bg-sand shadow-[0_28px_60px_-28px_rgba(11,47,74,0.45)]">
+                      <div className="absolute right-[7%] top-0 h-[84%] w-[58%] overflow-hidden rounded-t-40 rounded-b-3xl border-6 border-white/55 bg-sand shadow-[0_28px_60px_-28px_rgba(11,47,74,0.45)]">
                         <Image
                           src={slide.mainImage}
                           alt=""
@@ -165,10 +165,10 @@ export function HeroCarousel() {
                           sizes="(max-width: 1024px) 42vw, 300px"
                           className="object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent" />
+                        <div className="absolute inset-0 bg-linear-to-t from-navy/25 via-transparent to-transparent" />
                       </div>
 
-                      <div className="absolute bottom-[8%] left-0 w-[185px] rotate-[-4deg] rounded-2xl border border-white/80 bg-white/90 p-2.5 shadow-[0_18px_40px_-18px_rgba(11,47,74,0.4)] backdrop-blur-md sm:w-[210px]">
+                      <div className="absolute bottom-[8%] left-0 w-46.25 -rotate-4 rounded-2xl border border-white/80 bg-white/90 p-2.5 shadow-[0_18px_40px_-18px_rgba(11,47,74,0.4)] backdrop-blur-md sm:w-52.5">
                         <div className="flex gap-2.5">
                           <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-sand">
                             <Image
@@ -202,7 +202,7 @@ export function HeroCarousel() {
                         </span>
                       </div>
 
-                      <div className="absolute right-[1%] top-[16%] flex h-16 w-16 rotate-12 items-center justify-center rounded-full bg-coral text-center text-[13px] font-extrabold leading-tight text-white shadow-lg sm:h-[74px] sm:w-[74px]">
+                      <div className="absolute right-[1%] top-[16%] flex h-16 w-16 rotate-12 items-center justify-center rounded-full bg-coral text-center text-[13px] font-extrabold leading-tight text-white shadow-lg sm:h-18.5 sm:w-18.5">
                         {slide.badge}
                       </div>
 

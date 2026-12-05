@@ -52,7 +52,6 @@ export function AdminUsers({
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-
   useEffect(() => {
     if (!toast) return;
     const timeout = window.setTimeout(() => setToast(null), 4200);
@@ -321,7 +320,7 @@ export function AdminUsers({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar usuario..."
-              className="h-9 w-full rounded-xl bg-white pl-9 pr-3 text-[14px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:ring-4 focus:ring-brand/10 sm:w-[220px]"
+              className="h-9 w-full rounded-xl bg-white pl-9 pr-3 text-[14px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:ring-4 focus:ring-brand/10 sm:w-55"
             />
           </label>
           <select
@@ -404,7 +403,7 @@ export function AdminUsers({
 
       <section className="rounded-2xl bg-white p-3.5 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-4">
         <div className="overflow-x-auto rounded-xl">
-          <table className="w-full min-w-[760px] border-collapse text-left">
+          <table className="w-full min-w-190 border-collapse text-left">
             <thead>
               <tr className="bg-[#fafcfb] text-[13px] font-extrabold uppercase tracking-[0.12em] text-muted">
                 <th className="px-3 py-2.5">Usuario</th>
@@ -435,7 +434,7 @@ export function AdminUsers({
                         </span>
                         <div className="min-w-0">
                           <p className="flex items-center gap-1.5 text-[15px] font-bold text-navy">
-                            <span className="max-w-[190px] truncate">
+                            <span className="max-w-47.5 truncate">
                               {user.name}
                             </span>
                             {isSelf ? (
@@ -444,7 +443,7 @@ export function AdminUsers({
                               </span>
                             ) : null}
                           </p>
-                          <p className="mt-0.5 max-w-[220px] truncate text-[13px] text-muted">
+                          <p className="mt-0.5 max-w-55 truncate text-[13px] text-muted">
                             {user.email}
                           </p>
                         </div>
@@ -531,14 +530,14 @@ export function AdminUsers({
       </section>
 
       {modalOpen ? (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center">
+        <div className="fixed inset-0 z-80 flex items-end justify-center sm:items-center">
           <button
             type="button"
             onClick={() => setModalOpen(false)}
             className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
             aria-label="Cerrar formulario"
           />
-          <div className="relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-[24px] bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-[24px] sm:p-6">
+          <div className="relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-3xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-1 text-[12px] font-extrabold uppercase tracking-wider text-brand">
@@ -682,7 +681,7 @@ export function AdminUsers({
       ) : null}
 
       {deleteTarget ? (
-        <div className="fixed inset-0 z-[85] flex items-end justify-center sm:items-center">
+        <div className="fixed inset-0 z-85 flex items-end justify-center sm:items-center">
           <button
             type="button"
             onClick={() => {
@@ -691,7 +690,7 @@ export function AdminUsers({
             className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
             aria-label="Cancelar eliminación"
           />
-          <div className="relative z-10 w-full rounded-t-[24px] bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-[24px] sm:p-6">
+          <div className="relative z-10 w-full rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-3xl sm:p-6">
             <div className="flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-coral-soft text-coral">
                 <Icon name="trash" size={17} />
@@ -741,7 +740,7 @@ export function AdminUsers({
       ) : null}
 
       {toast ? (
-        <div className="fixed bottom-5 right-5 z-[90] flex max-w-[340px] animate-toast items-start gap-2.5 rounded-2xl bg-navy px-4 py-3 text-white shadow-[0_20px_50px_-20px_rgba(11,47,74,.7)]">
+        <div className="fixed bottom-5 right-5 z-90 flex max-w-85 animate-toast items-start gap-2.5 rounded-2xl bg-navy px-4 py-3 text-white shadow-[0_20px_50px_-20px_rgba(11,47,74,.7)]">
           <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint text-brand-deep">
             <Icon name="check" size={12} />
           </span>

@@ -433,7 +433,7 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
                     setPage(1);
                   }}
                   placeholder="Buscar pedido o cliente..."
-                  className="h-9 w-full rounded-lg bg-[#fafcfb] pl-9 pr-3 text-[12px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:bg-white focus:ring-4 focus:ring-brand/5 sm:w-[210px]"
+                  className="h-9 w-full rounded-lg bg-[#fafcfb] pl-9 pr-3 text-[12px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:bg-white focus:ring-4 focus:ring-brand/5 sm:w-52.5"
                 />
               </label>
               <select
@@ -453,7 +453,7 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
           </div>
 
           <div className="overflow-x-auto rounded-xl">
-            <table className="w-full min-w-[920px] border-collapse text-left">
+            <table className="w-full min-w-230 border-collapse text-left">
               <thead>
                 <tr className="bg-[#fafcfb] text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-muted">
                   <th className="px-4 py-2.5">Pedido</th>
@@ -487,10 +487,10 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
                           {initials(order.customer)}
                         </span>
                         <div className="min-w-0">
-                          <p className="max-w-[145px] truncate text-[12px] font-bold text-navy">
+                          <p className="max-w-36.25 truncate text-[12px] font-bold text-navy">
                             {order.customer}
                           </p>
-                          <p className="max-w-[145px] truncate text-[10px] text-muted">
+                          <p className="max-w-36.25 truncate text-[10px] text-muted">
                             {order.email}
                           </p>
                         </div>
@@ -623,14 +623,14 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
       </section>
 
       {selected ? (
-        <div className="fixed inset-0 z-[80]">
+        <div className="fixed inset-0 z-80">
           <button
             type="button"
             onClick={() => setSelectedId(null)}
             className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
             aria-label="Cerrar detalle del pedido"
           />
-          <aside className="absolute right-0 top-0 flex h-full w-full max-w-[430px] animate-drawer flex-col overflow-y-auto bg-white shadow-2xl">
+          <aside className="absolute right-0 top-0 flex h-full w-full max-w-107.5 animate-drawer flex-col overflow-y-auto bg-white shadow-2xl">
             <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line bg-white/95 px-5 py-4 backdrop-blur">
               <div>
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-brand">
@@ -844,7 +844,7 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
                     onChange={(event) =>
                       setNextStatus(event.target.value as OrderStatus)
                     }
-                    className="field !min-h-9 !rounded-lg !py-2 !text-[13px]"
+                    className="field min-h-9! rounded-lg! py-2! text-[13px]!"
                   >
                     {statuses.map((item) => (
                       <option key={item} value={item}>
@@ -864,7 +864,7 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
                         event.target.value as PaymentStatus,
                       )
                     }
-                    className="field !min-h-9 !rounded-lg !py-2 !text-[13px]"
+                    className="field min-h-9! rounded-lg! py-2! text-[13px]!"
                   >
                     {paymentStatuses.map((item) => (
                       <option key={item} value={item}>
@@ -878,7 +878,7 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
                 type="button"
                 onClick={saveStatus}
                 disabled={!hasChanges || saving}
-                className="btn btn-primary h-9 !min-h-0 w-full !rounded-xl !text-[12px]"
+                className="btn btn-primary h-9 min-h-0! w-full rounded-xl! text-[12px]!"
               >
                 <Icon name="check" size={12} />
                 {saving ? "Guardando en Supabase..." : "Guardar cambios"}
@@ -894,7 +894,7 @@ export function AdminSales({ orders, isDemo }: AdminSalesProps) {
       ) : null}
 
       {toast ? (
-        <div className="fixed bottom-5 right-5 z-[90] flex max-w-[340px] animate-toast items-start gap-2.5 rounded-2xl bg-navy px-4 py-3 text-white shadow-[0_20px_50px_-20px_rgba(11,47,74,.7)]">
+        <div className="fixed bottom-5 right-5 z-90 flex max-w-85 animate-toast items-start gap-2.5 rounded-2xl bg-navy px-4 py-3 text-white shadow-[0_20px_50px_-20px_rgba(11,47,74,.7)]">
           <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint text-brand-deep">
             <Icon name="check" size={12} />
           </span>

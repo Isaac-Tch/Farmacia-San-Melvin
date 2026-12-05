@@ -105,7 +105,3 @@ export function Logo({
     </Link>
   );
 }
-
-export function LogoMarkOnly({ className = "" }: { className?: string }) {
-  return <LogoMark className={className} />;
-}

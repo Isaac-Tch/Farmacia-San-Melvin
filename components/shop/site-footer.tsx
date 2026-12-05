@@ -22,7 +22,7 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden bg-navy text-white">
       <div className="dotted-grid absolute inset-0 opacity-[0.06]" />
-      <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full border-[50px] border-white/[0.03]" />
+      <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full border-[50px] border-white/3" />
       <div className="absolute -bottom-44 left-1/4 h-96 w-96 rounded-full bg-brand/20 blur-3xl" />
 
       <div className="shell relative">
@@ -139,7 +139,7 @@ export function SiteFooter() {
             <h3 className="text-[14px] font-extrabold uppercase tracking-[0.18em] text-white/40">
               Atención en línea
             </h3>
-            <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div className="mt-4 rounded-2xl border border-white/10 bg-white/4 p-4">
               <p className="flex items-center gap-2 text-[14px] font-bold text-white">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,.12)]" />
                 En línea ahora

@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.category}
             </Link>
             <Icon name="chevron-right" size={10} />
-            <span className="max-w-[180px] truncate text-navy sm:max-w-none">
+            <span className="max-w-45 truncate text-navy sm:max-w-none">
               {product.name}
             </span>
           </nav>
@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section className="shell py-8 lg:py-11">
         <div className="grid gap-9 lg:grid-cols-[.94fr_1.06fr] lg:gap-14">
           <div>
-            <div className="group relative overflow-hidden rounded-[30px] border border-line bg-sand">
+            <div className="group relative overflow-hidden rounded-3xl border border-line bg-sand">
               <div className="relative aspect-[4/4.05]">
                 <Image
                   src={product.image}
@@ -90,7 +90,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   sizes="(max-width: 1024px) 100vw, 540px"
                   className="object-cover transition duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/15 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-navy/15 via-transparent to-transparent" />
               </div>
 
               <div className="absolute left-4 top-4 flex flex-col gap-2">
@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               ) : null}
             </div>
 
-            <h1 className="mt-4 font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-navy">
+            <h1 className="mt-4 font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[0.98] tracking-tighter text-navy">
               {product.name}
             </h1>
 

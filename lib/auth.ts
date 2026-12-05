@@ -198,7 +198,3 @@ export function readResetToken(
     return null;
   }
 }
-
-export function matchDemoUser(): SessionUser | null {
-  return null;
-}

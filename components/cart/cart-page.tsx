@@ -273,7 +273,7 @@ export function CartPage({ user }: CartPageProps) {
           <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="eyebrow">Casi es tuyo</p>
-              <h1 className="mt-2.5 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-semibold tracking-[-0.05em] text-navy">
+              <h1 className="mt-2.5 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-semibold tracking-0.05em text-navy">
                 Tu carrito
               </h1>
             </div>

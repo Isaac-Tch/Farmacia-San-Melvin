@@ -33,35 +33,24 @@ const features: { icon: IconName; label: string }[] = [
 
 type AuthSplitProps = {
   video: string;
-  poster: string;
   videoLabel: string;
   children: React.ReactNode;
 };
 
-export function AuthSplit({
-  video,
-  poster,
-  videoLabel,
-  children,
-}: AuthSplitProps) {
-  const resolvedVideo =
-    video === "/videos/auth-login.mp4" ? "/videos/auth-login1.mp4" : video;
-
+export function AuthSplit({ video, videoLabel, children }: AuthSplitProps) {
   return (
     <div className="min-h-screen bg-[#041b1a] lg:grid lg:grid-cols-[1.16fr_1fr]">
       <aside className="relative hidden min-h-screen overflow-hidden lg:block">
         <video
-          key={resolvedVideo}
           autoPlay
           loop
           muted
           playsInline
           preload="metadata"
-          poster={poster}
           aria-label={videoLabel}
           className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src={resolvedVideo} type="video/mp4" />
+          <source src={video} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,27,26,0.72)_0%,rgba(4,27,26,0.28)_42%,rgba(4,27,26,0.88)_100%)]" />
         <div className="absolute inset-0 bg-[#041b1a]/20" />
@@ -146,4 +135,3 @@ export function AuthSplit({
     </div>
   );
 }
-

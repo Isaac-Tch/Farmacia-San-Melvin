@@ -186,7 +186,7 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
                 type="checkbox"
                 checked={remember}
                 onChange={(event) => setRemember(event.target.checked)}
-                className="h-[18px] w-[18px] cursor-pointer rounded-[5px] border-white/20 bg-transparent accent-[#10e3c5]"
+                className="h-4.5 w-4.5 cursor-pointer rounded-[5px] border-white/20 bg-transparent accent-[#10e3c5]"
               />
               Recordarme
             </label>
@@ -203,7 +203,7 @@ export function AuthForm({ mode, initialNotice = "" }: AuthFormProps) {
               type="checkbox"
               checked={terms}
               onChange={(event) => setTerms(event.target.checked)}
-              className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded-[5px] accent-[#10e3c5]"
+              className="mt-0.5 h-4.5 w-4.5 shrink-0 cursor-pointer rounded-[5px] accent-[#10e3c5]"
               required
             />
             <span>

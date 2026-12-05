@@ -2,7 +2,7 @@ export default function StorefrontLoading() {
   return (
     <div aria-busy="true" aria-label="Cargando contenido de la tienda">
       <section className="shell py-5">
-        <div className="skeleton h-[330px] rounded-[30px] sm:h-[390px]" />
+        <div className="skeleton h-82.5 rounded-3xl sm:h-97.5" />
       </section>
 
       <section className="border-y border-line/60">
@@ -47,7 +47,7 @@ export default function StorefrontLoading() {
             {[0, 1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="rounded-[22px] border border-line/60 bg-white p-3"
+                className="rounded-2xl border border-line/60 bg-white p-3"
               >
                 <div className="skeleton aspect-square rounded-2xl" />
                 <div className="mt-3 space-y-2 px-0.5">
@@ -63,7 +63,7 @@ export default function StorefrontLoading() {
       </section>
 
       <div className="shell py-8">
-        <div className="skeleton h-48 rounded-[28px]" />
+        <div className="skeleton h-48 rounded-3xl" />
       </div>
     </div>
   );

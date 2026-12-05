@@ -422,20 +422,3 @@ export const demoOrders: Order[] = [
     ],
   },
 ];
-
-export const demoWeeklySales = [
-  { day: "Lun", value: 980 },
-  { day: "Mar", value: 1240 },
-  { day: "Mié", value: 1080 },
-  { day: "Jue", value: 1560 },
-  { day: "Vie", value: 1720 },
-  { day: "Sáb", value: 2110 },
-  { day: "Dom", value: 1840 },
-];
-
-export const demoCategorySales = [
-  { name: "Dermocosmética", value: 36, color: "#0f766e" },
-  { name: "Vitaminas", value: 27, color: "#f59e0b" },
-  { name: "Medicamentos", value: 22, color: "#7c8cf8" },
-  { name: "Cuidado personal", value: 15, color: "#ee5f7a" },
-];

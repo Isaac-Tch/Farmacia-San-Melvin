@@ -86,8 +86,6 @@ export function AdminInventory({
     return () => window.clearTimeout(timeout);
   }, [toast]);
 
-
-
   const categories = useMemo(
     () => Array.from(new Set(items.map((product) => product.category))),
     [items],
@@ -433,7 +431,7 @@ export function AdminInventory({
       </div>
 
       {alerts.length > 0 ? (
-        <section className="rounded-2xl bg-gradient-to-br from-[#fff7ed] via-white to-white p-3.5 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-4">
+        <section className="rounded-2xl bg-linear-to-br from-[#fff7ed] via-white to-white p-3.5 shadow-[0_2px_10px_rgba(11,47,74,0.025)] sm:p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-coral-soft text-coral">
@@ -513,7 +511,7 @@ export function AdminInventory({
       ) : null}
 
       {lowStock.length + outOfStock.length > 0 ? (
-        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200/70 bg-gradient-to-r from-amber-50 via-[#fffaf0] to-white p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200/70 bg-linear-to-r from-amber-50 via-[#fffaf0] to-white p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
           <div className="flex items-start gap-2.5">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700">
               <Icon name="alert" size={15} />
@@ -587,7 +585,7 @@ export function AdminInventory({
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Buscar producto..."
-                    className="h-9 w-full rounded-lg border border-line bg-[#fafcfb] pl-9 pr-3 text-[12px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:border-brand/30 focus:bg-white focus:ring-4 focus:ring-brand/5 sm:w-[180px]"
+                    className="h-9 w-full rounded-lg border border-line bg-[#fafcfb] pl-9 pr-3 text-[12px] font-medium text-navy outline-none transition placeholder:text-muted/60 focus:border-brand/30 focus:bg-white focus:ring-4 focus:ring-brand/5 sm:w-45"
                   />
                 </label>
                 <select
@@ -607,7 +605,7 @@ export function AdminInventory({
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-line/70">
-              <table className="w-full min-w-[660px] table-fixed border-collapse text-left">
+              <table className="w-full min-w-165 table-fixed border-collapse text-left">
                 <colgroup>
                   <col className="w-[29%]" />
                   <col className="w-[16%]" />
@@ -665,7 +663,7 @@ export function AdminInventory({
                           </div>
                         </td>
                         <td className="px-2.5 py-2.5">
-                          <div className="w-[100px]">
+                          <div className="w-25">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-[12px] font-extrabold text-navy">
                                 {product.stock} u.
@@ -794,7 +792,7 @@ export function AdminInventory({
             </div>
 
             <div className="mt-4 flex items-center gap-4">
-              <div className="relative h-[104px] w-[104px] shrink-0">
+              <div className="relative h-26 w-26 shrink-0">
                 <div
                   className="h-full w-full rounded-full"
                   style={{
@@ -803,7 +801,7 @@ export function AdminInventory({
                     }%, #ee5f7a ${healthyPct + lowPct}% 100%)`,
                   }}
                 />
-                <div className="absolute inset-[12px] grid place-items-center rounded-full bg-white">
+                <div className="absolute inset-3 grid place-items-center rounded-full bg-white">
                   <div className="text-center">
                     <p className="text-[22px] font-extrabold leading-none text-navy">
                       {healthyPct}%
@@ -918,14 +916,14 @@ export function AdminInventory({
       </div>
 
       {selected ? (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center">
+        <div className="fixed inset-0 z-80 flex items-end justify-center sm:items-center">
           <button
             type="button"
             onClick={() => setRestockId(null)}
             className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
             aria-label="Cerrar formulario de reposición"
           />
-          <div className="relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-[24px] bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-[24px] sm:p-6">
+          <div className="relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-3xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-brand">
@@ -981,7 +979,7 @@ export function AdminInventory({
                   type="number"
                   min="1"
                   step="1"
-                  className="field !min-h-10 !rounded-lg !py-2 !text-[14px]"
+                  className="field min-h-10! rounded-lg! py-2! text-[14px]!"
                   autoFocus
                 />
               </label>
@@ -1041,7 +1039,7 @@ export function AdminInventory({
       ) : null}
 
       {toast ? (
-        <div className="fixed bottom-5 right-5 z-[90] flex max-w-[320px] animate-toast items-start gap-2.5 rounded-2xl bg-navy px-4 py-3 text-white shadow-[0_20px_50px_-20px_rgba(11,47,74,.7)]">
+        <div className="fixed bottom-5 right-5 z-90 flex max-w-80 animate-toast items-start gap-2.5 rounded-2xl bg-navy px-4 py-3 text-white shadow-[0_20px_50px_-20px_rgba(11,47,74,.7)]">
           <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint text-brand-deep">
             <Icon name="check" size={12} />
           </span>

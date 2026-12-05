@@ -334,11 +334,6 @@ export async function getProductBySlug(slug: string) {
   };
 }
 
-export async function getFeaturedProducts(limit = 8) {
-  const { products, isDemo } = await getCatalog();
-  return { products: products.slice(0, limit), isDemo };
-}
-
 export function normalizeOrderStatus(
   status: string | null | undefined,
 ): OrderStatus {

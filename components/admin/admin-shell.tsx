@@ -240,27 +240,27 @@ export function AdminShell({ children, user }: AdminShellProps) {
 
   return (
     <div className="min-h-screen bg-[#f3f7fa]">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] border-r border-line bg-white lg:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-62 border-r border-line bg-white lg:block">
         {sidebarContent}
       </aside>
 
       {mobileOpen ? (
-        <div className="fixed inset-0 z-[70] lg:hidden">
+        <div className="fixed inset-0 z-70 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
             aria-label="Cerrar menú"
           />
-          <aside className="absolute left-0 top-0 h-full w-[88%] max-w-[290px] bg-white shadow-2xl">
+          <aside className="absolute left-0 top-0 h-full w-[88%] max-w-72.5 bg-white shadow-2xl">
             {sidebarContent}
           </aside>
         </div>
       ) : null}
 
-      <div className="lg:pl-[248px]">
+      <div className="lg:pl-62">
         <header className="sticky top-0 z-30 border-b border-line/80 bg-[#f3f7fa]/85 backdrop-blur-xl">
-          <div className="flex h-[66px] items-center gap-3 px-4 sm:px-6 lg:px-7">
+          <div className="flex h-16.5 items-center gap-3 px-4 sm:px-6 lg:px-7">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -284,7 +284,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
 
             <form
               onSubmit={submitSearch}
-              className="relative ml-auto hidden w-full max-w-[270px] sm:block lg:ml-8"
+              className="relative ml-auto hidden w-full max-w-67.5 sm:block lg:ml-8"
             >
               <span className="sr-only">Buscar en el panel</span>
               <Icon
@@ -336,7 +336,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
                 </button>
 
                 {notificationsOpen ? (
-                  <div className="absolute right-0 top-[calc(100%+8px)] w-[280px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-25px_rgba(11,47,74,.35)]">
+                  <div className="absolute right-0 top-[calc(100%+0.5rem)] w-70 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-25px_rgba(11,47,74,.35)]">
                     <div className="flex items-center justify-between border-b border-line px-4 py-3">
                       <p className="text-[13px] font-extrabold text-navy">
                         Notificaciones

@@ -1291,7 +1291,7 @@ export function AdminProducts({
       ) : null}
 
       {deleteTarget ? (
-        <div className="fixed inset-0 z-[85] flex items-end justify-center sm:items-center">
+        <div className="fixed inset-0 z-85 flex items-end justify-center sm:items-center">
           <button
             type="button"
             onClick={() => {
@@ -1300,7 +1300,7 @@ export function AdminProducts({
             className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
             aria-label="Cancelar eliminación"
           />
-          <div className="relative z-10 w-full rounded-t-[24px] bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-[24px] sm:p-6">
+          <div className="relative z-10 w-full rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-3xl sm:p-6">
             <div className="flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-coral-soft text-coral">
                 <Icon name="trash" size={17} />

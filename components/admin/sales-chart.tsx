@@ -178,7 +178,7 @@ export function SalesChart({ series }: SalesChartProps) {
           viewBox={`0 0 ${W} ${H}`}
           role="img"
           aria-label={`Gráfico de ventas de ${rangeLabels[range].toLowerCase()}`}
-          className="h-[206px] w-full touch-none select-none sm:h-[224px]"
+          className="h-51.5 w-full touch-none select-none sm:h-56"
           onPointerMove={handlePointer}
           onPointerLeave={() => setHovered(null)}
         >

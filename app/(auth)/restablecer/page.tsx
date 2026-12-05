@@ -25,13 +25,13 @@ export default async function ResetPasswordPage({
     return (
       <AuthCard>
         <div className="text-center">
-          <span className="mx-auto grid h-[86px] w-[86px] place-items-center rounded-full border border-coral/25 bg-coral/10 text-[#ff9fb0]">
+          <span className="mx-auto grid h-21.5 w-21.5 place-items-center rounded-full border border-coral/25 bg-coral/10 text-[#ff9fb0]">
             <Icon name="alert" size={36} strokeWidth={1.9} />
           </span>
           <h1 className="mt-7 font-sans text-[clamp(2rem,4.2vw,2.9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
             Enlace no válido
           </h1>
-          <p className="mx-auto mt-4 max-w-[440px] text-[16.5px] leading-6 text-white/60">
+          <p className="mx-auto mt-4 max-w-110 text-[16.5px] leading-6 text-white/60">
             Este enlace venció, ya fue utilizado o no es correcto. Solicita uno
             nuevo para crear tu contraseña.
           </p>

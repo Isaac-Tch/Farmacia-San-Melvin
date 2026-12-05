@@ -24,11 +24,11 @@ export default async function AccountPage() {
   if (!user) {
     return (
       <section className="shell py-12 lg:py-16">
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-[30px] border border-line bg-cream/40">
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-line bg-cream/40">
           <div className="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_.85fr]">
             <div>
               <p className="eyebrow">Tu espacio personal</p>
-              <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-navy sm:text-5xl">
+              <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.02] tracking-tighter text-navy sm:text-5xl">
                 Tu farmacia, más cerca de ti.
               </h1>
               <p className="mt-4 max-w-md text-[15px] leading-6 text-muted">
@@ -65,7 +65,7 @@ export default async function AccountPage() {
 
             <div className="relative">
               <div className="absolute -right-3 -top-3 h-20 w-20 rounded-full bg-coral-soft" />
-              <div className="relative rounded-[24px] border border-line bg-white p-5 shadow-[0_20px_50px_-30px_rgba(11,47,74,.35)]">
+              <div className="relative rounded-3xl border border-line bg-white p-5 shadow-[0_20px_50px_-30px_rgba(11,47,74,.35)]">
                 <div className="flex items-center gap-3 border-b border-line pb-4">
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-soft text-brand">
                     <Icon name="user" size={20} />
@@ -173,7 +173,7 @@ export default async function AccountPage() {
         </div>
       </div>
 
-      <div className="shell grid gap-5 py-7 lg:grid-cols-[1fr_280px] lg:py-10">
+      <div className="shell grid gap-5 py-7 lg:grid-cols-[1fr_17.5rem] lg:py-10">
         <div className="space-y-5">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[

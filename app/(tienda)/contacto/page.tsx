@@ -127,8 +127,8 @@ export default function ContactPage() {
 
             <div className="relative">
               <div className="absolute -left-3 -top-3 h-20 w-20 rounded-full bg-[#f8d8c9]/70" />
-              <div className="relative overflow-hidden rounded-[26px] border border-white/80 bg-white p-2.5 shadow-[0_25px_60px_-32px_rgba(11,47,74,.4)]">
-                <div className="relative h-52 overflow-hidden rounded-[20px]">
+              <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white p-2.5 shadow-[0_25px_60px_-32px_rgba(11,47,74,.4)]">
+                <div className="relative h-52 overflow-hidden rounded-2xl">
                   <Image
                     src="/img/p9-new.jpg"
                     alt="Productos de cuidado personal de Farmacia San Melvin"
@@ -137,7 +137,7 @@ export default function ContactPage() {
                     sizes="(max-width: 1024px) 100vw, 520px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-transparent to-transparent" />
                   <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1.5 text-[11px] font-extrabold text-brand backdrop-blur">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     En línea ahora
@@ -264,7 +264,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-[26px] border border-line bg-white p-5 shadow-[0_20px_50px_-42px_rgba(11,47,74,.4)] sm:p-7">
+          <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_20px_50px_-42px_rgba(11,47,74,.4)] sm:p-7">
             <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">
                 <Icon name="mail" size={18} />
@@ -301,7 +301,7 @@ export default function ContactPage() {
             {steps.map((step) => (
               <article
                 key={step.title}
-                className="rounded-[22px] border border-line bg-white p-5 shadow-[0_15px_40px_-35px_rgba(11,47,74,.4)]"
+                className="rounded-2xl border border-line bg-white p-5 shadow-[0_15px_40px_-35px_rgba(11,47,74,.4)]"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand">
                   <Icon name={step.icon} size={20} />
@@ -375,7 +375,7 @@ export default function ContactPage() {
         <div className="shell grid gap-6 lg:grid-cols-2">
           <article
             id="terminos"
-            className="scroll-mt-28 rounded-[22px] border border-line bg-white p-6"
+            className="scroll-mt-28 rounded-2xl border border-line bg-white p-6"
           >
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">
               <Icon name="shield" size={18} />
@@ -406,7 +406,7 @@ export default function ContactPage() {
 
           <article
             id="privacidad"
-            className="scroll-mt-28 rounded-[22px] border border-line bg-white p-6"
+            className="scroll-mt-28 rounded-2xl border border-line bg-white p-6"
           >
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-coral-soft text-coral">
               <Icon name="lock" size={18} />

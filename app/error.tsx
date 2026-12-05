@@ -29,7 +29,7 @@ export default function StorefrontError({
           <Icon name="alert" size={28} />
         </span>
         <p className="eyebrow mt-5 justify-center">Algo no salió como esperábamos</p>
-        <h1 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.03] tracking-[-0.05em] text-navy">
+        <h1 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.03] tracking-0.05em text-navy">
           Estamos cuidando este detalle.
         </h1>
         <p className="mt-3 max-w-md text-[14px] leading-5 text-muted">

@@ -78,7 +78,7 @@ export default async function HomePage() {
 
       <section className="shell pb-12 lg:pb-16">
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="group relative min-h-[310px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#e5f3ea] via-[#d8edde] to-[#bfe1d2] p-7 sm:p-9">
+          <article className="group relative min-h-77.5 overflow-hidden rounded-3xl bg-linear-to-br from-[#e5f3ea] via-[#d8edde] to-[#bfe1d2] p-7 sm:p-9">
             <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[38px] border-white/25" />
             <div className="absolute bottom-8 right-10 h-20 w-20 rounded-full bg-[#f8d8c9]/70 blur-md" />
             <div className="relative z-10 max-w-[60%]">
@@ -86,10 +86,10 @@ export default async function HomePage() {
                 <Icon name="sparkles" size={11} />
                 Nuevo ritual
               </span>
-              <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-navy">
+              <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-semibold leading-[1.02] -tracking-0.045em text-navy">
                 Calma que se siente en tu piel.
               </h3>
-              <p className="mt-3 max-w-[280px] text-[14.5px] leading-5 text-navy/65">
+              <p className="mt-3 max-w-70 text-[14.5px] leading-5 text-navy/65">
                 Una rutina suave con ceramidas y niacinamida para pieles
                 sensibles.
               </p>
@@ -104,8 +104,8 @@ export default async function HomePage() {
                 *Precios especiales válidos hasta agotar stock.
               </p>
             </div>
-            <div className="absolute bottom-0 right-[-25px] h-[85%] w-[47%] sm:right-3 sm:w-[43%]">
-              <div className="absolute inset-x-0 bottom-0 top-8 overflow-hidden rounded-t-[160px] border-[5px] border-white/50 bg-[#c6ded0] shadow-xl">
+            <div className="absolute bottom-0 -right-6.25 h-[85%] w-[47%] sm:right-3 sm:w-[43%]">
+              <div className="absolute inset-x-0 bottom-0 top-8 overflow-hidden rounded-t-40 border-[5px] border-white/50 bg-[#c6ded0] shadow-xl">
                 <Image
                   src="/products/p3.jpg"
                   alt="Sérum facial de niacinamida"
@@ -117,7 +117,7 @@ export default async function HomePage() {
             </div>
           </article>
 
-          <article className="group relative min-h-[310px] overflow-hidden rounded-[28px] bg-navy p-7 text-white sm:p-9">
+          <article className="group relative min-h-77.5 overflow-hidden rounded-3xl bg-navy p-7 text-white sm:p-9">
             <div className="dotted-grid absolute inset-0 opacity-10" />
             <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/50 blur-2xl" />
             <div className="absolute -bottom-20 right-[30%] h-48 w-48 rounded-full bg-coral/20 blur-2xl" />
@@ -126,10 +126,10 @@ export default async function HomePage() {
                 <Icon name="shield" size={11} />
                 Bienestar diario
               </span>
-              <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+              <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-semibold leading-[1.02] -tracking-0.045em">
                 Defensas que se sienten.
               </h3>
-              <p className="mt-3 max-w-[280px] text-[14.5px] leading-5 text-white/55">
+              <p className="mt-3 max-w-70 text-[14.5px] leading-5 text-white/55">
                 Vitaminas y minerales para acompañar tus días con más energía.
               </p>
               <Link
@@ -144,9 +144,9 @@ export default async function HomePage() {
                 Envío gratis desde $50
               </div>
             </div>
-            <div className="absolute bottom-0 right-[-10px] h-[82%] w-[45%]">
-              <div className="absolute inset-0 rounded-tl-[120px] rounded-br-[20px] border-[5px] border-white/10 bg-white/5 p-1.5">
-                <div className="relative h-full w-full overflow-hidden rounded-tl-[110px] rounded-br-[14px]">
+            <div className="absolute bottom-0 -right-2.5 h-[82%] w-[45%]">
+              <div className="absolute inset-0 rounded-tl-30 rounded-br-2xl border-[5px] border-white/10 bg-white/5 p-1.5">
+                <div className="relative h-full w-full overflow-hidden rounded-tl-27.5 rounded-br-xl">
                   <Image
                     src="/products/p11.jpg"
                     alt="Vitaminas y suplementos"
@@ -174,8 +174,8 @@ export default async function HomePage() {
           <div className="relative mx-auto w-full max-w-md">
             <div className="absolute -left-5 -top-5 h-24 w-24 rounded-full border-[22px] border-brand-soft" />
             <div className="dotted-grid absolute -bottom-6 -right-4 h-32 w-32 opacity-30" />
-            <div className="relative overflow-hidden rounded-[28px] border border-line bg-sand p-2.5 shadow-[0_30px_70px_-35px_rgba(11,47,74,0.4)]">
-              <div className="relative aspect-[4/4.7] overflow-hidden rounded-[20px] bg-[#e7e2d8]">
+            <div className="relative overflow-hidden rounded-3xl border border-line bg-sand p-2.5 shadow-[0_30px_70px_-35px_rgba(11,47,74,0.4)]">
+              <div className="relative aspect-[4/4.7] overflow-hidden rounded-2xl bg-[#e7e2d8]">
                 <Image
                   src="/img/hero-pharmacist.jpg"
                   alt="Farmacéutico de San Melvin revisando un medicamento"
@@ -183,7 +183,7 @@ export default async function HomePage() {
                   sizes="(max-width: 1024px) 90vw, 430px"
                   className="object-cover object-[50%_25%]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-navy/45 via-transparent to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-white/90 p-4 backdrop-blur">
                   <div className="flex items-center gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-white">
@@ -292,7 +292,7 @@ export default async function HomePage() {
               {latestReviews.map((review, index) => (
                 <figure
                   key={review.id}
-                  className={`relative flex flex-col rounded-[22px] border border-line/50 p-6 ${testimonialTones[index % testimonialTones.length]}`}
+                  className={`relative flex flex-col rounded-2xl border border-line/50 p-6 ${testimonialTones[index % testimonialTones.length]}`}
                 >
                   <span className="absolute right-5 top-4 font-display text-5xl leading-none text-navy/10">
                     ”
@@ -306,7 +306,7 @@ export default async function HomePage() {
                   <blockquote className="mt-4 line-clamp-5 flex-1 text-[15px] leading-6 text-navy/75">
                     “{review.comment}”
                   </blockquote>
-                  <figcaption className="mt-5 flex items-center gap-2.5 border-t border-navy/[0.06] pt-4">
+                  <figcaption className="mt-5 flex items-center gap-2.5 border-t border-navy/6 pt-4">
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[13px] font-extrabold text-brand shadow-sm">
                       {review.userName.slice(0, 1).toUpperCase()}
                     </span>
@@ -331,7 +331,7 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="mx-auto mt-8 max-w-2xl rounded-[24px] border border-dashed border-line bg-white p-8 text-center sm:p-10">
+            <div className="mx-auto mt-8 max-w-2xl rounded-3xl border border-dashed border-line bg-white p-8 text-center sm:p-10">
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-mist text-muted">
                 <Icon name="star" size={24} />
               </span>
@@ -360,7 +360,7 @@ export default async function HomePage() {
       </section>
 
       <section className="shell py-12 lg:py-16">
-        <div className="relative overflow-hidden rounded-[30px] bg-brand-soft">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-soft">
           <div className="dotted-grid absolute inset-0 opacity-20" />
           <div className="absolute -left-16 -top-24 h-64 w-64 rounded-full border-[40px] border-white/40" />
           <div className="absolute -bottom-28 right-[36%] h-64 w-64 rounded-full bg-white/40 blur-2xl" />
@@ -371,7 +371,7 @@ export default async function HomePage() {
                 <Icon name="mail" size={12} />
                 Comunidad San Melvin
               </span>
-              <h2 className="mt-4 max-w-lg font-display text-[clamp(1.8rem,3vw,2.7rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-navy">
+              <h2 className="mt-4 max-w-lg font-display text-[clamp(1.8rem,3vw,2.7rem)] font-semibold leading-[1.04] -tracking-0.045em text-navy">
                 Tu bienestar, directo a tu correo.
               </h2>
               <p className="mt-3 max-w-md text-[15px] leading-5 text-navy/60">
@@ -383,8 +383,8 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="relative hidden h-[230px] lg:block">
-              <div className="absolute right-4 top-0 w-[210px] -rotate-3 rounded-2xl border border-white/80 bg-white p-4 shadow-[0_18px_40px_-24px_rgba(11,47,74,.4)]">
+            <div className="relative hidden h-57.5 lg:block">
+              <div className="absolute right-4 top-0 w-52.5 -rotate-3 rounded-2xl border border-white/80 bg-white p-4 shadow-[0_18px_40px_-24px_rgba(11,47,74,.4)]">
                 <div className="flex items-center justify-between">
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-coral-soft text-coral">
                     <Icon name="heart" size={15} filled />
@@ -404,7 +404,7 @@ export default async function HomePage() {
                   <Icon name="arrow-right" size={10} />
                 </p>
               </div>
-              <div className="absolute bottom-0 left-0 w-[190px] rotate-2 rounded-2xl border border-white/80 bg-navy p-4 text-white shadow-[0_18px_40px_-24px_rgba(11,47,74,.6)]">
+              <div className="absolute bottom-0 left-0 w-47.5 rotate-2 rounded-2xl border border-white/80 bg-navy p-4 text-white shadow-[0_18px_40px_-24px_rgba(11,47,74,.6)]">
                 <div className="flex items-center gap-2">
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-gold">
                     <Icon name="gift" size={15} />

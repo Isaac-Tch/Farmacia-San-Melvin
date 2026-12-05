@@ -155,7 +155,7 @@ function SearchBox({
       </form>
 
       {showPanel ? (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_24px_60px_-24px_rgba(11,47,74,0.35)]">
+        <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_24px_60px_-24px_rgba(11,47,74,0.35)]">
           {value.trim().length < 2 ? (
             <div className="p-2">
               <p className="px-2 pb-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-muted">
@@ -326,7 +326,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
 
           <Logo className="mr-1 shrink-0" compact />
 
-          <SearchBox className="hidden w-full max-w-[570px] flex-1 md:block" />
+          <SearchBox className="hidden w-full max-w-142.5 flex-1 md:block" />
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2 lg:gap-3">
             <Link
@@ -349,7 +349,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
               <span className="relative grid h-8 w-8 place-items-center rounded-full bg-brand text-white shadow-[0_6px_16px_-6px_rgba(15,118,110,.7)] transition group-hover:bg-brand-dark">
                 <Icon name="bag" size={16} />
                 {itemCount > 0 ? (
-                  <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-coral px-1 text-[12px] font-extrabold leading-none text-white ring-2 ring-white">
+                  <span className="absolute -right-1.5 -top-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-coral px-1 text-[12px] font-extrabold leading-none text-white ring-2 ring-white">
                     {itemCount > 99 ? "99+" : itemCount}
                   </span>
                 ) : null}
@@ -400,7 +400,7 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
       <CartDrawer />
 
       {mobileOpen ? (
-        <div className="fixed inset-0 z-[85] lg:hidden">
+        <div className="fixed inset-0 z-85 lg:hidden">
           <button
             type="button"
             className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"

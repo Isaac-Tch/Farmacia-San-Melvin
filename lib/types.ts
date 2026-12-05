@@ -88,25 +88,6 @@ export type Review = {
   date: string;
 };
 
-export type AdminMetric = {
-  label: string;
-  value: string;
-  change: string;
-  trend: "up" | "down";
-  helper: string;
-  tone: "teal" | "violet" | "amber" | "coral";
-  sparkline: number[];
-};
-
-export type CartLineInput = {
-  productId: number;
-  slug: string;
-  name: string;
-  image: string;
-  price: number;
-  quantity: number;
-};
-
 export type Supplier = {
   id: number;
   name: string;

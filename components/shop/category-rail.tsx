@@ -50,10 +50,10 @@ export function CategoryRail({ categories, popular }: CategoryRailProps) {
             <Link
               key={category.id}
               href={`/productos?categoria=${category.slug}`}
-              className="group relative flex flex-col items-center rounded-[20px] border border-line/70 bg-cream/60 p-3 text-center transition duration-300 hover:-translate-y-1 hover:border-brand/20 hover:bg-white hover:shadow-[0_18px_35px_-24px_rgba(11,47,74,.35)]"
+              className="group relative flex flex-col items-center rounded-[1.25rem] border border-line/70 bg-cream/60 p-3 text-center transition duration-300 hover:-translate-y-1 hover:border-brand/20 hover:bg-white hover:shadow-[0_18px_35px_-24px_rgba(11,47,74,.35)]"
               style={{ animationDelay: `${index * 60}ms` }}
             >
-              <span className="relative h-[74px] w-[74px] overflow-hidden rounded-full border-4 border-white shadow-sm transition duration-500 group-hover:scale-105">
+              <span className="relative h-18.5 w-18.5 overflow-hidden rounded-full border-4 border-white shadow-sm transition duration-500 group-hover:scale-105">
                 <Image
                   src={category.image}
                   alt=""
@@ -61,12 +61,12 @@ export function CategoryRail({ categories, popular }: CategoryRailProps) {
                   sizes="74px"
                   className="object-cover"
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-navy/15 to-transparent" />
+                <span className="absolute inset-0 bg-linear-to-t from-navy/15 to-transparent" />
               </span>
-              <span className="mt-3 line-clamp-2 text-[13.5px] font-extrabold leading-[1.1rem] text-navy">
+              <span className="mt-3 line-clamp-2 text-[13.5px] font-extrabold leading-4.5 text-navy">
                 {category.name}
               </span>
-              <span className="mt-1 line-clamp-2 min-h-8 max-w-[150px] text-[11.5px] leading-4 text-muted">
+              <span className="mt-1 line-clamp-2 min-h-8 max-w-37.5 text-[11.5px] leading-4 text-muted">
                 {category.description}
               </span>
               <span className="mt-2 grid h-5 w-5 place-items-center rounded-full bg-white text-brand shadow-sm transition group-hover:translate-x-0.5">
