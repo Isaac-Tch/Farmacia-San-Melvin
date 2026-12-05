@@ -2,7 +2,7 @@
 
 Tienda en línea y panel administrativo para una farmacia moderna de **El Salvador**, 100 % digital y sin sucursales físicas. Construido con **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4** y **Supabase**, con experiencia de compra en español, autenticación por sesión y dashboard de operaciones.
 
-> Proyecto académico/demostrativo listo para desplegar en Vercel. Funciona sin base de datos usando datos de demostración y se conecta a Supabase cuando se configuran las credenciales.
+> Proyecto full-stack listo para desplegar en Vercel, respaldado por una base de datos relacional diseñada a medida en **Supabase** (esquema completo, políticas RLS, triggers e índices) con respaldo local opcional en caso de desconexión.
 
 ---
 
@@ -46,9 +46,6 @@ El seed crea estas cuentas **solo si ejecutas `npm run seed`**:
 | Cliente | `cliente@sanmelvin.com` | `cliente123` |
 
 En un proyecto ya poblado, usa una cuenta con rol Administrador existente en la tabla `usuario`. También puedes crear una cuenta nueva desde `/registro` (siempre recibe rol Cliente).
-
-### Cupón
-`SANMELVIN10` aplica **10% de descuento** en el checkout.
 
 ---
 
@@ -257,9 +254,9 @@ npm run lint
 
 ## 🎨 Créditos
 
+- Desarrollado por: Isaac Hernandez
 - Fotografías de producto: [Unsplash](https://unsplash.com) (uso demostrativo, descargadas localmente).
 - Búsqueda de imágenes del panel: [Pixabay](https://pixabay.com).
 - Tipografías: [Manrope](https://fonts.google.com/specimen/Manrope) y [Fraunces](https://fonts.google.com/specimen/Fraunces) vía `next/font`.
 - Iconografía: SVG propios en `components/ui/icons.tsx`.
 
-Hecho con cuidado para acercar la salud al día a día.
